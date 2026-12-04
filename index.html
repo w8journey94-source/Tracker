@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>225 lb Weight Gain Journey — Member Intake & Renpho Tracker</title>
+  <title>225 lb Weight Gain Journey — Weight, Renpho &amp; Calorie Tracker</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --card: #162033;
       --card-2: #0f172a;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --border: #334155;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --blue: #60a5fa;
+      --purple: #c084fc;
+      --border: #293852;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,7 +24,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      padding: 20px;
       line-height: 1.5;
     }
     .wrap { max-width: 960px; margin: 0 auto; }
@@ -30,10 +32,10 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
     }
-    .header-top {
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -41,86 +43,160 @@
       gap: 10px;
       margin-bottom: 8px;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
+    .vip-badge {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
     }
-    h1 { margin: 0 0 6px; font-size: 22px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .status-pill.warn {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
     h2 { margin: 0 0 8px; font-size: 18px; }
-    p.muted { margin: 0; color: var(--muted); font-size: 14px; }
+    p.muted { margin: 0; color: var(--muted); font-size: 13.5px; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .kpi {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi .k-label { font-size: 12px; color: var(--muted); }
+    .kpi .k-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .kpi .k-sub { font-size: 12px; color: var(--green); margin-top: 2px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin-top: 14px;
     }
-    .kpi-box {
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
       background: var(--card-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .kpi-box .label { font-size: 12px; color: var(--muted); }
-    .kpi-box .val { font-size: 19px; font-weight: 700; margin-top: 2px; }
-    .chart-box { position: relative; height: 290px; margin-top: 12px; }
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    button.active {
+      background: rgba(96, 165, 250, 0.16);
+      color: #93c5fd;
+      border-color: var(--blue);
+    }
+    .chart-box { position: relative; height: 310px; margin-top: 14px; }
     table {
       width: 100%;
       border-collapse: collapse;
+      margin-top: 10px;
       font-size: 13.5px;
-      min-width: 580px;
     }
     th, td {
-      text-align: left;
-      padding: 10px 12px;
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
     }
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      background: rgba(15, 23, 42, 0.55);
-    }
+    td.notes-col { white-space: normal; min-width: 210px; color: var(--muted); }
+    th { color: var(--muted); font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="header-top">
-        <span class="badge">MEMBER TRACKER • LIVE DATA FEED</span>
-        <span class="muted" id="updatedTag" style="font-size:13px;">Loading latest logs...</span>
+      <div class="top-bar">
+        <span class="vip-badge">225 LB WEIGHT GAIN JOURNEY • LIVE &amp; EMBEDDED LOGS</span>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <span class="status-pill" id="statusPill">Snapshot Ready</span>
+          <button type="button" onclick="syncAll(true)">Refresh Live Feed</button>
+        </div>
       </div>
-      <h1>225 lb Weight Gain Journey — Intake & Renpho Tracker</h1>
-      <p class="muted">Live scale progress, logged daily caloric intake, and Renpho body-composition check-ins.</p>
-      <div class="kpi-grid" id="kpiGrid"></div>
-    </div>
+      <h1>Current Intake &amp; Weight Trajectory</h1>
+      <p class="muted" id="subHeader">6'2" • Baseline: 180.0 lb (Dec 2025) • Goal: 225.0 lb • Target: 3,150–3,300 kcal/day (~190g P)</p>
 
-    <div class="card">
-      <h2>Logged Intake & Scale Weight Trend</h2>
-      <p class="muted">Calories (kcal) and recorded body weight (lb) across check-ins.</p>
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="toolbar">
+        <div class="filter-row" id="metricFilters">
+          <button type="button" class="active" data-metric="calories" onclick="setMetric('calories', this)">Calories + Weight</button>
+          <button type="button" data-metric="proteinG" onclick="setMetric('proteinG', this)">Protein (g) + Weight</button>
+          <button type="button" data-metric="carbsG" onclick="setMetric('carbsG', this)">Carbs (g) + Weight</button>
+          <button type="button" data-metric="fatG" onclick="setMetric('fatG', this)">Fat (g) + Weight</button>
+        </div>
+        <div class="filter-row" id="rangeFilters">
+          <button type="button" data-range="all" onclick="setRange('all', this)">All Logs</button>
+          <button type="button" class="active" data-range="dec" onclick="setRange('dec', this)">Dec 1–3 Checkpoints</button>
+          <button type="button" data-range="nov" onclick="setRange('nov', this)">Nov 1–30 Daily</button>
+        </div>
+      </div>
+
       <div class="chart-box">
         <canvas id="trackerChart"></canvas>
       </div>
     </div>
 
     <div class="card">
-      <h2>Renpho Body-Composition Check-Ins</h2>
-      <p class="muted">Detailed scale body-composition metrics.</p>
+      <h2>Daily Intake &amp; Weight Log</h2>
+      <p class="muted">Logged checkpoints and November daily entries.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Checkpoint</th>
+              <th>Weight</th>
+              <th>Calories</th>
+              <th>Protein</th>
+              <th>Carbs</th>
+              <th>Fat</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="intakeBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Renpho Body Composition Check-Ins</h2>
+      <p class="muted">Bioelectrical impedance readings from recent check-ins.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Check-In</th>
               <th>Weight</th>
-              <th>Body Fat %</th>
-              <th>Fat Mass</th>
+              <th>Body Fat</th>
               <th>Subcut. Fat</th>
-              <th>Visceral Fat</th>
+              <th>Visceral</th>
               <th>Muscle %</th>
               <th>Body Water</th>
               <th>BMI</th>
@@ -133,69 +209,147 @@
   </div>
 
   <script>
-    const FALLBACK_DATA = {
+    const EMBEDDED_DATA = {
       updatedAt: "2026-12-03",
-      baselineWeightLb: 180.0,
-      goalWeightLb: 225.0,
-      latestWeightLb: 205.0,
-      dailyAverageTargetKcal: "3,150–3,300",
-      entries: [
-        { label: "Dec 1", calories: 3491, weightLb: 202.8 },
-        { label: "Dec 2 (AM)", calories: 3601, weightLb: 202.0 },
-        { label: "Dec 2 (Final)", calories: 3905, weightLb: 204.0 },
-        { label: "Dec 3 (AM)", calories: 2715, weightLb: 203.0 },
-        { label: "Dec 3 (Evening)", calories: 3823, weightLb: 205.0 }
+      profile: {
+        height: "6'2\"",
+        baselineWeightLb: 180.0,
+        baselineDate: "Dec 2025",
+        goalWeightLb: 225.0,
+        targetDailyKcal: "3,150–3,300",
+        targetProteinG: 190,
+        midpointTdeeKcal: 2745
+      },
+      checkpoints: [
+        { date: "2026-12-01", label: "Dec 1", calories: 3491, proteinG: 92.0, carbsG: 412.0, fatG: 166.0, weightLb: 202.8, notes: "Logged Dec 1 intake" },
+        { date: "2026-12-02", label: "Dec 2 (Base)", calories: 3601, proteinG: 153.0, carbsG: 322.0, fatG: 199.0, weightLb: 202.0, notes: "Morning weigh-in 202.0 lb; base intake before late-night dairy" },
+        { date: "2026-12-02", label: "Dec 2 (Final)", calories: 3905, proteinG: 171.0, carbsG: 346.0, fatG: 215.0, weightLb: 204.0, notes: "Includes late-night whole milk & kefir" },
+        { date: "2026-12-03", label: "Dec 3 (AM)", calories: 2715, proteinG: 122.5, carbsG: 265.5, fatG: 133.0, weightLb: 203.0, notes: "Morning weigh-in 203.0 lb; midpoint intake" },
+        { date: "2026-12-03", label: "Dec 3 (Final)", calories: 3823, proteinG: 184.5, carbsG: 381.5, fatG: 175.5, weightLb: 205.0, notes: "Midpoint of logged Dec 3 range" }
+      ],
+      novemberDaily: [
+        { date: "2026-11-01", label: "Nov 1", calories: 2850, proteinG: 148.5, carbsG: 259.3, fatG: 135.4, weightLb: 190.0, notes: "Nov 1 daily log (190.0 lb start)" },
+        { date: "2026-11-05", label: "Nov 5", calories: 2677, proteinG: 127.1, carbsG: 289.2, fatG: 112.4, weightLb: 190.8, notes: "Nov 5 daily log" },
+        { date: "2026-11-10", label: "Nov 10", calories: 3309, proteinG: 145.8, carbsG: 356.8, fatG: 144.3, weightLb: 192.8, notes: "Nov 10 daily log" },
+        { date: "2026-11-15", label: "Nov 15", calories: 2898, proteinG: 126.1, carbsG: 294.6, fatG: 135.0, weightLb: 194.1, notes: "Nov 15 daily log" },
+        { date: "2026-11-20", label: "Nov 20", calories: 3045, proteinG: 159.4, carbsG: 328.0, fatG: 121.7, weightLb: 195.6, notes: "Nov 20 daily log" },
+        { date: "2026-11-25", label: "Nov 25", calories: 3270, proteinG: 159.7, carbsG: 305.0, fatG: 156.8, weightLb: 199.0, notes: "Nov 25 daily log" },
+        { date: "2026-11-30", label: "Nov 30", calories: 3465, proteinG: 143.6, carbsG: 413.5, fatG: 137.4, weightLb: 202.1, notes: "Nov 30 daily log" }
       ],
       renphoCheckIns: [
-        {
-          timestamp: "Dec 3, 2026 (3:25 PM)",
-          weightLb: 205.0,
-          bodyFatPct: 20.4,
-          bodyFatLb: 41.8,
-          subcutFatPct: 17.7,
-          visceralFat: 9,
-          musclePct: 75.6,
-          bodyWaterLb: 117.8,
-          bmi: 26.3
-        }
+        { timestamp: "Dec 2, 2026 (2:24 PM)", weightLb: 204.0, bodyFatPct: 20.2, bodyFatLb: 41.2, subcutFatPct: 17.5, visceralFat: 9, musclePct: 75.8, bodyWaterLb: 117.4, bmi: 26.2 },
+        { timestamp: "Dec 2, 2026 (8:40 PM)", weightLb: 204.0, bodyFatPct: 20.2, bodyFatLb: 41.2, subcutFatPct: 17.5, visceralFat: 9, musclePct: 75.8, bodyWaterLb: 117.6, bmi: 26.2 },
+        { timestamp: "Dec 3, 2026 (6:54 AM)", weightLb: 203.0, bodyFatPct: 20.0, bodyFatLb: 40.6, subcutFatPct: 17.4, visceralFat: 9, musclePct: 76.0, bodyWaterLb: 117.4, bmi: 26.1 },
+        { timestamp: "Dec 3, 2026 (3:25 PM)", weightLb: 205.0, bodyFatPct: 20.4, bodyFatLb: 41.8, subcutFatPct: 17.7, visceralFat: 9, musclePct: 75.6, bodyWaterLb: 117.8, bmi: 26.3 }
       ]
     };
 
-    function renderTracker(data) {
-      document.getElementById("updatedTag").textContent = `Last updated: ${data.updatedAt}`;
-      const gained = (data.latestWeightLb - data.baselineWeightLb).toFixed(1);
-      const remaining = (data.goalWeightLb - data.latestWeightLb).toFixed(1);
+    let trackerData = structuredClone(EMBEDDED_DATA);
+    let activeMetric = "calories";
+    let activeRange = "dec";
+    let chart = null;
+
+    const METRIC_META = {
+      calories: { label: "Logged Calories (kcal)", color: "#60a5fa", bg: "rgba(96, 165, 250, 0.15)" },
+      proteinG: { label: "Protein (g)", color: "#c084fc", bg: "rgba(192, 132, 252, 0.15)" },
+      carbsG: { label: "Carbs (g)", color: "#fbbf24", bg: "rgba(251, 191, 36, 0.15)" },
+      fatG: { label: "Fat (g)", color: "#f87171", bg: "rgba(248, 113, 113, 0.15)" }
+    };
+
+    function getActiveRows() {
+      if (activeRange === "nov") return trackerData.novemberDaily || [];
+      if (activeRange === "all") return [...(trackerData.novemberDaily || []), ...(trackerData.checkpoints || [])];
+      return trackerData.checkpoints || [];
+    }
+
+    function setMetric(metric, btn) {
+      activeMetric = metric;
+      document.querySelectorAll("#metricFilters button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderChart(getActiveRows());
+    }
+
+    function setRange(range, btn) {
+      activeRange = range;
+      document.querySelectorAll("#rangeFilters button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const rows = getActiveRows();
+      renderTables(rows, trackerData.renphoCheckIns || []);
+      renderChart(rows);
+    }
+
+    function renderKpis(data) {
+      const logs = data.checkpoints || [];
+      const latest = logs[logs.length - 1] || {};
+      const avgKcal = logs.length
+        ? Math.round(logs.reduce((sum, d) => sum + (d.calories || 0), 0) / logs.length)
+        : 0;
+      const gainSinceBase = latest.weightLb != null
+        ? (latest.weightLb - data.profile.baselineWeightLb).toFixed(1)
+        : "0.0";
+      const remainingToGoal = latest.weightLb != null
+        ? Math.max(0, data.profile.goalWeightLb - latest.weightLb).toFixed(1)
+        : "0.0";
+
+      document.getElementById("subHeader").textContent =
+        `${data.profile.height} • Baseline: ${data.profile.baselineWeightLb.toFixed(1)} lb (${data.profile.baselineDate}) • Updated ${data.updatedAt}`;
 
       document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi-box"><div class="label">Starting Baseline</div><div class="val">${data.baselineWeightLb.toFixed(1)} lb</div></div>
-        <div class="kpi-box"><div class="label">Latest Scale Weight</div><div class="val">${data.latestWeightLb.toFixed(1)} lb (+${gained} lb)</div></div>
-        <div class="kpi-box"><div class="label">Target Goal</div><div class="val">${data.goalWeightLb.toFixed(1)} lb (${remaining} lb left)</div></div>
-        <div class="kpi-box"><div class="label">Daily Intake Target</div><div class="val">${data.dailyAverageTargetKcal} kcal</div></div>
+        <div class="kpi">
+          <div class="k-label">Latest Scale Weight (${latest.label || "Latest"})</div>
+          <div class="k-val">${latest.weightLb ? latest.weightLb.toFixed(1) + " lb" : "—"}</div>
+          <div class="k-sub">+${gainSinceBase} lb vs. ${data.profile.baselineWeightLb.toFixed(1)} lb start</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Logged Period Avg Intake</div>
+          <div class="k-val">${avgKcal.toLocaleString()} kcal</div>
+          <div class="k-sub">Target band: ${data.profile.targetDailyKcal} kcal</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Latest Day Macros</div>
+          <div class="k-val">${latest.proteinG ?? "—"}g P • ${latest.carbsG ?? "—"}g C</div>
+          <div class="k-sub">${latest.fatG ?? "—"}g Fat (${(latest.calories || 0).toLocaleString()} kcal)</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Distance to ${data.profile.goalWeightLb.toFixed(1)} lb Goal</div>
+          <div class="k-val">${remainingToGoal} lb left</div>
+          <div class="k-sub">Midpoint TDEE: ~${data.profile.midpointTdeeKcal.toLocaleString()} kcal</div>
+        </div>
       `;
+    }
+
+    function renderChart(logs) {
+      const meta = METRIC_META[activeMetric];
+      const labels = logs.map(d => d.label || d.date);
+      const metricValues = logs.map(d => d[activeMetric]);
+      const weights = logs.map(d => d.weightLb);
 
       const ctx = document.getElementById("trackerChart").getContext("2d");
-      new Chart(ctx, {
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
         type: "line",
         data: {
-          labels: data.entries.map(e => e.label),
+          labels,
           datasets: [
             {
-              label: "Calories (kcal)",
-              data: data.entries.map(e => e.calories),
-              borderColor: "#38bdf8",
-              backgroundColor: "rgba(56, 189, 248, 0.15)",
+              label: meta.label,
+              data: metricValues,
+              borderColor: meta.color,
+              backgroundColor: meta.bg,
               yAxisID: "y",
               tension: 0.25,
-              borderWidth: 3
+              borderWidth: 2.5,
+              pointRadius: 4
             },
             {
-              label: "Weight (lb)",
-              data: data.entries.map(e => e.weightLb),
-              borderColor: "#22c55e",
-              backgroundColor: "rgba(34, 197, 94, 0.15)",
+              label: "Scale Weight (lb)",
+              data: weights,
+              borderColor: "#34d399",
+              backgroundColor: "rgba(52, 211, 153, 0.15)",
               yAxisID: "y1",
               tension: 0.25,
-              borderWidth: 3
+              borderWidth: 2.5,
+              pointRadius: 4
             }
           ]
         },
@@ -205,38 +359,88 @@
           plugins: { legend: { labels: { color: "#f8fafc" } } },
           scales: {
             x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.12)" } },
-            y: { position: "left", ticks: { color: "#38bdf8" }, grid: { color: "rgba(148,163,184,0.12)" } },
-            y1: { position: "right", ticks: { color: "#22c55e" }, grid: { drawOnChartArea: false } }
+            y: {
+              type: "linear",
+              position: "left",
+              ticks: { color: meta.color },
+              grid: { color: "rgba(148,163,184,0.12)" }
+            },
+            y1: {
+              type: "linear",
+              position: "right",
+              ticks: { color: "#34d399" },
+              grid: { drawOnChartArea: false }
+            }
           }
         }
       });
+    }
 
-      document.getElementById("renphoBody").innerHTML = data.renphoCheckIns.map(r => `
+    function renderTables(rows, checkIns) {
+      document.getElementById("intakeBody").innerHTML = rows.map(row => `
+        <tr>
+          <td>${row.date}</td>
+          <td><strong>${row.label}</strong></td>
+          <td>${row.weightLb != null ? row.weightLb.toFixed(1) + " lb" : "—"}</td>
+          <td>${row.calories != null ? Math.round(row.calories).toLocaleString() + " kcal" : "—"}</td>
+          <td>${row.proteinG != null ? row.proteinG + "g" : "—"}</td>
+          <td>${row.carbsG != null ? row.carbsG + "g" : "—"}</td>
+          <td>${row.fatG != null ? row.fatG + "g" : "—"}</td>
+          <td class="notes-col">${row.notes || ""}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("renphoBody").innerHTML = [...checkIns].reverse().map(r => `
         <tr>
           <td><strong>${r.timestamp}</strong></td>
           <td>${r.weightLb.toFixed(1)} lb</td>
-          <td>${r.bodyFatPct}%</td>
-          <td>${r.bodyFatLb} lb</td>
-          <td>${r.subcutFatPct}%</td>
+          <td>${r.bodyFatPct.toFixed(1)}% (${r.bodyFatLb.toFixed(1)} lb)</td>
+          <td>${r.subcutFatPct.toFixed(1)}%</td>
           <td>${r.visceralFat}</td>
-          <td>${r.musclePct}%</td>
-          <td>${r.bodyWaterLb} lb</td>
-          <td>${r.bmi}</td>
+          <td>${r.musclePct.toFixed(1)}%</td>
+          <td>${r.bodyWaterLb.toFixed(1)} lb</td>
+          <td>${r.bmi.toFixed(1)}</td>
         </tr>
       `).join("");
     }
 
-    async function loadTrackerData() {
+    async function syncAll(manual = false) {
+      const pill = document.getElementById("statusPill");
+      pill.classList.remove("warn");
+      pill.textContent = manual ? "Checking ./data.json..." : "Snapshot Ready";
       try {
         const res = await fetch("./data.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("No data.json");
-        const data = await res.json();
-        renderTracker(data);
-      } catch (err) {
-        renderTracker(FALLBACK_DATA);
+        if (!res.ok) throw new Error("No local data.json");
+        const json = await res.json();
+        if (Array.isArray(json.dailyLogs) && json.dailyLogs.length) {
+          trackerData.checkpoints = json.dailyLogs.map((d, i) => ({
+            date: d.date || "",
+            label: d.label || d.date || `Entry ${i + 1}`,
+            calories: d.calories,
+            proteinG: d.proteinG,
+            carbsG: d.carbsG,
+            fatG: d.fatG,
+            weightLb: d.weightLb,
+            notes: d.notes || ""
+          }));
+        }
+        if (Array.isArray(json.renphoCheckIns) && json.renphoCheckIns.length) {
+          trackerData.renphoCheckIns = json.renphoCheckIns;
+        }
+        if (json.profile) trackerData.profile = { ...trackerData.profile, ...json.profile };
+        if (json.updatedAt) trackerData.updatedAt = json.updatedAt;
+        pill.textContent = "Synced ./data.json";
+      } catch (_) {
+        pill.classList.add("warn");
+        pill.textContent = "Embedded Snapshot";
       }
+      renderKpis(trackerData);
+      const rows = getActiveRows();
+      renderTables(rows, trackerData.renphoCheckIns || []);
+      renderChart(rows);
     }
-    loadTrackerData();
+
+    syncAll(false);
   </script>
 </body>
 </html>
