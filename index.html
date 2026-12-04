@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weight, Renpho & Calorie Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #131c31;
+      --panel-2: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --border: #24324d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 22px; }
+    h2 { margin: 0 0 10px; font-size: 17px; }
+    .muted { color: var(--muted); font-size: 13.5px; margin: 0; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--green);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .kpi .sub { font-size: 12px; color: var(--green); margin-top: 2px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .chart-wrap { position: relative; height: 310px; margin-top: 14px; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1>Weight, Renpho &amp; Calorie Tracker</h1>
+          <p class="muted" id="subtitle">Syncing live from Google Sheets...</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="status-pill" id="syncStatus">Connecting...</span>
+          <button type="button" onclick="syncFromGoogleSheet()">Refresh Live Sheet</button>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpiGrid"></div>
+
+      <div class="toolbar">
+        <div class="btn-group">
+          <button type="button" class="active" onclick="setSeries('both', this)">Calories + Weight</button>
+          <button type="button" onclick="setSeries('macros', this)">Protein / Carbs / Fat</button>
+          <button type="button" onclick="setSeries('weight', this)">Weight Only</button>
+        </div>
+        <span class="muted" id="lastSyncTime"></span>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Daily Intake &amp; Macro Log</h2>
+      <p class="muted">Automatically pulled from the <code>Daily_Intake</code> tab.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Checkpoint</th>
+              <th>Weight</th>
+              <th>Calories</th>
+              <th>Protein</th>
+              <th>Carbs</th>
+              <th>Fat</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="intakeBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Renpho Body Composition Check-Ins</h2>
+      <p class="muted">Automatically pulled from the <code>Renpho_CheckIns</code> tab.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Weight</th>
+              <th>Body Fat</th>
+              <th>Subcut. Fat</th>
+              <th>Visceral</th>
+              <th>Muscle %</th>
+              <th>Water</th>
+              <th>BMI</th>
+            </tr>
+          </thead>
+          <tbody id="renphoBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_ID = "17rhdH4d6IR76C0cN5YDxt1wG_fBEi3zky94LrHbu4q4";
+
+    function sheetCsvUrl(tabName) {
+      return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}&_=${Date.now()}`;
+    }
+
+    // Minimal RFC-compliant CSV parser handling quoted commas and numbers
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((ch === '
+' || ch === '') && !inQuotes) {
+          if (ch === '' && next === '
+') i++;
+          row.push(cell.trim());
+          if (row.some(v => v !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(v => v !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function rowsToObjects(rows) {
+      if (rows.length < 2) return [];
+      const headers = rows[0];
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = r[idx] ?? ""; });
+        return obj;
+      });
+    }
+
+    const num = val => parseFloat(String(val || "0").replace(/,/g, "")) || 0;
+
+    let appState = { dailyLogs: [], renphoCheckIns: [], targets: {} };
+    let activeSeries = "both";
+    let chartInstance = null;
+
+    async function syncFromGoogleSheet() {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "Syncing...";
+      try {
+        const [intakeRes, renphoRes, targetsRes] = await Promise.all([
+          fetch(sheetCsvUrl("Daily_Intake"), { cache: "no-store" }),
+          fetch(sheetCsvUrl("Renpho_CheckIns"), { cache: "no-store" }),
+          fetch(sheetCsvUrl("Targets"), { cache: "no-store" })
+        ]);
+
+        if (!intakeRes.ok || !renphoRes.ok || !targetsRes.ok) {
+          throw new Error("Sheet not published yet");
+        }
+
+        const [intakeCsv, renphoCsv, targetsCsv] = await Promise.all([
+          intakeRes.text(),
+          renphoRes.text(),
+          targetsRes.text()
+        ]);
+
+        const intakeRows = rowsToObjects(parseCsv(intakeCsv));
+        const renphoRows = rowsToObjects(parseCsv(renphoCsv));
+        const targetRows = rowsToObjects(parseCsv(targetsCsv));
+
+        const targetsMap = {};
+        targetRows.forEach(t => { targetsMap[t.Metric] = num(t.Value); });
+
+        appState = {
+          dailyLogs: intakeRows.map(r => ({
+            date: r.Date,
+            label: r.Label || r.Date,
+            weightLb: num(r.Weight_lb),
+            calories: num(r.Calories_kcal),
+            proteinG: num(r.Protein_g),
+            carbsG: num(r.Carbs_g),
+            fatG: num(r.Fat_g),
+            notes: r.Notes || ""
+          })),
+          renphoCheckIns: renphoRows.map(r => ({
+            timestamp: r.Timestamp,
+            weightLb: num(r.Weight_lb),
+            bfPct: num(r.Body_Fat_Pct),
+            bfLb: num(r.Body_Fat_lb),
+            subqPct: num(r.Subcut_Fat_Pct),
+            visceral: num(r.Visceral_Fat),
+            musclePct: num(r.Muscle_Pct),
+            waterLb: num(r.Body_Water_lb),
+            bmi: num(r.BMI)
+          })),
+          targets: targetsMap
+        };
+
+        statusEl.textContent = "Live Sheet Connected";
+        document.getElementById("lastSyncTime").textContent = `Last synced: ${new Date().toLocaleTimeString()}`;
+        renderAll();
+      } catch (err) {
+        statusEl.textContent = "Publish Sheet to Web First";
+        document.getElementById("subtitle").textContent =
+          "In Google Sheets, click File → Share → Publish to web so this page can read live rows.";
+      }
+    }
+
+    function renderAll() {
+      const { dailyLogs, renphoCheckIns, targets } = appState;
+      const baseWeight = targets["Historical Baseline Weight"] || 180.0;
+      const goalWeight = targets["Goal Weight"] || 225.0;
+      const kcalLow = targets["Target Daily Calories (Low)"] || 3150;
+      const kcalHigh = targets["Target Daily Calories (High)"] || 3300;
+      const proteinGoal = targets["Daily Protein Target"] || 190;
+
+      document.getElementById("subtitle").textContent =
+        `Baseline: ${baseWeight.toFixed(1)} lb • Target: ${kcalLow.toLocaleString()}–${kcalHigh.toLocaleString()} kcal/day (~${proteinGoal}g P)`;
+
+      const latestRenpho = renphoCheckIns[renphoCheckIns.length - 1];
+      const latestLog = dailyLogs[dailyLogs.length - 1];
+      const currentWeight = latestRenpho ? latestRenpho.weightLb : (latestLog ? latestLog.weightLb : baseWeight);
+      const gainVsBase = (currentWeight - baseWeight).toFixed(1);
+      const avgKcal = dailyLogs.length
+        ? Math.round(dailyLogs.reduce((s, d) => s + d.calories, 0) / dailyLogs.length)
+        : 0;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi">
+          <div class="label">Latest Scale Weight</div>
+          <div class="value">${currentWeight.toFixed(1)} lb</div>
+          <div class="sub">+${gainVsBase} lb vs. ${baseWeight.toFixed(1)} lb baseline</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Renpho Body Fat / Muscle</div>
+          <div class="value">${latestRenpho ? `${latestRenpho.bfPct.toFixed(1)}% / ${latestRenpho.musclePct.toFixed(1)}%` : "—"}</div>
+          <div class="sub">${latestRenpho ? `Water: ${latestRenpho.waterLb.toFixed(1)} lb • Visceral: ${latestRenpho.visceral}` : "No Renpho rows"}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Daily Calorie Target</div>
+          <div class="value">${kcalLow.toLocaleString()}–${kcalHigh.toLocaleString()} kcal</div>
+          <div class="sub">Logged entries avg: ~${avgKcal.toLocaleString()} kcal</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Protein &amp; Milestone</div>
+          <div class="value">~${proteinGoal}g P / day</div>
+          <div class="sub">Goal milestone: ${goalWeight.toFixed(1)} lb</div>
+        </div>
+      `;
+
+      document.getElementById("intakeBody").innerHTML = dailyLogs.map(row => `
+        <tr>
+          <td>${row.date}</td>
+          <td><strong>${row.label}</strong></td>
+          <td>${row.weightLb.toFixed(1)} lb</td>
+          <td>${Math.round(row.calories).toLocaleString()} kcal</td>
+          <td>${row.proteinG}g</td>
+          <td>${row.carbsG}g</td>
+          <td>${row.fatG}g</td>
+          <td>${row.notes}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("renphoBody").innerHTML = [...renphoCheckIns].reverse().map(r => `
+        <tr>
+          <td><strong>${r.timestamp}</strong></td>
+          <td>${r.weightLb.toFixed(1)} lb</td>
+          <td>${r.bfPct.toFixed(1)}% (${r.bfLb.toFixed(1)} lb)</td>
+          <td>${r.subqPct.toFixed(1)}%</td>
+          <td>${r.visceral}</td>
+          <td>${r.musclePct.toFixed(1)}%</td>
+          <td>${r.waterLb.toFixed(1)} lb</td>
+          <td>${r.bmi.toFixed(1)}</td>
+        </tr>
+      `).join("");
+
+      renderChart();
+    }
+
+    function setSeries(mode, btn) {
+      activeSeries = mode;
+      document.querySelectorAll(".btn-group button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderChart();
+    }
+
+    function renderChart() {
+      const logs = appState.dailyLogs;
+      const labels = logs.map(d => d.label);
+      const datasets = [];
+
+      if (activeSeries === "both") {
+        datasets.push(
+          {
+            label: "Calories (kcal)",
+            data: logs.map(d => d.calories),
+            borderColor: "#38bdf8",
+            backgroundColor: "rgba(56, 189, 248, 0.15)",
+            yAxisID: "yLeft",
+            tension: 0.25,
+            borderWidth: 2.5
+          },
+          {
+            label: "Weight (lb)",
+            data: logs.map(d => d.weightLb),
+            borderColor: "#34d399",
+            backgroundColor: "rgba(52, 211, 153, 0.15)",
+            yAxisID: "yRight",
+            tension: 0.25,
+            borderWidth: 2.5
+          }
+        );
+      } else if (activeSeries === "macros") {
+        datasets.push(
+          { label: "Protein (g)", data: logs.map(d => d.proteinG), borderColor: "#34d399", yAxisID: "yLeft", tension: 0.25, borderWidth: 2.5 },
+          { label: "Carbs (g)", data: logs.map(d => d.carbsG), borderColor: "#38bdf8", yAxisID: "yLeft", tension: 0.25, borderWidth: 2.5 },
+          { label: "Fat (g)", data: logs.map(d => d.fatG), borderColor: "#fbbf24", yAxisID: "yLeft", tension: 0.25, borderWidth: 2.5 }
+        );
+      } else {
+        datasets.push({
+          label: "Weight (lb)",
+          data: logs.map(d => d.weightLb),
+          borderColor: "#34d399",
+          backgroundColor: "rgba(52, 211, 153, 0.15)",
+          yAxisID: "yRight",
+          tension: 0.25,
+          borderWidth: 2.5
+        });
+      }
+
+      const ctx = document.getElementById("trendChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#f8fafc" } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.12)" } },
+            yLeft: {
+              display: activeSeries !== "weight",
+              position: "left",
+              ticks: { color: "#38bdf8" },
+              grid: { color: "rgba(148,163,184,0.12)" }
+            },
+            yRight: {
+              display: activeSeries !== "macros",
+              position: "right",
+              ticks: { color: "#34d399" },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    syncFromGoogleSheet();
+    // Auto-refresh every 5 minutes while open
+    setInterval(syncFromGoogleSheet, 5 * 60 * 1000);
+  </script>
+</body>
+</html>
