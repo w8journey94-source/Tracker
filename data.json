@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-03",
+  "baselineWeightLb": 180.0,
+  "goalWeightLb": 225.0,
+  "latestWeightLb": 205.0,
+  "dailyAverageTargetKcal": "3,150–3,300",
+  "entries": [
+    { "label": "Dec 1", "calories": 3491, "weightLb": 202.8 },
+    { "label": "Dec 2 (AM)", "calories": 3601, "weightLb": 202.0 },
+    { "label": "Dec 2 (Final)", "calories": 3905, "weightLb": 204.0 },
+    { "label": "Dec 3 (AM)", "calories": 2715, "weightLb": 203.0 },
+    { "label": "Dec 3 (Evening)", "calories": 3823, "weightLb": 205.0 }
+  ],
+  "renphoCheckIns": [
+    {
+      "timestamp": "Dec 3, 2026 (3:25 PM)",
+      "weightLb": 205.0,
+      "bodyFatPct": 20.4,
+      "bodyFatLb": 41.8,
+      "subcutFatPct": 17.7,
+      "visceralFat": 9,
+      "musclePct": 75.6,
+      "bodyWaterLb": 117.8,
+      "bmi": 26.3
+    }
+  ]
+}
