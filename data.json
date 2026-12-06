@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-05",
-  "mode": "dec_2025_180_to_nov_190_to_dec_2026_averaged_renpho",
+  "mode": "dec2025_180_to_dec2026_trend_macros_rebalanced",
   "profile": {
     "height": "6'2\"",
     "age": 32,
@@ -55,9 +55,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.0,
       "calories": 2813,
-      "proteinG": 115.0,
-      "carbsG": 336.7,
-      "fatG": 111.8
+      "proteinG": 122.7,
+      "carbsG": 320.3,
+      "fatG": 115.7
     },
     {
       "date": "2025-12-02",
@@ -65,9 +65,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 179.9,
       "calories": 2605,
-      "proteinG": 127.1,
-      "carbsG": 301.4,
-      "fatG": 99.0
+      "proteinG": 129.8,
+      "carbsG": 268.7,
+      "fatG": 112.3
     },
     {
       "date": "2025-12-03",
@@ -75,9 +75,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.1,
       "calories": 2775,
-      "proteinG": 128.9,
-      "carbsG": 283.8,
-      "fatG": 124.9
+      "proteinG": 123.2,
+      "carbsG": 323.3,
+      "fatG": 109.9
     },
     {
       "date": "2025-12-04",
@@ -85,9 +85,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.0,
       "calories": 2672,
-      "proteinG": 132.5,
-      "carbsG": 271.6,
-      "fatG": 117.3
+      "proteinG": 131.6,
+      "carbsG": 287.2,
+      "fatG": 110.8
     },
     {
       "date": "2025-12-05",
@@ -95,9 +95,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 179.8,
       "calories": 3070,
-      "proteinG": 138.6,
-      "carbsG": 317.7,
-      "fatG": 138.3
+      "proteinG": 134.8,
+      "carbsG": 346.6,
+      "fatG": 127.2
     },
     {
       "date": "2025-12-06",
@@ -105,9 +105,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 179.8,
       "calories": 3029,
-      "proteinG": 140.4,
-      "carbsG": 314.2,
-      "fatG": 134.5
+      "proteinG": 127.2,
+      "carbsG": 320.4,
+      "fatG": 137.6
     },
     {
       "date": "2025-12-07",
@@ -115,9 +115,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.6,
       "calories": 2854,
-      "proteinG": 121.4,
-      "carbsG": 340.1,
-      "fatG": 112.0
+      "proteinG": 128.1,
+      "carbsG": 300.0,
+      "fatG": 126.8
     },
     {
       "date": "2025-12-08",
@@ -125,9 +125,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.6,
       "calories": 3117,
-      "proteinG": 131.3,
-      "carbsG": 378.2,
-      "fatG": 119.9
+      "proteinG": 125.6,
+      "carbsG": 360.3,
+      "fatG": 130.4
     },
     {
       "date": "2025-12-09",
@@ -135,9 +135,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.2,
       "calories": 2926,
-      "proteinG": 141.9,
-      "carbsG": 315.8,
-      "fatG": 121.7
+      "proteinG": 123.0,
+      "carbsG": 325.6,
+      "fatG": 125.7
     },
     {
       "date": "2025-12-10",
@@ -145,9 +145,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.8,
       "calories": 2715,
-      "proteinG": 119.7,
-      "carbsG": 307.3,
-      "fatG": 111.9
+      "proteinG": 129.7,
+      "carbsG": 286.6,
+      "fatG": 116.7
     },
     {
       "date": "2025-12-11",
@@ -155,9 +155,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.1,
       "calories": 3108,
-      "proteinG": 150.8,
-      "carbsG": 337.5,
-      "fatG": 128.3
+      "proteinG": 133.5,
+      "carbsG": 348.2,
+      "fatG": 131.3
     },
     {
       "date": "2025-12-12",
@@ -165,9 +165,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.7,
       "calories": 2805,
-      "proteinG": 133.5,
-      "carbsG": 300.4,
-      "fatG": 118.8
+      "proteinG": 125.3,
+      "carbsG": 324.4,
+      "fatG": 111.8
     },
     {
       "date": "2025-12-13",
@@ -175,9 +175,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.4,
       "calories": 2899,
-      "proteinG": 134.8,
-      "carbsG": 308.9,
-      "fatG": 124.9
+      "proteinG": 132.2,
+      "carbsG": 289.7,
+      "fatG": 134.6
     },
     {
       "date": "2025-12-14",
@@ -185,9 +185,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.7,
       "calories": 3001,
-      "proteinG": 140.3,
-      "carbsG": 338.4,
-      "fatG": 120.7
+      "proteinG": 129.5,
+      "carbsG": 304.6,
+      "fatG": 140.5
     },
     {
       "date": "2025-12-15",
@@ -195,9 +195,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.5,
       "calories": 2767,
-      "proteinG": 121.5,
-      "carbsG": 282.7,
-      "fatG": 127.8
+      "proteinG": 130.8,
+      "carbsG": 318.6,
+      "fatG": 107.7
     },
     {
       "date": "2025-12-16",
@@ -205,9 +205,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.4,
       "calories": 2829,
-      "proteinG": 111.5,
-      "carbsG": 321.2,
-      "fatG": 122.0
+      "proteinG": 127.6,
+      "carbsG": 314.7,
+      "fatG": 117.7
     },
     {
       "date": "2025-12-17",
@@ -215,9 +215,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.6,
       "calories": 2890,
-      "proteinG": 132.0,
-      "carbsG": 330.6,
-      "fatG": 115.5
+      "proteinG": 126.9,
+      "carbsG": 328.5,
+      "fatG": 118.7
     },
     {
       "date": "2025-12-18",
@@ -225,9 +225,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.4,
       "calories": 2701,
-      "proteinG": 132.6,
-      "carbsG": 270.6,
-      "fatG": 120.9
+      "proteinG": 137.5,
+      "carbsG": 279.7,
+      "fatG": 114.7
     },
     {
       "date": "2025-12-19",
@@ -235,9 +235,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.2,
       "calories": 2797,
-      "proteinG": 119.3,
-      "carbsG": 328.6,
-      "fatG": 111.7
+      "proteinG": 132.7,
+      "carbsG": 323.1,
+      "fatG": 108.2
     },
     {
       "date": "2025-12-20",
@@ -245,9 +245,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.8,
       "calories": 2496,
-      "proteinG": 112.9,
-      "carbsG": 295.1,
-      "fatG": 96.0
+      "proteinG": 128.1,
+      "carbsG": 252.3,
+      "fatG": 108.2
     },
     {
       "date": "2025-12-21",
@@ -255,9 +255,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.7,
       "calories": 2970,
-      "proteinG": 114.0,
-      "carbsG": 327.2,
-      "fatG": 133.9
+      "proteinG": 123.1,
+      "carbsG": 328.2,
+      "fatG": 129.4
     },
     {
       "date": "2025-12-22",
@@ -265,9 +265,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.6,
       "calories": 2553,
-      "proteinG": 102.0,
-      "carbsG": 274.8,
-      "fatG": 116.2
+      "proteinG": 132.5,
+      "carbsG": 268.1,
+      "fatG": 105.6
     },
     {
       "date": "2025-12-23",
@@ -275,9 +275,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.6,
       "calories": 2702,
-      "proteinG": 103.0,
-      "carbsG": 317.8,
-      "fatG": 113.2
+      "proteinG": 124.0,
+      "carbsG": 299.7,
+      "fatG": 111.9
     },
     {
       "date": "2025-12-24",
@@ -285,9 +285,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.4,
       "calories": 3018,
-      "proteinG": 125.8,
-      "carbsG": 318.2,
-      "fatG": 138.0
+      "proteinG": 135.5,
+      "carbsG": 334.2,
+      "fatG": 126.6
     },
     {
       "date": "2025-12-25",
@@ -295,9 +295,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.9,
       "calories": 2491,
-      "proteinG": 96.7,
-      "carbsG": 295.0,
-      "fatG": 102.7
+      "proteinG": 131.2,
+      "carbsG": 246.6,
+      "fatG": 108.9
     },
     {
       "date": "2025-12-26",
@@ -305,9 +305,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.0,
       "calories": 2850,
-      "proteinG": 114.4,
-      "carbsG": 346.1,
-      "fatG": 112.0
+      "proteinG": 127.0,
+      "carbsG": 322.8,
+      "fatG": 116.8
     },
     {
       "date": "2025-12-27",
@@ -315,9 +315,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.6,
       "calories": 3069,
-      "proteinG": 119.0,
-      "carbsG": 390.8,
-      "fatG": 114.4
+      "proteinG": 132.1,
+      "carbsG": 330.7,
+      "fatG": 135.3
     },
     {
       "date": "2025-12-28",
@@ -325,9 +325,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.4,
       "calories": 3084,
-      "proteinG": 147.2,
-      "carbsG": 349.5,
-      "fatG": 121.9
+      "proteinG": 124.9,
+      "carbsG": 357.6,
+      "fatG": 128.2
     },
     {
       "date": "2025-12-29",
@@ -335,9 +335,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.5,
       "calories": 2550,
-      "proteinG": 107.8,
-      "carbsG": 304.5,
-      "fatG": 100.1
+      "proteinG": 126.8,
+      "carbsG": 284.6,
+      "fatG": 100.4
     },
     {
       "date": "2025-12-30",
@@ -345,9 +345,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.0,
       "calories": 2835,
-      "proteinG": 119.3,
-      "carbsG": 330.9,
-      "fatG": 114.9
+      "proteinG": 123.3,
+      "carbsG": 313.7,
+      "fatG": 120.8
     },
     {
       "date": "2025-12-31",
@@ -355,9 +355,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.6,
       "calories": 2836,
-      "proteinG": 122.2,
-      "carbsG": 327.6,
-      "fatG": 115.2
+      "proteinG": 138.5,
+      "carbsG": 319.9,
+      "fatG": 111.4
     },
     {
       "date": "2026-01-01",
@@ -365,9 +365,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.0,
       "calories": 2861,
-      "proteinG": 131.8,
-      "carbsG": 291.6,
-      "fatG": 129.7
+      "proteinG": 134.0,
+      "carbsG": 315.3,
+      "fatG": 118.2
     },
     {
       "date": "2026-01-02",
@@ -375,9 +375,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.6,
       "calories": 2748,
-      "proteinG": 125.6,
-      "carbsG": 332.6,
-      "fatG": 101.7
+      "proteinG": 131.9,
+      "carbsG": 307.8,
+      "fatG": 109.9
     },
     {
       "date": "2026-01-03",
@@ -385,9 +385,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.8,
       "calories": 2641,
-      "proteinG": 112.9,
-      "carbsG": 310.6,
-      "fatG": 105.2
+      "proteinG": 131.8,
+      "carbsG": 261.0,
+      "fatG": 118.8
     },
     {
       "date": "2026-01-04",
@@ -395,9 +395,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.7,
       "calories": 2951,
-      "proteinG": 126.3,
-      "carbsG": 341.2,
-      "fatG": 120.1
+      "proteinG": 125.0,
+      "carbsG": 319.7,
+      "fatG": 130.2
     },
     {
       "date": "2026-01-05",
@@ -405,9 +405,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.3,
       "calories": 2541,
-      "proteinG": 120.7,
-      "carbsG": 260.5,
-      "fatG": 112.9
+      "proteinG": 140.0,
+      "carbsG": 242.2,
+      "fatG": 112.4
     },
     {
       "date": "2026-01-06",
@@ -415,9 +415,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 180.9,
       "calories": 2809,
-      "proteinG": 133.9,
-      "carbsG": 316.8,
-      "fatG": 111.8
+      "proteinG": 132.7,
+      "carbsG": 304.8,
+      "fatG": 117.6
     },
     {
       "date": "2026-01-07",
@@ -425,9 +425,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.6,
       "calories": 2752,
-      "proteinG": 122.9,
-      "carbsG": 310.2,
-      "fatG": 113.3
+      "proteinG": 135.6,
+      "carbsG": 301.7,
+      "fatG": 111.4
     },
     {
       "date": "2026-01-08",
@@ -435,9 +435,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.5,
       "calories": 2499,
-      "proteinG": 99.3,
-      "carbsG": 279.8,
-      "fatG": 109.2
+      "proteinG": 137.9,
+      "carbsG": 253.0,
+      "fatG": 103.9
     },
     {
       "date": "2026-01-09",
@@ -445,9 +445,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.3,
       "calories": 2660,
-      "proteinG": 108.5,
-      "carbsG": 295.5,
-      "fatG": 116.0
+      "proteinG": 131.9,
+      "carbsG": 271.4,
+      "fatG": 116.3
     },
     {
       "date": "2026-01-10",
@@ -455,9 +455,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.7,
       "calories": 2667,
-      "proteinG": 113.3,
-      "carbsG": 283.5,
-      "fatG": 120.0
+      "proteinG": 124.8,
+      "carbsG": 282.5,
+      "fatG": 115.3
     },
     {
       "date": "2026-01-11",
@@ -465,9 +465,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.4,
       "calories": 2839,
-      "proteinG": 114.4,
-      "carbsG": 340.4,
-      "fatG": 113.3
+      "proteinG": 121.8,
+      "carbsG": 321.0,
+      "fatG": 118.7
     },
     {
       "date": "2026-01-12",
@@ -475,9 +475,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.2,
       "calories": 2556,
-      "proteinG": 125.9,
-      "carbsG": 258.2,
-      "fatG": 113.3
+      "proteinG": 136.0,
+      "carbsG": 260.5,
+      "fatG": 107.8
     },
     {
       "date": "2026-01-13",
@@ -485,9 +485,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.2,
       "calories": 2580,
-      "proteinG": 103.9,
-      "carbsG": 280.1,
-      "fatG": 116.0
+      "proteinG": 131.6,
+      "carbsG": 270.9,
+      "fatG": 107.7
     },
     {
       "date": "2026-01-14",
@@ -495,9 +495,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.6,
       "calories": 2823,
-      "proteinG": 112.6,
-      "carbsG": 304.9,
-      "fatG": 128.1
+      "proteinG": 132.5,
+      "carbsG": 293.8,
+      "fatG": 124.2
     },
     {
       "date": "2026-01-15",
@@ -505,9 +505,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.1,
       "calories": 2674,
-      "proteinG": 104.0,
-      "carbsG": 307.6,
-      "fatG": 114.2
+      "proteinG": 128.0,
+      "carbsG": 290.4,
+      "fatG": 111.2
     },
     {
       "date": "2026-01-16",
@@ -515,9 +515,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.2,
       "calories": 2714,
-      "proteinG": 107.1,
-      "carbsG": 322.1,
-      "fatG": 110.8
+      "proteinG": 132.7,
+      "carbsG": 280.2,
+      "fatG": 118.0
     },
     {
       "date": "2026-01-17",
@@ -525,9 +525,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.7,
       "calories": 2854,
-      "proteinG": 123.0,
-      "carbsG": 351.1,
-      "fatG": 106.4
+      "proteinG": 131.7,
+      "carbsG": 294.2,
+      "fatG": 127.8
     },
     {
       "date": "2026-01-18",
@@ -535,9 +535,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.7,
       "calories": 2878,
-      "proteinG": 119.9,
-      "carbsG": 354.8,
-      "fatG": 108.8
+      "proteinG": 133.5,
+      "carbsG": 286.0,
+      "fatG": 133.3
     },
     {
       "date": "2026-01-19",
@@ -545,9 +545,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.8,
       "calories": 2683,
-      "proteinG": 133.1,
-      "carbsG": 265.6,
-      "fatG": 120.9
+      "proteinG": 129.7,
+      "carbsG": 275.3,
+      "fatG": 118.1
     },
     {
       "date": "2026-01-20",
@@ -555,9 +555,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.1,
       "calories": 2813,
-      "proteinG": 140.6,
-      "carbsG": 328.0,
-      "fatG": 104.3
+      "proteinG": 125.9,
+      "carbsG": 306.7,
+      "fatG": 120.3
     },
     {
       "date": "2026-01-21",
@@ -565,9 +565,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.3,
       "calories": 2865,
-      "proteinG": 119.1,
-      "carbsG": 299.7,
-      "fatG": 132.2
+      "proteinG": 138.1,
+      "carbsG": 308.6,
+      "fatG": 119.8
     },
     {
       "date": "2026-01-22",
@@ -575,9 +575,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.0,
       "calories": 2780,
-      "proteinG": 127.3,
-      "carbsG": 338.2,
-      "fatG": 102.0
+      "proteinG": 132.5,
+      "carbsG": 285.2,
+      "fatG": 123.2
     },
     {
       "date": "2026-01-23",
@@ -585,9 +585,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.0,
       "calories": 2764,
-      "proteinG": 105.4,
-      "carbsG": 304.4,
-      "fatG": 125.0
+      "proteinG": 142.2,
+      "carbsG": 277.3,
+      "fatG": 120.7
     },
     {
       "date": "2026-01-24",
@@ -595,9 +595,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.3,
       "calories": 2780,
-      "proteinG": 131.5,
-      "carbsG": 327.0,
-      "fatG": 105.1
+      "proteinG": 125.9,
+      "carbsG": 305.6,
+      "fatG": 117.1
     },
     {
       "date": "2026-01-25",
@@ -605,9 +605,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.2,
       "calories": 2781,
-      "proteinG": 138.1,
-      "carbsG": 301.1,
-      "fatG": 113.8
+      "proteinG": 122.8,
+      "carbsG": 293.7,
+      "fatG": 123.9
     },
     {
       "date": "2026-01-26",
@@ -615,9 +615,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.0,
       "calories": 2730,
-      "proteinG": 120.0,
-      "carbsG": 303.5,
-      "fatG": 115.1
+      "proteinG": 126.0,
+      "carbsG": 291.3,
+      "fatG": 117.9
     },
     {
       "date": "2026-01-27",
@@ -625,9 +625,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.6,
       "calories": 2488,
-      "proteinG": 102.0,
-      "carbsG": 278.6,
-      "fatG": 107.3
+      "proteinG": 131.7,
+      "carbsG": 257.9,
+      "fatG": 103.3
     },
     {
       "date": "2026-01-28",
@@ -635,9 +635,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.8,
       "calories": 2613,
-      "proteinG": 122.0,
-      "carbsG": 303.3,
-      "fatG": 101.3
+      "proteinG": 124.4,
+      "carbsG": 299.3,
+      "fatG": 102.0
     },
     {
       "date": "2026-01-29",
@@ -645,9 +645,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.2,
       "calories": 2573,
-      "proteinG": 123.9,
-      "carbsG": 289.2,
-      "fatG": 102.3
+      "proteinG": 135.4,
+      "carbsG": 251.8,
+      "fatG": 113.8
     },
     {
       "date": "2026-01-30",
@@ -655,9 +655,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.7,
       "calories": 2471,
-      "proteinG": 98.1,
-      "carbsG": 300.0,
-      "fatG": 97.6
+      "proteinG": 125.7,
+      "carbsG": 250.3,
+      "fatG": 107.4
     },
     {
       "date": "2026-01-31",
@@ -665,9 +665,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.3,
       "calories": 3215,
-      "proteinG": 152.7,
-      "carbsG": 363.5,
-      "fatG": 127.8
+      "proteinG": 122.8,
+      "carbsG": 353.2,
+      "fatG": 145.7
     },
     {
       "date": "2026-02-01",
@@ -675,9 +675,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.5,
       "calories": 2896,
-      "proteinG": 135.0,
-      "carbsG": 326.4,
-      "fatG": 116.7
+      "proteinG": 132.0,
+      "carbsG": 284.6,
+      "fatG": 136.6
     },
     {
       "date": "2026-02-02",
@@ -685,9 +685,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.2,
       "calories": 2473,
-      "proteinG": 108.5,
-      "carbsG": 269.2,
-      "fatG": 106.9
+      "proteinG": 137.2,
+      "carbsG": 243.8,
+      "fatG": 105.4
     },
     {
       "date": "2026-02-03",
@@ -695,9 +695,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.6,
       "calories": 2598,
-      "proteinG": 129.1,
-      "carbsG": 285.3,
-      "fatG": 104.5
+      "proteinG": 127.9,
+      "carbsG": 282.8,
+      "fatG": 106.1
     },
     {
       "date": "2026-02-04",
@@ -705,9 +705,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.3,
       "calories": 2510,
-      "proteinG": 109.1,
-      "carbsG": 287.3,
-      "fatG": 102.7
+      "proteinG": 135.7,
+      "carbsG": 246.6,
+      "fatG": 108.9
     },
     {
       "date": "2026-02-05",
@@ -715,9 +715,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.6,
       "calories": 2765,
-      "proteinG": 114.1,
-      "carbsG": 323.8,
-      "fatG": 112.6
+      "proteinG": 142.9,
+      "carbsG": 287.8,
+      "fatG": 115.8
     },
     {
       "date": "2026-02-06",
@@ -725,9 +725,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 181.9,
       "calories": 2637,
-      "proteinG": 117.0,
-      "carbsG": 298.4,
-      "fatG": 108.4
+      "proteinG": 138.1,
+      "carbsG": 284.4,
+      "fatG": 105.2
     },
     {
       "date": "2026-02-07",
@@ -735,9 +735,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.4,
       "calories": 2983,
-      "proteinG": 137.6,
-      "carbsG": 318.8,
-      "fatG": 128.6
+      "proteinG": 122.7,
+      "carbsG": 319.6,
+      "fatG": 134.9
     },
     {
       "date": "2026-02-08",
@@ -745,9 +745,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.4,
       "calories": 2805,
-      "proteinG": 110.0,
-      "carbsG": 334.8,
-      "fatG": 114.0
+      "proteinG": 135.9,
+      "carbsG": 269.8,
+      "fatG": 131.3
     },
     {
       "date": "2026-02-09",
@@ -755,9 +755,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.1,
       "calories": 2672,
-      "proteinG": 101.0,
-      "carbsG": 314.1,
-      "fatG": 112.4
+      "proteinG": 134.4,
+      "carbsG": 295.2,
+      "fatG": 106.0
     },
     {
       "date": "2026-02-10",
@@ -765,9 +765,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.3,
       "calories": 2974,
-      "proteinG": 138.7,
-      "carbsG": 340.0,
-      "fatG": 117.7
+      "proteinG": 137.6,
+      "carbsG": 308.8,
+      "fatG": 132.0
     },
     {
       "date": "2026-02-11",
@@ -775,9 +775,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.0,
       "calories": 2764,
-      "proteinG": 128.1,
-      "carbsG": 302.6,
-      "fatG": 115.7
+      "proteinG": 139.6,
+      "carbsG": 275.9,
+      "fatG": 122.4
     },
     {
       "date": "2026-02-12",
@@ -785,9 +785,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.5,
       "calories": 2639,
-      "proteinG": 120.7,
-      "carbsG": 308.9,
-      "fatG": 102.3
+      "proteinG": 131.0,
+      "carbsG": 282.2,
+      "fatG": 109.6
     },
     {
       "date": "2026-02-13",
@@ -795,9 +795,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.3,
       "calories": 2853,
-      "proteinG": 118.3,
-      "carbsG": 295.9,
-      "fatG": 132.9
+      "proteinG": 140.4,
+      "carbsG": 302.4,
+      "fatG": 120.2
     },
     {
       "date": "2026-02-14",
@@ -805,9 +805,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.3,
       "calories": 3106,
-      "proteinG": 139.2,
-      "carbsG": 322.5,
-      "fatG": 139.9
+      "proteinG": 122.5,
+      "carbsG": 359.8,
+      "fatG": 130.8
     },
     {
       "date": "2026-02-15",
@@ -815,9 +815,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.2,
       "calories": 2820,
-      "proteinG": 108.1,
-      "carbsG": 348.7,
-      "fatG": 110.3
+      "proteinG": 120.8,
+      "carbsG": 286.1,
+      "fatG": 132.5
     },
     {
       "date": "2026-02-16",
@@ -825,9 +825,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.7,
       "calories": 2816,
-      "proteinG": 109.0,
-      "carbsG": 319.8,
-      "fatG": 122.3
+      "proteinG": 126.5,
+      "carbsG": 316.4,
+      "fatG": 116.0
     },
     {
       "date": "2026-02-17",
@@ -835,9 +835,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.0,
       "calories": 2599,
-      "proteinG": 110.0,
-      "carbsG": 306.2,
-      "fatG": 103.8
+      "proteinG": 132.5,
+      "carbsG": 262.5,
+      "fatG": 113.2
     },
     {
       "date": "2026-02-18",
@@ -845,9 +845,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.9,
       "calories": 2692,
-      "proteinG": 110.7,
-      "carbsG": 328.5,
-      "fatG": 103.9
+      "proteinG": 126.3,
+      "carbsG": 291.5,
+      "fatG": 113.4
     },
     {
       "date": "2026-02-19",
@@ -855,9 +855,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.6,
       "calories": 2770,
-      "proteinG": 138.2,
-      "carbsG": 301.8,
-      "fatG": 112.2
+      "proteinG": 131.8,
+      "carbsG": 305.2,
+      "fatG": 113.6
     },
     {
       "date": "2026-02-20",
@@ -865,9 +865,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.2,
       "calories": 2592,
-      "proteinG": 121.5,
-      "carbsG": 257.8,
-      "fatG": 119.4
+      "proteinG": 131.5,
+      "carbsG": 283.2,
+      "fatG": 103.7
     },
     {
       "date": "2026-02-21",
@@ -875,9 +875,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.0,
       "calories": 2966,
-      "proteinG": 120.2,
-      "carbsG": 317.3,
-      "fatG": 135.1
+      "proteinG": 136.8,
+      "carbsG": 302.5,
+      "fatG": 134.3
     },
     {
       "date": "2026-02-22",
@@ -885,9 +885,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.7,
       "calories": 2789,
-      "proteinG": 119.2,
-      "carbsG": 309.2,
-      "fatG": 119.5
+      "proteinG": 134.0,
+      "carbsG": 293.5,
+      "fatG": 119.9
     },
     {
       "date": "2026-02-23",
@@ -895,9 +895,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.5,
       "calories": 2924,
-      "proteinG": 131.0,
-      "carbsG": 349.6,
-      "fatG": 111.3
+      "proteinG": 135.6,
+      "carbsG": 320.6,
+      "fatG": 122.1
     },
     {
       "date": "2026-02-24",
@@ -905,9 +905,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.5,
       "calories": 2883,
-      "proteinG": 127.1,
-      "carbsG": 326.1,
-      "fatG": 118.9
+      "proteinG": 132.1,
+      "carbsG": 311.7,
+      "fatG": 123.1
     },
     {
       "date": "2026-02-25",
@@ -915,9 +915,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.5,
       "calories": 2953,
-      "proteinG": 112.1,
-      "carbsG": 378.2,
-      "fatG": 110.2
+      "proteinG": 138.7,
+      "carbsG": 335.3,
+      "fatG": 117.4
     },
     {
       "date": "2026-02-26",
@@ -925,9 +925,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.4,
       "calories": 2738,
-      "proteinG": 119.9,
-      "carbsG": 306.3,
-      "fatG": 114.8
+      "proteinG": 134.1,
+      "carbsG": 301.0,
+      "fatG": 110.8
     },
     {
       "date": "2026-02-27",
@@ -935,9 +935,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.6,
       "calories": 2734,
-      "proteinG": 105.6,
-      "carbsG": 348.2,
-      "fatG": 102.1
+      "proteinG": 143.4,
+      "carbsG": 296.1,
+      "fatG": 108.4
     },
     {
       "date": "2026-02-28",
@@ -945,9 +945,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.6,
       "calories": 2708,
-      "proteinG": 130.0,
-      "carbsG": 263.7,
-      "fatG": 125.9
+      "proteinG": 129.5,
+      "carbsG": 262.0,
+      "fatG": 126.9
     },
     {
       "date": "2026-03-01",
@@ -955,9 +955,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.8,
       "calories": 2750,
-      "proteinG": 104.4,
-      "carbsG": 307.3,
-      "fatG": 122.6
+      "proteinG": 128.0,
+      "carbsG": 272.4,
+      "fatG": 127.6
     },
     {
       "date": "2026-03-02",
@@ -965,9 +965,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.4,
       "calories": 2550,
-      "proteinG": 106.7,
-      "carbsG": 307.8,
-      "fatG": 99.1
+      "proteinG": 130.2,
+      "carbsG": 258.3,
+      "fatG": 110.7
     },
     {
       "date": "2026-03-03",
@@ -975,9 +975,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.7,
       "calories": 2859,
-      "proteinG": 123.0,
-      "carbsG": 294.5,
-      "fatG": 132.1
+      "proteinG": 142.9,
+      "carbsG": 313.4,
+      "fatG": 114.9
     },
     {
       "date": "2026-03-04",
@@ -985,9 +985,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.5,
       "calories": 2454,
-      "proteinG": 99.4,
-      "carbsG": 307.8,
-      "fatG": 91.7
+      "proteinG": 136.2,
+      "carbsG": 235.3,
+      "fatG": 107.6
     },
     {
       "date": "2026-03-05",
@@ -995,9 +995,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.0,
       "calories": 2535,
-      "proteinG": 103.2,
-      "carbsG": 265.3,
-      "fatG": 117.9
+      "proteinG": 135.6,
+      "carbsG": 242.7,
+      "fatG": 113.6
     },
     {
       "date": "2026-03-06",
@@ -1005,9 +1005,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.2,
       "calories": 2831,
-      "proteinG": 130.4,
-      "carbsG": 291.2,
-      "fatG": 127.2
+      "proteinG": 129.7,
+      "carbsG": 296.6,
+      "fatG": 125.1
     },
     {
       "date": "2026-03-07",
@@ -1015,9 +1015,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.6,
       "calories": 2837,
-      "proteinG": 127.1,
-      "carbsG": 334.0,
-      "fatG": 110.3
+      "proteinG": 127.0,
+      "carbsG": 297.2,
+      "fatG": 126.7
     },
     {
       "date": "2026-03-08",
@@ -1025,9 +1025,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 182.9,
       "calories": 2797,
-      "proteinG": 118.1,
-      "carbsG": 292.2,
-      "fatG": 128.4
+      "proteinG": 127.7,
+      "carbsG": 302.6,
+      "fatG": 119.5
     },
     {
       "date": "2026-03-09",
@@ -1035,9 +1035,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.5,
       "calories": 2481,
-      "proteinG": 124.0,
-      "carbsG": 251.4,
-      "fatG": 108.8
+      "proteinG": 132.8,
+      "carbsG": 256.1,
+      "fatG": 102.8
     },
     {
       "date": "2026-03-10",
@@ -1045,9 +1045,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.4,
       "calories": 2491,
-      "proteinG": 112.6,
-      "carbsG": 257.9,
-      "fatG": 112.1
+      "proteinG": 132.0,
+      "carbsG": 253.6,
+      "fatG": 105.4
     },
     {
       "date": "2026-03-11",
@@ -1055,9 +1055,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.2,
       "calories": 2732,
-      "proteinG": 106.0,
-      "carbsG": 346.4,
-      "fatG": 102.5
+      "proteinG": 141.8,
+      "carbsG": 283.9,
+      "fatG": 114.4
     },
     {
       "date": "2026-03-12",
@@ -1065,9 +1065,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.2,
       "calories": 2510,
-      "proteinG": 112.3,
-      "carbsG": 257.4,
-      "fatG": 114.6
+      "proteinG": 135.9,
+      "carbsG": 258.0,
+      "fatG": 103.9
     },
     {
       "date": "2026-03-13",
@@ -1075,9 +1075,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.2,
       "calories": 2876,
-      "proteinG": 132.3,
-      "carbsG": 306.1,
-      "fatG": 124.7
+      "proteinG": 136.2,
+      "carbsG": 322.4,
+      "fatG": 115.7
     },
     {
       "date": "2026-03-14",
@@ -1085,9 +1085,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 2496,
-      "proteinG": 110.2,
-      "carbsG": 296.9,
-      "fatG": 96.4
+      "proteinG": 135.4,
+      "carbsG": 225.8,
+      "fatG": 116.8
     },
     {
       "date": "2026-03-15",
@@ -1095,9 +1095,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.4,
       "calories": 2910,
-      "proteinG": 135.1,
-      "carbsG": 345.4,
-      "fatG": 109.8
+      "proteinG": 135.7,
+      "carbsG": 283.5,
+      "fatG": 137.0
     },
     {
       "date": "2026-03-16",
@@ -1105,9 +1105,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.3,
       "calories": 2822,
-      "proteinG": 136.4,
-      "carbsG": 323.2,
-      "fatG": 109.3
+      "proteinG": 131.6,
+      "carbsG": 288.7,
+      "fatG": 126.7
     },
     {
       "date": "2026-03-17",
@@ -1115,9 +1115,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 2762,
-      "proteinG": 109.6,
-      "carbsG": 330.7,
-      "fatG": 111.2
+      "proteinG": 144.3,
+      "carbsG": 277.7,
+      "fatG": 119.4
     },
     {
       "date": "2026-03-18",
@@ -1125,9 +1125,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.4,
       "calories": 2770,
-      "proteinG": 136.0,
-      "carbsG": 286.5,
-      "fatG": 120.0
+      "proteinG": 135.1,
+      "carbsG": 283.2,
+      "fatG": 121.9
     },
     {
       "date": "2026-03-19",
@@ -1135,9 +1135,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.0,
       "calories": 2720,
-      "proteinG": 130.4,
-      "carbsG": 308.6,
-      "fatG": 107.1
+      "proteinG": 143.3,
+      "carbsG": 271.2,
+      "fatG": 118.0
     },
     {
       "date": "2026-03-20",
@@ -1145,9 +1145,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.3,
       "calories": 2546,
-      "proteinG": 102.4,
-      "carbsG": 319.7,
-      "fatG": 95.3
+      "proteinG": 145.8,
+      "carbsG": 252.3,
+      "fatG": 106.0
     },
     {
       "date": "2026-03-21",
@@ -1155,9 +1155,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.3,
       "calories": 2991,
-      "proteinG": 132.1,
-      "carbsG": 322.7,
-      "fatG": 130.2
+      "proteinG": 123.9,
+      "carbsG": 317.2,
+      "fatG": 136.3
     },
     {
       "date": "2026-03-22",
@@ -1165,9 +1165,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.4,
       "calories": 2713,
-      "proteinG": 127.0,
-      "carbsG": 312.1,
-      "fatG": 106.3
+      "proteinG": 131.5,
+      "carbsG": 269.2,
+      "fatG": 123.3
     },
     {
       "date": "2026-03-23",
@@ -1175,9 +1175,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.0,
       "calories": 2904,
-      "proteinG": 136.9,
-      "carbsG": 302.0,
-      "fatG": 127.6
+      "proteinG": 129.4,
+      "carbsG": 311.3,
+      "fatG": 126.8
     },
     {
       "date": "2026-03-24",
@@ -1185,9 +1185,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 3004,
-      "proteinG": 145.3,
+      "proteinG": 138.4,
       "carbsG": 322.9,
-      "fatG": 125.7
+      "fatG": 128.8
     },
     {
       "date": "2026-03-25",
@@ -1195,9 +1195,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.8,
       "calories": 2531,
-      "proteinG": 96.5,
-      "carbsG": 274.1,
-      "fatG": 116.5
+      "proteinG": 132.0,
+      "carbsG": 265.2,
+      "fatG": 104.7
     },
     {
       "date": "2026-03-26",
@@ -1205,9 +1205,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 2771,
-      "proteinG": 127.9,
-      "carbsG": 298.0,
-      "fatG": 118.6
+      "proteinG": 133.0,
+      "carbsG": 292.8,
+      "fatG": 118.7
     },
     {
       "date": "2026-03-27",
@@ -1215,9 +1215,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 2676,
-      "proteinG": 122.1,
-      "carbsG": 308.8,
-      "fatG": 105.8
+      "proteinG": 129.8,
+      "carbsG": 291.1,
+      "fatG": 110.3
     },
     {
       "date": "2026-03-28",
@@ -1225,9 +1225,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 3049,
-      "proteinG": 117.8,
-      "carbsG": 339.4,
-      "fatG": 135.6
+      "proteinG": 138.9,
+      "carbsG": 324.9,
+      "fatG": 132.6
     },
     {
       "date": "2026-03-29",
@@ -1235,9 +1235,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.5,
       "calories": 2893,
-      "proteinG": 121.5,
-      "carbsG": 333.6,
-      "fatG": 119.2
+      "proteinG": 134.0,
+      "carbsG": 284.8,
+      "fatG": 135.3
     },
     {
       "date": "2026-03-30",
@@ -1245,9 +1245,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 2713,
-      "proteinG": 111.4,
-      "carbsG": 303.2,
-      "fatG": 117.2
+      "proteinG": 141.9,
+      "carbsG": 287.2,
+      "fatG": 110.7
     },
     {
       "date": "2026-03-31",
@@ -1255,9 +1255,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.8,
       "calories": 2834,
-      "proteinG": 131.9,
-      "carbsG": 313.4,
-      "fatG": 117.0
+      "proteinG": 140.3,
+      "carbsG": 296.5,
+      "fatG": 120.8
     },
     {
       "date": "2026-04-01",
@@ -1265,9 +1265,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.9,
       "calories": 2524,
-      "proteinG": 108.8,
-      "carbsG": 292.5,
-      "fatG": 102.1
+      "proteinG": 133.6,
+      "carbsG": 244.9,
+      "fatG": 112.2
     },
     {
       "date": "2026-04-02",
@@ -1275,9 +1275,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 2735,
-      "proteinG": 135.0,
-      "carbsG": 285.0,
-      "fatG": 117.2
+      "proteinG": 133.7,
+      "carbsG": 294.2,
+      "fatG": 113.7
     },
     {
       "date": "2026-04-03",
@@ -1285,9 +1285,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.3,
       "calories": 2822,
-      "proteinG": 127.5,
-      "carbsG": 324.2,
-      "fatG": 112.8
+      "proteinG": 133.7,
+      "carbsG": 316.7,
+      "fatG": 113.4
     },
     {
       "date": "2026-04-04",
@@ -1295,9 +1295,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.6,
       "calories": 2950,
-      "proteinG": 116.8,
-      "carbsG": 311.3,
-      "fatG": 137.5
+      "proteinG": 129.3,
+      "carbsG": 292.1,
+      "fatG": 140.5
     },
     {
       "date": "2026-04-05",
@@ -1305,9 +1305,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.7,
       "calories": 2688,
-      "proteinG": 124.3,
-      "carbsG": 267.6,
-      "fatG": 124.5
+      "proteinG": 136.1,
+      "carbsG": 264.1,
+      "fatG": 120.8
     },
     {
       "date": "2026-04-06",
@@ -1315,9 +1315,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.9,
       "calories": 2908,
-      "proteinG": 137.2,
-      "carbsG": 329.7,
-      "fatG": 115.6
+      "proteinG": 128.8,
+      "carbsG": 333.8,
+      "fatG": 117.5
     },
     {
       "date": "2026-04-07",
@@ -1325,9 +1325,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.4,
       "calories": 2829,
-      "proteinG": 107.1,
-      "carbsG": 303.4,
-      "fatG": 131.9
+      "proteinG": 128.6,
+      "carbsG": 320.4,
+      "fatG": 114.8
     },
     {
       "date": "2026-04-08",
@@ -1335,9 +1335,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.3,
       "calories": 2751,
-      "proteinG": 120.9,
-      "carbsG": 279.3,
-      "fatG": 127.8
+      "proteinG": 142.1,
+      "carbsG": 278.8,
+      "fatG": 118.6
     },
     {
       "date": "2026-04-09",
@@ -1345,9 +1345,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.9,
       "calories": 2738,
-      "proteinG": 113.5,
-      "carbsG": 299.2,
-      "fatG": 120.8
+      "proteinG": 146.7,
+      "carbsG": 279.9,
+      "fatG": 114.6
     },
     {
       "date": "2026-04-10",
@@ -1355,9 +1355,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.3,
       "calories": 2511,
-      "proteinG": 118.7,
-      "carbsG": 296.9,
-      "fatG": 94.3
+      "proteinG": 144.0,
+      "carbsG": 239.1,
+      "fatG": 108.7
     },
     {
       "date": "2026-04-11",
@@ -1365,9 +1365,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.4,
       "calories": 2868,
-      "proteinG": 132.1,
-      "carbsG": 288.6,
-      "fatG": 131.7
+      "proteinG": 134.7,
+      "carbsG": 284.7,
+      "fatG": 132.3
     },
     {
       "date": "2026-04-12",
@@ -1375,9 +1375,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.5,
       "calories": 3119,
-      "proteinG": 119.0,
-      "carbsG": 358.8,
-      "fatG": 134.2
+      "proteinG": 139.8,
+      "carbsG": 327.8,
+      "fatG": 138.7
     },
     {
       "date": "2026-04-13",
@@ -1385,9 +1385,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.9,
       "calories": 2967,
-      "proteinG": 133.0,
-      "carbsG": 301.6,
-      "fatG": 136.5
+      "proteinG": 132.9,
+      "carbsG": 324.9,
+      "fatG": 126.2
     },
     {
       "date": "2026-04-14",
@@ -1395,9 +1395,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.2,
       "calories": 3042,
-      "proteinG": 124.1,
-      "carbsG": 374.3,
-      "fatG": 116.5
+      "proteinG": 148.0,
+      "carbsG": 305.5,
+      "fatG": 136.4
     },
     {
       "date": "2026-04-15",
@@ -1405,9 +1405,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.2,
       "calories": 2654,
-      "proteinG": 104.9,
-      "carbsG": 324.8,
-      "fatG": 103.9
+      "proteinG": 142.4,
+      "carbsG": 253.8,
+      "fatG": 118.8
     },
     {
       "date": "2026-04-16",
@@ -1415,9 +1415,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.1,
       "calories": 2692,
-      "proteinG": 115.3,
-      "carbsG": 325.5,
-      "fatG": 103.2
+      "proteinG": 142.3,
+      "carbsG": 257.4,
+      "fatG": 121.5
     },
     {
       "date": "2026-04-17",
@@ -1425,9 +1425,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.7,
       "calories": 2852,
-      "proteinG": 137.5,
-      "carbsG": 302.8,
-      "fatG": 121.2
+      "proteinG": 136.3,
+      "carbsG": 286.2,
+      "fatG": 129.1
     },
     {
       "date": "2026-04-18",
@@ -1435,9 +1435,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 183.8,
       "calories": 2995,
-      "proteinG": 116.9,
-      "carbsG": 370.8,
-      "fatG": 116.0
+      "proteinG": 129.0,
+      "carbsG": 303.8,
+      "fatG": 140.4
     },
     {
       "date": "2026-04-19",
@@ -1445,9 +1445,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.1,
       "calories": 2629,
-      "proteinG": 118.3,
-      "carbsG": 305.8,
-      "fatG": 103.6
+      "proteinG": 130.8,
+      "carbsG": 272.5,
+      "fatG": 112.9
     },
     {
       "date": "2026-04-20",
@@ -1455,9 +1455,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.2,
       "calories": 2693,
-      "proteinG": 108.5,
-      "carbsG": 328.5,
-      "fatG": 105.0
+      "proteinG": 142.8,
+      "carbsG": 278.1,
+      "fatG": 112.2
     },
     {
       "date": "2026-04-21",
@@ -1465,9 +1465,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.6,
       "calories": 2680,
-      "proteinG": 131.0,
-      "carbsG": 300.7,
-      "fatG": 105.9
+      "proteinG": 148.3,
+      "carbsG": 253.4,
+      "fatG": 119.3
     },
     {
       "date": "2026-04-22",
@@ -1475,9 +1475,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.2,
       "calories": 2558,
-      "proteinG": 127.7,
-      "carbsG": 275.8,
-      "fatG": 104.9
+      "proteinG": 131.7,
+      "carbsG": 252.6,
+      "fatG": 113.4
     },
     {
       "date": "2026-04-23",
@@ -1485,9 +1485,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.3,
       "calories": 2790,
-      "proteinG": 130.9,
-      "carbsG": 309.9,
-      "fatG": 114.1
+      "proteinG": 135.7,
+      "carbsG": 278.7,
+      "fatG": 125.8
     },
     {
       "date": "2026-04-24",
@@ -1495,9 +1495,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.3,
       "calories": 2549,
-      "proteinG": 97.7,
-      "carbsG": 297.2,
-      "fatG": 107.7
+      "proteinG": 140.1,
+      "carbsG": 256.3,
+      "fatG": 107.0
     },
     {
       "date": "2026-04-25",
@@ -1505,9 +1505,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.6,
       "calories": 2738,
-      "proteinG": 105.5,
-      "carbsG": 296.2,
-      "fatG": 125.7
+      "proteinG": 133.7,
+      "carbsG": 261.9,
+      "fatG": 128.4
     },
     {
       "date": "2026-04-26",
@@ -1515,9 +1515,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.5,
       "calories": 2678,
-      "proteinG": 109.8,
-      "carbsG": 310.0,
-      "fatG": 111.0
+      "proteinG": 125.3,
+      "carbsG": 265.0,
+      "fatG": 124.1
     },
     {
       "date": "2026-04-27",
@@ -1525,9 +1525,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.0,
       "calories": 2847,
-      "proteinG": 115.6,
-      "carbsG": 350.7,
-      "fatG": 109.1
+      "proteinG": 132.4,
+      "carbsG": 317.8,
+      "fatG": 116.2
     },
     {
       "date": "2026-04-28",
@@ -1535,9 +1535,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.6,
       "calories": 2636,
-      "proteinG": 123.3,
-      "carbsG": 273.8,
-      "fatG": 116.4
+      "proteinG": 136.8,
+      "carbsG": 262.8,
+      "fatG": 115.3
     },
     {
       "date": "2026-04-29",
@@ -1545,9 +1545,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.6,
       "calories": 2826,
-      "proteinG": 126.1,
-      "carbsG": 301.6,
-      "fatG": 123.9
+      "proteinG": 142.8,
+      "carbsG": 307.4,
+      "fatG": 113.9
     },
     {
       "date": "2026-04-30",
@@ -1555,9 +1555,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.7,
       "calories": 2367,
-      "proteinG": 117.5,
-      "carbsG": 251.0,
-      "fatG": 99.2
+      "proteinG": 141.4,
+      "carbsG": 225.9,
+      "fatG": 99.8
     },
     {
       "date": "2026-05-01",
@@ -1565,9 +1565,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.9,
       "calories": 2557,
-      "proteinG": 97.0,
-      "carbsG": 277.7,
-      "fatG": 117.6
+      "proteinG": 137.8,
+      "carbsG": 262.7,
+      "fatG": 106.1
     },
     {
       "date": "2026-05-02",
@@ -1575,9 +1575,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.7,
       "calories": 3116,
-      "proteinG": 137.4,
-      "carbsG": 366.0,
-      "fatG": 122.5
+      "proteinG": 131.5,
+      "carbsG": 337.7,
+      "fatG": 137.7
     },
     {
       "date": "2026-05-03",
@@ -1585,9 +1585,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.0,
       "calories": 2813,
-      "proteinG": 107.3,
-      "carbsG": 363.1,
-      "fatG": 103.5
+      "proteinG": 126.2,
+      "carbsG": 285.9,
+      "fatG": 129.4
     },
     {
       "date": "2026-05-04",
@@ -1595,9 +1595,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.7,
       "calories": 2921,
-      "proteinG": 119.3,
-      "carbsG": 335.1,
-      "fatG": 122.6
+      "proteinG": 143.2,
+      "carbsG": 288.6,
+      "fatG": 132.6
     },
     {
       "date": "2026-05-05",
@@ -1605,9 +1605,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.2,
       "calories": 2562,
-      "proteinG": 117.2,
-      "carbsG": 284.3,
-      "fatG": 106.2
+      "proteinG": 144.1,
+      "carbsG": 251.9,
+      "fatG": 108.7
     },
     {
       "date": "2026-05-06",
@@ -1615,9 +1615,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.0,
       "calories": 2718,
-      "proteinG": 130.1,
-      "carbsG": 277.6,
-      "fatG": 120.8
+      "proteinG": 135.5,
+      "carbsG": 292.9,
+      "fatG": 111.6
     },
     {
       "date": "2026-05-07",
@@ -1625,9 +1625,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.3,
       "calories": 2670,
-      "proteinG": 123.5,
-      "carbsG": 284.1,
-      "fatG": 115.5
+      "proteinG": 130.5,
+      "carbsG": 285.9,
+      "fatG": 111.6
     },
     {
       "date": "2026-05-08",
@@ -1635,9 +1635,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.7,
       "calories": 2699,
-      "proteinG": 111.1,
-      "carbsG": 325.6,
-      "fatG": 105.8
+      "proteinG": 139.8,
+      "carbsG": 281.6,
+      "fatG": 112.6
     },
     {
       "date": "2026-05-09",
@@ -1645,9 +1645,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.9,
       "calories": 2918,
-      "proteinG": 124.4,
-      "carbsG": 315.8,
-      "fatG": 128.6
+      "proteinG": 129.9,
+      "carbsG": 282.5,
+      "fatG": 140.9
     },
     {
       "date": "2026-05-10",
@@ -1655,9 +1655,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.5,
       "calories": 2684,
-      "proteinG": 129.9,
-      "carbsG": 306.0,
-      "fatG": 104.5
+      "proteinG": 134.9,
+      "carbsG": 247.9,
+      "fatG": 128.1
     },
     {
       "date": "2026-05-11",
@@ -1665,9 +1665,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.6,
       "calories": 2877,
-      "proteinG": 132.5,
-      "carbsG": 321.0,
-      "fatG": 118.1
+      "proteinG": 141.3,
+      "carbsG": 293.7,
+      "fatG": 126.3
     },
     {
       "date": "2026-05-12",
@@ -1675,9 +1675,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.2,
       "calories": 2792,
-      "proteinG": 138.5,
-      "carbsG": 323.0,
-      "fatG": 105.1
+      "proteinG": 149.9,
+      "carbsG": 277.0,
+      "fatG": 120.5
     },
     {
       "date": "2026-05-13",
@@ -1686,8 +1686,8 @@
       "weightLb": 184.7,
       "calories": 2764,
       "proteinG": 135.8,
-      "carbsG": 293.3,
-      "fatG": 116.4
+      "carbsG": 282.5,
+      "fatG": 121.2
     },
     {
       "date": "2026-05-14",
@@ -1695,9 +1695,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.3,
       "calories": 2985,
-      "proteinG": 145.1,
-      "carbsG": 325.3,
-      "fatG": 122.6
+      "proteinG": 146.0,
+      "carbsG": 317.5,
+      "fatG": 125.7
     },
     {
       "date": "2026-05-15",
@@ -1705,9 +1705,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.9,
       "calories": 2752,
-      "proteinG": 122.6,
-      "carbsG": 302.2,
-      "fatG": 117.0
+      "proteinG": 143.8,
+      "carbsG": 294.0,
+      "fatG": 111.2
     },
     {
       "date": "2026-05-16",
@@ -1715,9 +1715,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.8,
       "calories": 2732,
-      "proteinG": 116.7,
-      "carbsG": 325.8,
-      "fatG": 106.9
+      "proteinG": 142.6,
+      "carbsG": 259.2,
+      "fatG": 125.0
     },
     {
       "date": "2026-05-17",
@@ -1725,9 +1725,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.7,
       "calories": 3039,
-      "proteinG": 150.6,
-      "carbsG": 334.6,
-      "fatG": 122.0
+      "proteinG": 142.4,
+      "carbsG": 296.5,
+      "fatG": 142.6
     },
     {
       "date": "2026-05-18",
@@ -1735,9 +1735,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.6,
       "calories": 2589,
-      "proteinG": 118.5,
-      "carbsG": 292.7,
-      "fatG": 104.9
+      "proteinG": 147.7,
+      "carbsG": 234.3,
+      "fatG": 117.9
     },
     {
       "date": "2026-05-19",
@@ -1745,9 +1745,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.2,
       "calories": 2717,
-      "proteinG": 126.5,
-      "carbsG": 281.4,
-      "fatG": 120.6
+      "proteinG": 149.1,
+      "carbsG": 269.6,
+      "fatG": 115.8
     },
     {
       "date": "2026-05-20",
@@ -1755,9 +1755,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.2,
       "calories": 2856,
-      "proteinG": 142.3,
-      "carbsG": 289.8,
-      "fatG": 125.3
+      "proteinG": 150.5,
+      "carbsG": 269.8,
+      "fatG": 130.5
     },
     {
       "date": "2026-05-21",
@@ -1765,9 +1765,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.8,
       "calories": 2618,
-      "proteinG": 108.0,
-      "carbsG": 283.2,
-      "fatG": 117.0
+      "proteinG": 136.3,
+      "carbsG": 252.9,
+      "fatG": 117.9
     },
     {
       "date": "2026-05-22",
@@ -1775,9 +1775,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.1,
       "calories": 2727,
-      "proteinG": 105.2,
-      "carbsG": 305.6,
-      "fatG": 120.4
+      "proteinG": 138.1,
+      "carbsG": 288.8,
+      "fatG": 113.3
     },
     {
       "date": "2026-05-23",
@@ -1785,9 +1785,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.5,
       "calories": 2981,
-      "proteinG": 113.7,
-      "carbsG": 371.4,
-      "fatG": 115.6
+      "proteinG": 131.8,
+      "carbsG": 299.8,
+      "fatG": 139.4
     },
     {
       "date": "2026-05-24",
@@ -1795,9 +1795,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.7,
       "calories": 2978,
-      "proteinG": 125.1,
-      "carbsG": 324.9,
-      "fatG": 130.9
+      "proteinG": 135.5,
+      "carbsG": 301.6,
+      "fatG": 136.6
     },
     {
       "date": "2026-05-25",
@@ -1805,9 +1805,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.2,
       "calories": 2871,
-      "proteinG": 143.0,
-      "carbsG": 312.8,
-      "fatG": 116.4
+      "proteinG": 147.1,
+      "carbsG": 288.4,
+      "fatG": 125.4
     },
     {
       "date": "2026-05-26",
@@ -1815,9 +1815,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.1,
       "calories": 2746,
-      "proteinG": 108.0,
-      "carbsG": 303.1,
-      "fatG": 122.4
+      "proteinG": 135.2,
+      "carbsG": 279.7,
+      "fatG": 120.7
     },
     {
       "date": "2026-05-27",
@@ -1825,9 +1825,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.2,
       "calories": 2861,
-      "proteinG": 142.3,
-      "carbsG": 292.6,
-      "fatG": 124.6
+      "proteinG": 134.6,
+      "carbsG": 288.0,
+      "fatG": 130.1
     },
     {
       "date": "2026-05-28",
@@ -1835,9 +1835,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.4,
       "calories": 2786,
-      "proteinG": 105.6,
-      "carbsG": 359.8,
-      "fatG": 102.7
+      "proteinG": 150.6,
+      "carbsG": 263.7,
+      "fatG": 125.4
     },
     {
       "date": "2026-05-29",
@@ -1845,9 +1845,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.3,
       "calories": 2650,
-      "proteinG": 131.2,
-      "carbsG": 269.6,
-      "fatG": 116.3
+      "proteinG": 148.3,
+      "carbsG": 249.4,
+      "fatG": 117.7
     },
     {
       "date": "2026-05-30",
@@ -1855,9 +1855,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.2,
       "calories": 3128,
-      "proteinG": 149.8,
-      "carbsG": 327.6,
-      "fatG": 135.4
+      "proteinG": 140.1,
+      "carbsG": 312.1,
+      "fatG": 146.6
     },
     {
       "date": "2026-05-31",
@@ -1865,9 +1865,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 184.8,
       "calories": 2989,
-      "proteinG": 140.6,
+      "proteinG": 126.4,
       "carbsG": 315.5,
-      "fatG": 129.4
+      "fatG": 135.7
     },
     {
       "date": "2026-06-01",
@@ -1875,9 +1875,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.4,
       "calories": 3034,
-      "proteinG": 121.9,
-      "carbsG": 331.5,
-      "fatG": 135.6
+      "proteinG": 146.4,
+      "carbsG": 330.0,
+      "fatG": 125.4
     },
     {
       "date": "2026-06-02",
@@ -1885,9 +1885,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.1,
       "calories": 2850,
-      "proteinG": 126.3,
-      "carbsG": 294.4,
-      "fatG": 129.7
+      "proteinG": 146.4,
+      "carbsG": 270.4,
+      "fatG": 131.4
     },
     {
       "date": "2026-06-03",
@@ -1895,9 +1895,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.5,
       "calories": 2841,
-      "proteinG": 110.5,
-      "carbsG": 307.2,
-      "fatG": 130.0
+      "proteinG": 132.4,
+      "carbsG": 310.7,
+      "fatG": 118.7
     },
     {
       "date": "2026-06-04",
@@ -1905,9 +1905,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.8,
       "calories": 2713,
-      "proteinG": 126.0,
-      "carbsG": 323.2,
-      "fatG": 101.8
+      "proteinG": 149.2,
+      "carbsG": 261.5,
+      "fatG": 118.9
     },
     {
       "date": "2026-06-05",
@@ -1915,9 +1915,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.9,
       "calories": 2508,
-      "proteinG": 109.9,
-      "carbsG": 276.1,
-      "fatG": 107.1
+      "proteinG": 143.8,
+      "carbsG": 224.1,
+      "fatG": 115.1
     },
     {
       "date": "2026-06-06",
@@ -1925,9 +1925,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.6,
       "calories": 2898,
-      "proteinG": 112.5,
-      "carbsG": 344.5,
-      "fatG": 118.9
+      "proteinG": 132.8,
+      "carbsG": 273.8,
+      "fatG": 141.3
     },
     {
       "date": "2026-06-07",
@@ -1935,9 +1935,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.1,
       "calories": 3017,
-      "proteinG": 146.6,
-      "carbsG": 306.2,
-      "fatG": 134.0
+      "proteinG": 135.1,
+      "carbsG": 300.2,
+      "fatG": 141.8
     },
     {
       "date": "2026-06-08",
@@ -1945,9 +1945,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.4,
       "calories": 2482,
-      "proteinG": 123.6,
-      "carbsG": 250.3,
-      "fatG": 109.6
+      "proteinG": 135.3,
+      "carbsG": 242.4,
+      "fatG": 107.9
     },
     {
       "date": "2026-06-09",
@@ -1955,9 +1955,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.8,
       "calories": 2568,
-      "proteinG": 119.0,
-      "carbsG": 306.1,
-      "fatG": 96.4
+      "proteinG": 134.2,
+      "carbsG": 249.4,
+      "fatG": 114.8
     },
     {
       "date": "2026-06-10",
@@ -1965,9 +1965,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.1,
       "calories": 2875,
-      "proteinG": 115.8,
-      "carbsG": 344.2,
-      "fatG": 115.0
+      "proteinG": 139.5,
+      "carbsG": 306.8,
+      "fatG": 121.1
     },
     {
       "date": "2026-06-11",
@@ -1975,9 +1975,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.2,
       "calories": 2576,
-      "proteinG": 126.9,
-      "carbsG": 293.5,
-      "fatG": 99.4
+      "proteinG": 133.0,
+      "carbsG": 256.1,
+      "fatG": 113.3
     },
     {
       "date": "2026-06-12",
@@ -1985,9 +1985,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.2,
       "calories": 3006,
-      "proteinG": 117.0,
-      "carbsG": 356.4,
-      "fatG": 123.6
+      "proteinG": 148.7,
+      "carbsG": 321.5,
+      "fatG": 125.0
     },
     {
       "date": "2026-06-13",
@@ -1995,9 +1995,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.5,
       "calories": 2727,
-      "proteinG": 117.2,
-      "carbsG": 315.0,
-      "fatG": 110.9
+      "proteinG": 131.4,
+      "carbsG": 265.1,
+      "fatG": 126.8
     },
     {
       "date": "2026-06-14",
@@ -2005,9 +2005,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.6,
       "calories": 3076,
-      "proteinG": 119.3,
-      "carbsG": 349.3,
-      "fatG": 133.5
+      "proteinG": 133.5,
+      "carbsG": 297.1,
+      "fatG": 150.4
     },
     {
       "date": "2026-06-15",
@@ -2015,9 +2015,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.5,
       "calories": 2824,
-      "proteinG": 133.4,
-      "carbsG": 338.6,
-      "fatG": 104.0
+      "proteinG": 137.1,
+      "carbsG": 283.8,
+      "fatG": 126.7
     },
     {
       "date": "2026-06-16",
@@ -2025,9 +2025,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.9,
       "calories": 2918,
-      "proteinG": 112.1,
-      "carbsG": 341.8,
-      "fatG": 122.5
+      "proteinG": 133.1,
+      "carbsG": 306.8,
+      "fatG": 128.7
     },
     {
       "date": "2026-06-17",
@@ -2035,9 +2035,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.8,
       "calories": 2836,
-      "proteinG": 108.0,
-      "carbsG": 331.2,
-      "fatG": 119.9
+      "proteinG": 142.5,
+      "carbsG": 291.5,
+      "fatG": 122.2
     },
     {
       "date": "2026-06-18",
@@ -2045,9 +2045,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.9,
       "calories": 2853,
-      "proteinG": 123.4,
-      "carbsG": 321.7,
-      "fatG": 119.2
+      "proteinG": 149.2,
+      "carbsG": 270.2,
+      "fatG": 130.6
     },
     {
       "date": "2026-06-19",
@@ -2055,9 +2055,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.0,
       "calories": 2603,
-      "proteinG": 127.6,
-      "carbsG": 304.2,
-      "fatG": 97.3
+      "proteinG": 152.7,
+      "carbsG": 226.8,
+      "fatG": 120.6
     },
     {
       "date": "2026-06-20",
@@ -2065,9 +2065,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.1,
       "calories": 3208,
-      "proteinG": 152.8,
-      "carbsG": 324.1,
-      "fatG": 144.5
+      "proteinG": 129.8,
+      "carbsG": 337.0,
+      "fatG": 149.0
     },
     {
       "date": "2026-06-21",
@@ -2075,9 +2075,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 185.6,
       "calories": 3058,
-      "proteinG": 128.1,
-      "carbsG": 325.9,
-      "fatG": 138.0
+      "proteinG": 129.7,
+      "carbsG": 314.4,
+      "fatG": 142.4
     },
     {
       "date": "2026-06-22",
@@ -2085,9 +2085,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.1,
       "calories": 2768,
-      "proteinG": 120.9,
-      "carbsG": 325.4,
-      "fatG": 109.2
+      "proteinG": 136.6,
+      "carbsG": 270.5,
+      "fatG": 126.6
     },
     {
       "date": "2026-06-23",
@@ -2095,9 +2095,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.3,
       "calories": 2639,
-      "proteinG": 109.3,
-      "carbsG": 286.5,
-      "fatG": 117.3
+      "proteinG": 143.8,
+      "carbsG": 244.4,
+      "fatG": 120.7
     },
     {
       "date": "2026-06-24",
@@ -2105,9 +2105,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.0,
       "calories": 2815,
-      "proteinG": 124.7,
-      "carbsG": 339.4,
-      "fatG": 106.5
+      "proteinG": 146.2,
+      "carbsG": 298.8,
+      "fatG": 115.0
     },
     {
       "date": "2026-06-25",
@@ -2115,9 +2115,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.4,
       "calories": 2882,
-      "proteinG": 140.6,
-      "carbsG": 302.2,
-      "fatG": 123.4
+      "proteinG": 141.2,
+      "carbsG": 301.2,
+      "fatG": 123.6
     },
     {
       "date": "2026-06-26",
@@ -2125,9 +2125,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.4,
       "calories": 2250,
-      "proteinG": 109.1,
-      "carbsG": 254.5,
-      "fatG": 88.4
+      "proteinG": 138.0,
+      "carbsG": 213.3,
+      "fatG": 93.9
     },
     {
       "date": "2026-06-27",
@@ -2135,9 +2135,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.6,
       "calories": 3051,
-      "proteinG": 126.1,
-      "carbsG": 338.7,
-      "fatG": 132.4
+      "proteinG": 138.9,
+      "carbsG": 319.4,
+      "fatG": 135.3
     },
     {
       "date": "2026-06-28",
@@ -2145,9 +2145,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.3,
       "calories": 2851,
-      "proteinG": 116.9,
-      "carbsG": 324.0,
-      "fatG": 120.8
+      "proteinG": 145.8,
+      "carbsG": 269.5,
+      "fatG": 132.2
     },
     {
       "date": "2026-06-29",
@@ -2155,9 +2155,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.0,
       "calories": 2735,
-      "proteinG": 128.8,
-      "carbsG": 322.3,
-      "fatG": 103.4
+      "proteinG": 151.1,
+      "carbsG": 256.1,
+      "fatG": 122.9
     },
     {
       "date": "2026-06-30",
@@ -2165,9 +2165,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.1,
       "calories": 2653,
-      "proteinG": 122.0,
-      "carbsG": 279.8,
-      "fatG": 116.2
+      "proteinG": 141.3,
+      "carbsG": 257.3,
+      "fatG": 117.6
     },
     {
       "date": "2026-07-01",
@@ -2175,9 +2175,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.0,
       "calories": 2690,
-      "proteinG": 128.4,
-      "carbsG": 291.0,
-      "fatG": 112.5
+      "proteinG": 146.6,
+      "carbsG": 266.5,
+      "fatG": 115.3
     },
     {
       "date": "2026-07-02",
@@ -2185,9 +2185,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.2,
       "calories": 2665,
-      "proteinG": 114.4,
-      "carbsG": 272.6,
-      "fatG": 124.1
+      "proteinG": 152.1,
+      "carbsG": 264.7,
+      "fatG": 110.9
     },
     {
       "date": "2026-07-03",
@@ -2195,9 +2195,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.6,
       "calories": 2854,
-      "proteinG": 114.9,
-      "carbsG": 351.1,
-      "fatG": 110.0
+      "proteinG": 144.6,
+      "carbsG": 276.4,
+      "fatG": 130.0
     },
     {
       "date": "2026-07-04",
@@ -2205,9 +2205,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.1,
       "calories": 2775,
-      "proteinG": 116.6,
-      "carbsG": 339.1,
-      "fatG": 105.8
+      "proteinG": 140.2,
+      "carbsG": 264.7,
+      "fatG": 128.4
     },
     {
       "date": "2026-07-05",
@@ -2215,9 +2215,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.8,
       "calories": 2925,
-      "proteinG": 140.9,
-      "carbsG": 306.6,
-      "fatG": 126.1
+      "proteinG": 138.9,
+      "carbsG": 301.4,
+      "fatG": 129.3
     },
     {
       "date": "2026-07-06",
@@ -2225,9 +2225,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.8,
       "calories": 2716,
-      "proteinG": 102.2,
-      "carbsG": 335.4,
-      "fatG": 107.3
+      "proteinG": 150.2,
+      "carbsG": 275.4,
+      "fatG": 112.6
     },
     {
       "date": "2026-07-07",
@@ -2235,9 +2235,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.8,
       "calories": 2833,
-      "proteinG": 112.7,
-      "carbsG": 344.9,
-      "fatG": 111.4
+      "proteinG": 144.5,
+      "carbsG": 291.4,
+      "fatG": 121.1
     },
     {
       "date": "2026-07-08",
@@ -2245,9 +2245,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.6,
       "calories": 2606,
-      "proteinG": 101.1,
-      "carbsG": 310.1,
-      "fatG": 106.8
+      "proteinG": 149.6,
+      "carbsG": 254.1,
+      "fatG": 110.1
     },
     {
       "date": "2026-07-09",
@@ -2255,9 +2255,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.9,
       "calories": 2445,
-      "proteinG": 96.4,
-      "carbsG": 304.2,
-      "fatG": 93.6
+      "proteinG": 141.2,
+      "carbsG": 228.9,
+      "fatG": 107.2
     },
     {
       "date": "2026-07-10",
@@ -2265,9 +2265,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.4,
       "calories": 2871,
-      "proteinG": 136.1,
-      "carbsG": 332.6,
-      "fatG": 110.7
+      "proteinG": 141.0,
+      "carbsG": 279.1,
+      "fatG": 132.3
     },
     {
       "date": "2026-07-11",
@@ -2275,9 +2275,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.5,
       "calories": 2850,
-      "proteinG": 106.9,
-      "carbsG": 366.2,
-      "fatG": 106.4
+      "proteinG": 141.6,
+      "carbsG": 259.4,
+      "fatG": 138.5
     },
     {
       "date": "2026-07-12",
@@ -2285,9 +2285,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.3,
       "calories": 2898,
-      "proteinG": 143.7,
-      "carbsG": 308.8,
-      "fatG": 120.9
+      "proteinG": 135.3,
+      "carbsG": 297.0,
+      "fatG": 129.9
     },
     {
       "date": "2026-07-13",
@@ -2295,9 +2295,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.2,
       "calories": 3007,
-      "proteinG": 148.2,
-      "carbsG": 306.8,
-      "fatG": 131.9
+      "proteinG": 150.6,
+      "carbsG": 315.0,
+      "fatG": 127.2
     },
     {
       "date": "2026-07-14",
@@ -2305,9 +2305,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.0,
       "calories": 2863,
-      "proteinG": 118.3,
-      "carbsG": 302.5,
-      "fatG": 131.1
+      "proteinG": 148.9,
+      "carbsG": 289.8,
+      "fatG": 123.2
     },
     {
       "date": "2026-07-15",
@@ -2315,9 +2315,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.7,
       "calories": 2868,
-      "proteinG": 125.9,
-      "carbsG": 350.8,
-      "fatG": 106.8
+      "proteinG": 150.7,
+      "carbsG": 286.5,
+      "fatG": 124.4
     },
     {
       "date": "2026-07-16",
@@ -2325,9 +2325,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.0,
       "calories": 2637,
-      "proteinG": 119.2,
-      "carbsG": 317.8,
-      "fatG": 98.8
+      "proteinG": 151.3,
+      "carbsG": 251.5,
+      "fatG": 114.0
     },
     {
       "date": "2026-07-17",
@@ -2335,9 +2335,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.0,
       "calories": 2842,
-      "proteinG": 114.0,
-      "carbsG": 335.7,
-      "fatG": 115.9
+      "proteinG": 138.2,
+      "carbsG": 283.0,
+      "fatG": 128.6
     },
     {
       "date": "2026-07-18",
@@ -2345,9 +2345,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.8,
       "calories": 2635,
-      "proteinG": 119.1,
-      "carbsG": 298.7,
-      "fatG": 107.1
+      "proteinG": 141.6,
+      "carbsG": 252.6,
+      "fatG": 117.6
     },
     {
       "date": "2026-07-19",
@@ -2355,9 +2355,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.8,
       "calories": 2933,
-      "proteinG": 131.6,
-      "carbsG": 330.5,
-      "fatG": 120.5
+      "proteinG": 133.4,
+      "carbsG": 279.4,
+      "fatG": 142.4
     },
     {
       "date": "2026-07-20",
@@ -2365,9 +2365,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.9,
       "calories": 2830,
-      "proteinG": 137.5,
-      "carbsG": 305.6,
-      "fatG": 117.5
+      "proteinG": 141.6,
+      "carbsG": 274.1,
+      "fatG": 129.7
     },
     {
       "date": "2026-07-21",
@@ -2375,9 +2375,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.0,
       "calories": 2626,
-      "proteinG": 121.4,
-      "carbsG": 277.9,
-      "fatG": 114.3
+      "proteinG": 144.2,
+      "carbsG": 264.3,
+      "fatG": 110.2
     },
     {
       "date": "2026-07-22",
@@ -2385,9 +2385,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.2,
       "calories": 2857,
-      "proteinG": 139.7,
-      "carbsG": 327.3,
-      "fatG": 109.9
+      "proteinG": 148.2,
+      "carbsG": 293.0,
+      "fatG": 121.4
     },
     {
       "date": "2026-07-23",
@@ -2395,9 +2395,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.6,
       "calories": 2944,
-      "proteinG": 132.1,
-      "carbsG": 340.4,
-      "fatG": 117.1
+      "proteinG": 154.7,
+      "carbsG": 287.8,
+      "fatG": 130.4
     },
     {
       "date": "2026-07-24",
@@ -2405,9 +2405,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.2,
       "calories": 2760,
-      "proteinG": 135.2,
-      "carbsG": 292.7,
-      "fatG": 116.5
+      "proteinG": 138.0,
+      "carbsG": 286.0,
+      "fatG": 118.2
     },
     {
       "date": "2026-07-25",
@@ -2415,9 +2415,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.8,
       "calories": 3132,
-      "proteinG": 129.6,
-      "carbsG": 376.0,
-      "fatG": 123.3
+      "proteinG": 137.3,
+      "carbsG": 320.0,
+      "fatG": 144.8
     },
     {
       "date": "2026-07-26",
@@ -2425,9 +2425,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.6,
       "calories": 3106,
-      "proteinG": 146.8,
-      "carbsG": 332.5,
-      "fatG": 132.1
+      "proteinG": 129.5,
+      "carbsG": 311.7,
+      "fatG": 149.0
     },
     {
       "date": "2026-07-27",
@@ -2435,9 +2435,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.2,
       "calories": 2671,
-      "proteinG": 117.3,
-      "carbsG": 288.3,
-      "fatG": 116.5
+      "proteinG": 149.4,
+      "carbsG": 259.3,
+      "fatG": 115.1
     },
     {
       "date": "2026-07-28",
@@ -2445,9 +2445,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.0,
       "calories": 2951,
-      "proteinG": 146.5,
-      "carbsG": 283.4,
-      "fatG": 136.8
+      "proteinG": 149.3,
+      "carbsG": 280.5,
+      "fatG": 136.9
     },
     {
       "date": "2026-07-29",
@@ -2455,9 +2455,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.1,
       "calories": 3023,
-      "proteinG": 139.8,
-      "carbsG": 361.2,
-      "fatG": 113.2
+      "proteinG": 154.2,
+      "carbsG": 288.9,
+      "fatG": 139.0
     },
     {
       "date": "2026-07-30",
@@ -2465,9 +2465,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 186.9,
       "calories": 2664,
-      "proteinG": 109.4,
-      "carbsG": 336.6,
-      "fatG": 97.8
+      "proteinG": 154.9,
+      "carbsG": 241.4,
+      "fatG": 119.8
     },
     {
       "date": "2026-07-31",
@@ -2475,9 +2475,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.7,
       "calories": 2857,
-      "proteinG": 127.4,
-      "carbsG": 333.3,
-      "fatG": 112.7
+      "proteinG": 147.3,
+      "carbsG": 294.0,
+      "fatG": 121.3
     },
     {
       "date": "2026-08-01",
@@ -2485,9 +2485,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.0,
       "calories": 2686,
-      "proteinG": 100.7,
-      "carbsG": 328.7,
-      "fatG": 107.6
+      "proteinG": 135.7,
+      "carbsG": 258.3,
+      "fatG": 123.3
     },
     {
       "date": "2026-08-02",
@@ -2495,9 +2495,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.7,
       "calories": 3021,
-      "proteinG": 123.5,
-      "carbsG": 382.2,
-      "fatG": 110.9
+      "proteinG": 147.4,
+      "carbsG": 280.8,
+      "fatG": 145.4
     },
     {
       "date": "2026-08-03",
@@ -2506,8 +2506,8 @@
       "weightLb": 187.3,
       "calories": 2978,
       "proteinG": 136.2,
-      "carbsG": 357.9,
-      "fatG": 111.3
+      "carbsG": 310.6,
+      "fatG": 132.3
     },
     {
       "date": "2026-08-04",
@@ -2515,9 +2515,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.5,
       "calories": 2846,
-      "proteinG": 141.7,
-      "carbsG": 323.4,
-      "fatG": 109.5
+      "proteinG": 141.3,
+      "carbsG": 293.6,
+      "fatG": 122.9
     },
     {
       "date": "2026-08-05",
@@ -2525,9 +2525,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.5,
       "calories": 2869,
-      "proteinG": 118.4,
-      "carbsG": 359.7,
-      "fatG": 106.3
+      "proteinG": 149.4,
+      "carbsG": 286.1,
+      "fatG": 125.2
     },
     {
       "date": "2026-08-06",
@@ -2535,9 +2535,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.2,
       "calories": 2983,
-      "proteinG": 118.8,
-      "carbsG": 370.7,
-      "fatG": 113.9
+      "proteinG": 152.0,
+      "carbsG": 298.4,
+      "fatG": 131.3
     },
     {
       "date": "2026-08-07",
@@ -2545,9 +2545,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.3,
       "calories": 2819,
-      "proteinG": 133.8,
-      "carbsG": 287.9,
-      "fatG": 125.8
+      "proteinG": 154.4,
+      "carbsG": 276.0,
+      "fatG": 121.9
     },
     {
       "date": "2026-08-08",
@@ -2555,9 +2555,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.8,
       "calories": 2851,
-      "proteinG": 109.1,
-      "carbsG": 365.4,
-      "fatG": 105.9
+      "proteinG": 130.5,
+      "carbsG": 291.2,
+      "fatG": 129.4
     },
     {
       "date": "2026-08-09",
@@ -2565,9 +2565,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.1,
       "calories": 2782,
-      "proteinG": 133.4,
-      "carbsG": 302.4,
-      "fatG": 115.4
+      "proteinG": 131.6,
+      "carbsG": 257.7,
+      "fatG": 136.1
     },
     {
       "date": "2026-08-10",
@@ -2575,9 +2575,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.4,
       "calories": 2824,
-      "proteinG": 128.0,
-      "carbsG": 311.8,
-      "fatG": 118.3
+      "proteinG": 141.9,
+      "carbsG": 300.4,
+      "fatG": 117.2
     },
     {
       "date": "2026-08-11",
@@ -2585,9 +2585,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.8,
       "calories": 2716,
-      "proteinG": 120.3,
-      "carbsG": 329.9,
-      "fatG": 101.7
+      "proteinG": 141.0,
+      "carbsG": 269.4,
+      "fatG": 119.4
     },
     {
       "date": "2026-08-12",
@@ -2595,9 +2595,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.8,
       "calories": 2911,
-      "proteinG": 139.3,
-      "carbsG": 343.4,
-      "fatG": 108.9
+      "proteinG": 142.4,
+      "carbsG": 291.0,
+      "fatG": 130.8
     },
     {
       "date": "2026-08-13",
@@ -2605,9 +2605,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.3,
       "calories": 2882,
-      "proteinG": 132.2,
-      "carbsG": 308.2,
-      "fatG": 124.5
+      "proteinG": 138.0,
+      "carbsG": 288.8,
+      "fatG": 130.5
     },
     {
       "date": "2026-08-14",
@@ -2615,9 +2615,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.8,
       "calories": 2958,
-      "proteinG": 144.3,
-      "carbsG": 293.5,
-      "fatG": 134.1
+      "proteinG": 147.9,
+      "carbsG": 315.2,
+      "fatG": 122.8
     },
     {
       "date": "2026-08-15",
@@ -2625,9 +2625,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.6,
       "calories": 2948,
-      "proteinG": 121.5,
-      "carbsG": 335.6,
-      "fatG": 124.4
+      "proteinG": 131.7,
+      "carbsG": 299.6,
+      "fatG": 135.9
     },
     {
       "date": "2026-08-16",
@@ -2635,9 +2635,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.1,
       "calories": 2763,
-      "proteinG": 110.1,
-      "carbsG": 322.1,
-      "fatG": 114.9
+      "proteinG": 134.6,
+      "carbsG": 265.0,
+      "fatG": 129.4
     },
     {
       "date": "2026-08-17",
@@ -2645,9 +2645,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.5,
       "calories": 2784,
-      "proteinG": 134.1,
-      "carbsG": 331.5,
-      "fatG": 102.4
+      "proteinG": 149.2,
+      "carbsG": 280.9,
+      "fatG": 118.2
     },
     {
       "date": "2026-08-18",
@@ -2655,9 +2655,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.5,
       "calories": 2508,
-      "proteinG": 103.3,
-      "carbsG": 276.2,
-      "fatG": 110.0
+      "proteinG": 143.1,
+      "carbsG": 231.8,
+      "fatG": 112.0
     },
     {
       "date": "2026-08-19",
@@ -2665,9 +2665,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.1,
       "calories": 2828,
-      "proteinG": 108.5,
-      "carbsG": 365.0,
-      "fatG": 103.8
+      "proteinG": 151.9,
+      "carbsG": 266.8,
+      "fatG": 128.1
     },
     {
       "date": "2026-08-20",
@@ -2675,9 +2675,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.7,
       "calories": 2949,
-      "proteinG": 115.0,
-      "carbsG": 323.4,
-      "fatG": 132.8
+      "proteinG": 148.5,
+      "carbsG": 309.2,
+      "fatG": 124.2
     },
     {
       "date": "2026-08-21",
@@ -2685,9 +2685,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.1,
       "calories": 2798,
-      "proteinG": 107.8,
-      "carbsG": 326.9,
-      "fatG": 117.7
+      "proteinG": 142.9,
+      "carbsG": 280.4,
+      "fatG": 122.8
     },
     {
       "date": "2026-08-22",
@@ -2695,9 +2695,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.1,
       "calories": 2915,
-      "proteinG": 128.0,
-      "carbsG": 337.5,
-      "fatG": 117.0
+      "proteinG": 134.1,
+      "carbsG": 277.1,
+      "fatG": 141.1
     },
     {
       "date": "2026-08-23",
@@ -2705,9 +2705,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.4,
       "calories": 2954,
-      "proteinG": 125.9,
-      "carbsG": 303.0,
-      "fatG": 137.6
+      "proteinG": 150.2,
+      "carbsG": 257.0,
+      "fatG": 147.2
     },
     {
       "date": "2026-08-24",
@@ -2715,9 +2715,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.4,
       "calories": 2710,
-      "proteinG": 134.2,
-      "carbsG": 279.1,
-      "fatG": 117.4
+      "proteinG": 156.5,
+      "carbsG": 245.1,
+      "fatG": 122.6
     },
     {
       "date": "2026-08-25",
@@ -2725,9 +2725,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.7,
       "calories": 2909,
-      "proteinG": 122.0,
-      "carbsG": 351.5,
-      "fatG": 112.8
+      "proteinG": 144.3,
+      "carbsG": 298.1,
+      "fatG": 126.6
     },
     {
       "date": "2026-08-26",
@@ -2735,9 +2735,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.8,
       "calories": 2901,
-      "proteinG": 125.7,
-      "carbsG": 359.0,
-      "fatG": 106.9
+      "proteinG": 149.9,
+      "carbsG": 294.6,
+      "fatG": 124.8
     },
     {
       "date": "2026-08-27",
@@ -2745,9 +2745,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.0,
       "calories": 2905,
-      "proteinG": 129.6,
-      "carbsG": 319.2,
-      "fatG": 123.3
+      "proteinG": 155.8,
+      "carbsG": 268.0,
+      "fatG": 134.4
     },
     {
       "date": "2026-08-28",
@@ -2755,9 +2755,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.7,
       "calories": 2757,
-      "proteinG": 134.7,
-      "carbsG": 285.7,
-      "fatG": 119.5
+      "proteinG": 138.1,
+      "carbsG": 276.0,
+      "fatG": 122.3
     },
     {
       "date": "2026-08-29",
@@ -2765,9 +2765,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.3,
       "calories": 2904,
-      "proteinG": 138.2,
-      "carbsG": 294.0,
-      "fatG": 130.6
+      "proteinG": 131.4,
+      "carbsG": 275.0,
+      "fatG": 142.0
     },
     {
       "date": "2026-08-30",
@@ -2775,9 +2775,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.1,
       "calories": 2994,
-      "proteinG": 134.2,
-      "carbsG": 356.9,
-      "fatG": 114.4
+      "proteinG": 135.8,
+      "carbsG": 285.1,
+      "fatG": 145.6
     },
     {
       "date": "2026-08-31",
@@ -2785,9 +2785,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.1,
       "calories": 2767,
-      "proteinG": 128.3,
-      "carbsG": 334.6,
-      "fatG": 101.7
+      "proteinG": 141.9,
+      "carbsG": 281.0,
+      "fatG": 119.5
     },
     {
       "date": "2026-09-01",
@@ -2795,9 +2795,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.3,
       "calories": 2878,
-      "proteinG": 132.5,
-      "carbsG": 306.2,
-      "fatG": 124.8
+      "proteinG": 155.4,
+      "carbsG": 279.8,
+      "fatG": 126.3
     },
     {
       "date": "2026-09-02",
@@ -2805,9 +2805,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.7,
       "calories": 2806,
-      "proteinG": 119.5,
-      "carbsG": 348.9,
-      "fatG": 103.6
+      "proteinG": 142.8,
+      "carbsG": 293.6,
+      "fatG": 117.8
     },
     {
       "date": "2026-09-03",
@@ -2815,9 +2815,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.6,
       "calories": 2777,
-      "proteinG": 111.4,
-      "carbsG": 311.3,
-      "fatG": 120.7
+      "proteinG": 146.8,
+      "carbsG": 284.6,
+      "fatG": 116.8
     },
     {
       "date": "2026-09-04",
@@ -2825,9 +2825,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.3,
       "calories": 3003,
-      "proteinG": 142.7,
-      "carbsG": 355.8,
-      "fatG": 112.1
+      "proteinG": 153.1,
+      "carbsG": 291.0,
+      "fatG": 136.3
     },
     {
       "date": "2026-09-05",
@@ -2835,9 +2835,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.7,
       "calories": 2635,
-      "proteinG": 113.1,
-      "carbsG": 326.5,
-      "fatG": 97.4
+      "proteinG": 144.2,
+      "carbsG": 225.4,
+      "fatG": 128.5
     },
     {
       "date": "2026-09-06",
@@ -2845,9 +2845,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.2,
       "calories": 2854,
-      "proteinG": 119.1,
-      "carbsG": 300.6,
-      "fatG": 130.6
+      "proteinG": 137.1,
+      "carbsG": 273.3,
+      "fatG": 134.7
     },
     {
       "date": "2026-09-07",
@@ -2855,9 +2855,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.0,
       "calories": 3083,
-      "proteinG": 118.3,
-      "carbsG": 356.8,
-      "fatG": 131.4
+      "proteinG": 139.9,
+      "carbsG": 321.6,
+      "fatG": 137.5
     },
     {
       "date": "2026-09-08",
@@ -2865,9 +2865,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.5,
       "calories": 2993,
-      "proteinG": 148.7,
-      "carbsG": 310.4,
-      "fatG": 128.5
+      "proteinG": 148.5,
+      "carbsG": 306.3,
+      "fatG": 130.4
     },
     {
       "date": "2026-09-09",
@@ -2875,9 +2875,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.6,
       "calories": 2761,
-      "proteinG": 115.1,
-      "carbsG": 289.2,
-      "fatG": 127.1
+      "proteinG": 145.1,
+      "carbsG": 273.9,
+      "fatG": 120.6
     },
     {
       "date": "2026-09-10",
@@ -2885,9 +2885,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 187.7,
       "calories": 2755,
-      "proteinG": 117.7,
-      "carbsG": 301.7,
-      "fatG": 119.7
+      "proteinG": 141.7,
+      "carbsG": 254.0,
+      "fatG": 130.3
     },
     {
       "date": "2026-09-11",
@@ -2895,9 +2895,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.0,
       "calories": 2951,
-      "proteinG": 145.7,
-      "carbsG": 307.9,
-      "fatG": 126.3
+      "proteinG": 156.1,
+      "carbsG": 297.6,
+      "fatG": 126.2
     },
     {
       "date": "2026-09-12",
@@ -2905,9 +2905,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.5,
       "calories": 2844,
-      "proteinG": 136.4,
-      "carbsG": 288.6,
-      "fatG": 127.1
+      "proteinG": 136.7,
+      "carbsG": 255.2,
+      "fatG": 141.8
     },
     {
       "date": "2026-09-13",
@@ -2915,9 +2915,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.5,
       "calories": 3092,
-      "proteinG": 125.1,
-      "carbsG": 377.4,
-      "fatG": 120.2
+      "proteinG": 149.0,
+      "carbsG": 293.6,
+      "fatG": 146.9
     },
     {
       "date": "2026-09-14",
@@ -2925,9 +2925,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.5,
       "calories": 2920,
-      "proteinG": 114.9,
-      "carbsG": 319.9,
-      "fatG": 131.2
+      "proteinG": 146.7,
+      "carbsG": 304.6,
+      "fatG": 123.9
     },
     {
       "date": "2026-09-15",
@@ -2935,9 +2935,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.6,
       "calories": 2543,
-      "proteinG": 106.3,
-      "carbsG": 284.4,
-      "fatG": 108.9
+      "proteinG": 151.5,
+      "carbsG": 238.0,
+      "fatG": 109.5
     },
     {
       "date": "2026-09-16",
@@ -2945,9 +2945,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.1,
       "calories": 2838,
-      "proteinG": 118.2,
-      "carbsG": 330.3,
-      "fatG": 116.0
+      "proteinG": 148.1,
+      "carbsG": 286.6,
+      "fatG": 122.1
     },
     {
       "date": "2026-09-17",
@@ -2955,9 +2955,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.0,
       "calories": 2645,
-      "proteinG": 112.6,
-      "carbsG": 295.8,
-      "fatG": 112.4
+      "proteinG": 149.0,
+      "carbsG": 245.6,
+      "fatG": 118.5
     },
     {
       "date": "2026-09-18",
@@ -2965,9 +2965,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.2,
       "calories": 2832,
-      "proteinG": 138.0,
-      "carbsG": 275.5,
-      "fatG": 130.9
+      "proteinG": 149.3,
+      "carbsG": 263.7,
+      "fatG": 131.1
     },
     {
       "date": "2026-09-19",
@@ -2975,9 +2975,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.9,
       "calories": 2719,
-      "proteinG": 118.5,
-      "carbsG": 300.7,
-      "fatG": 115.8
+      "proteinG": 137.6,
+      "carbsG": 239.1,
+      "fatG": 134.7
     },
     {
       "date": "2026-09-20",
@@ -2985,9 +2985,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.0,
       "calories": 3105,
-      "proteinG": 149.8,
-      "carbsG": 309.9,
-      "fatG": 140.7
+      "proteinG": 141.3,
+      "carbsG": 301.0,
+      "fatG": 148.4
     },
     {
       "date": "2026-09-21",
@@ -2995,9 +2995,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.4,
       "calories": 2863,
-      "proteinG": 135.2,
-      "carbsG": 344.1,
-      "fatG": 105.1
+      "proteinG": 156.5,
+      "carbsG": 277.6,
+      "fatG": 125.2
     },
     {
       "date": "2026-09-22",
@@ -3005,9 +3005,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.6,
       "calories": 2655,
-      "proteinG": 109.7,
-      "carbsG": 299.1,
-      "fatG": 113.3
+      "proteinG": 160.0,
+      "carbsG": 240.3,
+      "fatG": 117.1
     },
     {
       "date": "2026-09-23",
@@ -3015,9 +3015,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.0,
       "calories": 2872,
-      "proteinG": 121.0,
-      "carbsG": 321.2,
-      "fatG": 122.6
+      "proteinG": 152.3,
+      "carbsG": 275.3,
+      "fatG": 129.1
     },
     {
       "date": "2026-09-24",
@@ -3025,9 +3025,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.8,
       "calories": 2779,
-      "proteinG": 135.1,
-      "carbsG": 325.9,
-      "fatG": 103.9
+      "proteinG": 142.5,
+      "carbsG": 270.7,
+      "fatG": 125.1
     },
     {
       "date": "2026-09-25",
@@ -3035,9 +3035,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.5,
       "calories": 2402,
-      "proteinG": 109.2,
-      "carbsG": 284.1,
-      "fatG": 92.1
+      "proteinG": 159.7,
+      "carbsG": 192.1,
+      "fatG": 110.5
     },
     {
       "date": "2026-09-26",
@@ -3045,9 +3045,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.7,
       "calories": 2858,
-      "proteinG": 117.8,
-      "carbsG": 333.7,
-      "fatG": 116.9
+      "proteinG": 135.0,
+      "carbsG": 262.5,
+      "fatG": 140.9
     },
     {
       "date": "2026-09-27",
@@ -3055,9 +3055,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.5,
       "calories": 3214,
-      "proteinG": 121.4,
-      "carbsG": 395.7,
-      "fatG": 127.3
+      "proteinG": 145.3,
+      "carbsG": 331.9,
+      "fatG": 145.0
     },
     {
       "date": "2026-09-28",
@@ -3065,9 +3065,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.6,
       "calories": 2772,
-      "proteinG": 125.3,
-      "carbsG": 277.2,
-      "fatG": 129.1
+      "proteinG": 153.3,
+      "carbsG": 276.5,
+      "fatG": 117.0
     },
     {
       "date": "2026-09-29",
@@ -3075,9 +3075,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.8,
       "calories": 2963,
-      "proteinG": 141.2,
-      "carbsG": 315.4,
-      "fatG": 126.3
+      "proteinG": 156.1,
+      "carbsG": 269.6,
+      "fatG": 140.0
     },
     {
       "date": "2026-09-30",
@@ -3085,9 +3085,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.8,
       "calories": 3012,
-      "proteinG": 117.5,
-      "carbsG": 383.5,
-      "fatG": 112.0
+      "proteinG": 143.3,
+      "carbsG": 314.7,
+      "fatG": 131.1
     },
     {
       "date": "2026-10-01",
@@ -3095,9 +3095,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.7,
       "calories": 2909,
-      "proteinG": 113.3,
-      "carbsG": 350.7,
-      "fatG": 117.0
+      "proteinG": 150.9,
+      "carbsG": 288.2,
+      "fatG": 128.1
     },
     {
       "date": "2026-10-02",
@@ -3105,9 +3105,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.9,
       "calories": 2711,
-      "proteinG": 105.6,
-      "carbsG": 341.8,
-      "fatG": 102.4
+      "proteinG": 149.4,
+      "carbsG": 265.5,
+      "fatG": 116.8
     },
     {
       "date": "2026-10-03",
@@ -3115,9 +3115,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.9,
       "calories": 2907,
-      "proteinG": 112.3,
-      "carbsG": 320.4,
-      "fatG": 130.7
+      "proteinG": 133.9,
+      "carbsG": 292.8,
+      "fatG": 133.4
     },
     {
       "date": "2026-10-04",
@@ -3125,9 +3125,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.1,
       "calories": 2764,
-      "proteinG": 130.7,
-      "carbsG": 285.1,
-      "fatG": 122.3
+      "proteinG": 136.1,
+      "carbsG": 253.8,
+      "fatG": 133.8
     },
     {
       "date": "2026-10-05",
@@ -3135,9 +3135,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.0,
       "calories": 3046,
-      "proteinG": 136.3,
-      "carbsG": 310.4,
-      "fatG": 139.9
+      "proteinG": 150.3,
+      "carbsG": 302.0,
+      "fatG": 137.5
     },
     {
       "date": "2026-10-06",
@@ -3145,9 +3145,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.4,
       "calories": 3095,
-      "proteinG": 146.3,
-      "carbsG": 337.2,
-      "fatG": 129.0
+      "proteinG": 140.9,
+      "carbsG": 331.1,
+      "fatG": 134.1
     },
     {
       "date": "2026-10-07",
@@ -3155,9 +3155,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.0,
       "calories": 3080,
-      "proteinG": 144.7,
-      "carbsG": 366.5,
-      "fatG": 115.0
+      "proteinG": 147.7,
+      "carbsG": 309.5,
+      "fatG": 139.0
     },
     {
       "date": "2026-10-08",
@@ -3165,9 +3165,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.9,
       "calories": 3003,
-      "proteinG": 146.8,
-      "carbsG": 342.5,
-      "fatG": 116.2
+      "proteinG": 149.8,
+      "carbsG": 288.2,
+      "fatG": 139.0
     },
     {
       "date": "2026-10-09",
@@ -3175,9 +3175,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 188.7,
       "calories": 2773,
-      "proteinG": 113.0,
-      "carbsG": 333.4,
-      "fatG": 109.7
+      "proteinG": 143.2,
+      "carbsG": 275.9,
+      "fatG": 121.9
     },
     {
       "date": "2026-10-10",
@@ -3185,9 +3185,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.4,
       "calories": 3143,
-      "proteinG": 136.2,
-      "carbsG": 331.0,
-      "fatG": 141.6
+      "proteinG": 147.8,
+      "carbsG": 318.6,
+      "fatG": 141.9
     },
     {
       "date": "2026-10-11",
@@ -3195,9 +3195,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.1,
       "calories": 3018,
-      "proteinG": 117.3,
-      "carbsG": 374.4,
-      "fatG": 116.8
+      "proteinG": 133.4,
+      "carbsG": 312.3,
+      "fatG": 137.2
     },
     {
       "date": "2026-10-12",
@@ -3205,9 +3205,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.9,
       "calories": 2676,
-      "proteinG": 113.5,
-      "carbsG": 331.2,
-      "fatG": 99.7
+      "proteinG": 153.3,
+      "carbsG": 238.1,
+      "fatG": 123.3
     },
     {
       "date": "2026-10-13",
@@ -3215,9 +3215,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.2,
       "calories": 2647,
-      "proteinG": 119.7,
-      "carbsG": 321.1,
-      "fatG": 98.2
+      "proteinG": 157.6,
+      "carbsG": 244.3,
+      "fatG": 115.5
     },
     {
       "date": "2026-10-14",
@@ -3225,9 +3225,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.8,
       "calories": 2845,
-      "proteinG": 138.3,
-      "carbsG": 329.7,
-      "fatG": 108.1
+      "proteinG": 157.0,
+      "carbsG": 278.3,
+      "fatG": 122.7
     },
     {
       "date": "2026-10-15",
@@ -3235,9 +3235,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.9,
       "calories": 2966,
-      "proteinG": 141.0,
-      "carbsG": 349.4,
-      "fatG": 111.6
+      "proteinG": 145.1,
+      "carbsG": 284.4,
+      "fatG": 138.7
     },
     {
       "date": "2026-10-16",
@@ -3245,9 +3245,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.4,
       "calories": 2494,
-      "proteinG": 103.0,
-      "carbsG": 308.5,
-      "fatG": 94.2
+      "proteinG": 149.7,
+      "carbsG": 223.4,
+      "fatG": 111.3
     },
     {
       "date": "2026-10-17",
@@ -3255,9 +3255,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.4,
       "calories": 2745,
-      "proteinG": 130.8,
-      "carbsG": 318.5,
-      "fatG": 105.3
+      "proteinG": 150.5,
+      "carbsG": 251.9,
+      "fatG": 126.2
     },
     {
       "date": "2026-10-18",
@@ -3265,9 +3265,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.4,
       "calories": 2931,
-      "proteinG": 113.7,
-      "carbsG": 375.2,
-      "fatG": 108.4
+      "proteinG": 138.3,
+      "carbsG": 262.0,
+      "fatG": 147.7
     },
     {
       "date": "2026-10-19",
@@ -3275,9 +3275,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.4,
       "calories": 2640,
-      "proteinG": 114.9,
-      "carbsG": 319.0,
-      "fatG": 100.5
+      "proteinG": 145.4,
+      "carbsG": 258.4,
+      "fatG": 113.9
     },
     {
       "date": "2026-10-20",
@@ -3285,9 +3285,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.7,
       "calories": 2883,
-      "proteinG": 127.6,
-      "carbsG": 315.7,
-      "fatG": 123.3
+      "proteinG": 162.2,
+      "carbsG": 269.1,
+      "fatG": 128.6
     },
     {
       "date": "2026-10-21",
@@ -3295,9 +3295,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.2,
       "calories": 2611,
-      "proteinG": 126.6,
-      "carbsG": 281.1,
-      "fatG": 108.9
+      "proteinG": 149.8,
+      "carbsG": 226.6,
+      "fatG": 122.8
     },
     {
       "date": "2026-10-22",
@@ -3305,9 +3305,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.8,
       "calories": 2577,
-      "proteinG": 107.3,
-      "carbsG": 300.7,
-      "fatG": 105.0
+      "proteinG": 156.3,
+      "carbsG": 211.5,
+      "fatG": 122.9
     },
     {
       "date": "2026-10-23",
@@ -3315,9 +3315,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.3,
       "calories": 2684,
-      "proteinG": 113.5,
-      "carbsG": 316.3,
-      "fatG": 107.2
+      "proteinG": 154.3,
+      "carbsG": 246.4,
+      "fatG": 120.1
     },
     {
       "date": "2026-10-24",
@@ -3325,9 +3325,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.5,
       "calories": 2828,
-      "proteinG": 126.8,
-      "carbsG": 338.3,
-      "fatG": 107.5
+      "proteinG": 153.2,
+      "carbsG": 245.3,
+      "fatG": 137.1
     },
     {
       "date": "2026-10-25",
@@ -3335,9 +3335,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.0,
       "calories": 3083,
-      "proteinG": 128.5,
-      "carbsG": 374.0,
-      "fatG": 119.2
+      "proteinG": 135.6,
+      "carbsG": 287.6,
+      "fatG": 154.5
     },
     {
       "date": "2026-10-26",
@@ -3345,9 +3345,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.5,
       "calories": 2934,
-      "proteinG": 140.4,
-      "carbsG": 350.8,
-      "fatG": 107.7
+      "proteinG": 156.9,
+      "carbsG": 292.7,
+      "fatG": 126.1
     },
     {
       "date": "2026-10-27",
@@ -3355,9 +3355,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.5,
       "calories": 2664,
-      "proteinG": 118.9,
-      "carbsG": 296.5,
-      "fatG": 111.4
+      "proteinG": 142.9,
+      "carbsG": 245.3,
+      "fatG": 123.4
     },
     {
       "date": "2026-10-28",
@@ -3365,9 +3365,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.2,
       "calories": 2952,
-      "proteinG": 139.3,
-      "carbsG": 350.1,
-      "fatG": 110.5
+      "proteinG": 154.3,
+      "carbsG": 296.4,
+      "fatG": 127.7
     },
     {
       "date": "2026-10-29",
@@ -3375,9 +3375,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.9,
       "calories": 2525,
-      "proteinG": 112.3,
-      "carbsG": 294.0,
-      "fatG": 100.0
+      "proteinG": 145.3,
+      "carbsG": 224.9,
+      "fatG": 116.0
     },
     {
       "date": "2026-10-30",
@@ -3385,9 +3385,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.8,
       "calories": 2979,
-      "proteinG": 136.0,
-      "carbsG": 357.0,
-      "fatG": 111.9
+      "proteinG": 145.7,
+      "carbsG": 279.6,
+      "fatG": 142.0
     },
     {
       "date": "2026-10-31",
@@ -3395,9 +3395,9 @@
       "sourceType": "simulated_backstory",
       "weightLb": 189.3,
       "calories": 3099,
-      "proteinG": 142.9,
-      "carbsG": 312.8,
-      "fatG": 141.8
+      "proteinG": 154.1,
+      "carbsG": 304.4,
+      "fatG": 140.6
     },
     {
       "date": "2026-11-01",
@@ -3405,9 +3405,9 @@
       "sourceType": "simulated",
       "weightLb": 190.0,
       "calories": 2850,
-      "proteinG": 148.5,
-      "carbsG": 259.3,
-      "fatG": 135.4
+      "proteinG": 154.5,
+      "carbsG": 245.1,
+      "fatG": 139.1
     },
     {
       "date": "2026-11-02",
@@ -3415,9 +3415,9 @@
       "sourceType": "simulated",
       "weightLb": 190.0,
       "calories": 2851,
-      "proteinG": 141.7,
-      "carbsG": 281.7,
-      "fatG": 128.6
+      "proteinG": 161.4,
+      "carbsG": 251.0,
+      "fatG": 133.5
     },
     {
       "date": "2026-11-03",
@@ -3425,9 +3425,9 @@
       "sourceType": "simulated",
       "weightLb": 190.8,
       "calories": 3258,
-      "proteinG": 168.6,
-      "carbsG": 336.5,
-      "fatG": 137.5
+      "proteinG": 148.7,
+      "carbsG": 339.8,
+      "fatG": 144.9
     },
     {
       "date": "2026-11-04",
@@ -3435,9 +3435,9 @@
       "sourceType": "simulated",
       "weightLb": 191.1,
       "calories": 3125,
-      "proteinG": 160.0,
-      "carbsG": 343.4,
-      "fatG": 123.5
+      "proteinG": 143.0,
+      "carbsG": 319.3,
+      "fatG": 141.7
     },
     {
       "date": "2026-11-05",
@@ -3445,9 +3445,9 @@
       "sourceType": "simulated",
       "weightLb": 190.8,
       "calories": 2677,
-      "proteinG": 127.1,
-      "carbsG": 289.2,
-      "fatG": 112.4
+      "proteinG": 161.7,
+      "carbsG": 223.6,
+      "fatG": 126.2
     },
     {
       "date": "2026-11-06",
@@ -3455,9 +3455,9 @@
       "sourceType": "simulated",
       "weightLb": 191.2,
       "calories": 2921,
-      "proteinG": 150.5,
-      "carbsG": 302.8,
-      "fatG": 123.1
+      "proteinG": 153.5,
+      "carbsG": 292.5,
+      "fatG": 126.3
     },
     {
       "date": "2026-11-07",
@@ -3465,9 +3465,9 @@
       "sourceType": "simulated",
       "weightLb": 191.8,
       "calories": 3437,
-      "proteinG": 141.3,
-      "carbsG": 360.9,
-      "fatG": 158.7
+      "proteinG": 152.6,
+      "carbsG": 332.5,
+      "fatG": 166.3
     },
     {
       "date": "2026-11-08",
@@ -3475,9 +3475,9 @@
       "sourceType": "simulated",
       "weightLb": 192.4,
       "calories": 3102,
-      "proteinG": 131.7,
-      "carbsG": 327.9,
-      "fatG": 140.4
+      "proteinG": 156.7,
+      "carbsG": 285.0,
+      "fatG": 148.3
     },
     {
       "date": "2026-11-09",
@@ -3485,9 +3485,9 @@
       "sourceType": "simulated",
       "weightLb": 192.1,
       "calories": 2950,
-      "proteinG": 119.7,
-      "carbsG": 300.8,
-      "fatG": 140.9
+      "proteinG": 157.0,
+      "carbsG": 276.4,
+      "fatG": 135.2
     },
     {
       "date": "2026-11-10",
@@ -3495,9 +3495,9 @@
       "sourceType": "simulated",
       "weightLb": 192.8,
       "calories": 3309,
-      "proteinG": 145.8,
-      "carbsG": 356.8,
-      "fatG": 144.3
+      "proteinG": 164.6,
+      "carbsG": 318.3,
+      "fatG": 153.1
     },
     {
       "date": "2026-11-11",
@@ -3505,9 +3505,9 @@
       "sourceType": "simulated",
       "weightLb": 193.0,
       "calories": 2992,
-      "proteinG": 134.2,
-      "carbsG": 344.0,
-      "fatG": 119.9
+      "proteinG": 151.6,
+      "carbsG": 300.4,
+      "fatG": 131.5
     },
     {
       "date": "2026-11-12",
@@ -3515,9 +3515,9 @@
       "sourceType": "simulated",
       "weightLb": 192.8,
       "calories": 2815,
-      "proteinG": 122.1,
-      "carbsG": 290.1,
-      "fatG": 129.6
+      "proteinG": 159.3,
+      "carbsG": 258.7,
+      "fatG": 127.0
     },
     {
       "date": "2026-11-13",
@@ -3525,9 +3525,9 @@
       "sourceType": "simulated",
       "weightLb": 193.6,
       "calories": 3132,
-      "proteinG": 157.7,
-      "carbsG": 297.7,
-      "fatG": 145.6
+      "proteinG": 152.6,
+      "carbsG": 298.0,
+      "fatG": 147.7
     },
     {
       "date": "2026-11-14",
@@ -3535,9 +3535,9 @@
       "sourceType": "simulated",
       "weightLb": 194.0,
       "calories": 3100,
-      "proteinG": 137.8,
-      "carbsG": 326.7,
-      "fatG": 138.0
+      "proteinG": 149.1,
+      "carbsG": 289.0,
+      "fatG": 149.7
     },
     {
       "date": "2026-11-15",
@@ -3545,9 +3545,9 @@
       "sourceType": "simulated",
       "weightLb": 194.1,
       "calories": 2898,
-      "proteinG": 126.1,
-      "carbsG": 294.6,
-      "fatG": 135.0
+      "proteinG": 140.3,
+      "carbsG": 278.3,
+      "fatG": 135.9
     },
     {
       "date": "2026-11-16",
@@ -3555,9 +3555,9 @@
       "sourceType": "simulated",
       "weightLb": 194.3,
       "calories": 3082,
-      "proteinG": 144.2,
-      "carbsG": 322.3,
-      "fatG": 135.1
+      "proteinG": 146.6,
+      "carbsG": 305.7,
+      "fatG": 141.4
     },
     {
       "date": "2026-11-17",
@@ -3565,9 +3565,9 @@
       "sourceType": "simulated",
       "weightLb": 194.5,
       "calories": 3224,
-      "proteinG": 134.6,
-      "carbsG": 351.5,
-      "fatG": 142.2
+      "proteinG": 147.5,
+      "carbsG": 312.2,
+      "fatG": 153.9
     },
     {
       "date": "2026-11-18",
@@ -3575,9 +3575,9 @@
       "sourceType": "simulated",
       "weightLb": 195.2,
       "calories": 3246,
-      "proteinG": 162.4,
-      "carbsG": 333.9,
-      "fatG": 140.1
+      "proteinG": 159.0,
+      "carbsG": 325.5,
+      "fatG": 145.3
     },
     {
       "date": "2026-11-19",
@@ -3585,9 +3585,9 @@
       "sourceType": "simulated",
       "weightLb": 195.4,
       "calories": 2901,
-      "proteinG": 118.7,
-      "carbsG": 351.0,
-      "fatG": 113.6
+      "proteinG": 161.0,
+      "carbsG": 265.1,
+      "fatG": 133.0
     },
     {
       "date": "2026-11-20",
@@ -3595,9 +3595,9 @@
       "sourceType": "simulated",
       "weightLb": 195.6,
       "calories": 3045,
-      "proteinG": 159.4,
-      "carbsG": 328.0,
-      "fatG": 121.7
+      "proteinG": 157.0,
+      "carbsG": 293.8,
+      "fatG": 138.0
     },
     {
       "date": "2026-11-21",
@@ -3605,9 +3605,9 @@
       "sourceType": "simulated",
       "weightLb": 196.8,
       "calories": 3776,
-      "proteinG": 187.5,
-      "carbsG": 423.5,
-      "fatG": 148.0
+      "proteinG": 140.9,
+      "carbsG": 374.6,
+      "fatG": 190.4
     },
     {
       "date": "2026-11-22",
@@ -3615,9 +3615,9 @@
       "sourceType": "simulated",
       "weightLb": 197.4,
       "calories": 3253,
-      "proteinG": 138.2,
-      "carbsG": 343.8,
-      "fatG": 147.2
+      "proteinG": 143.8,
+      "carbsG": 332.5,
+      "fatG": 149.8
     },
     {
       "date": "2026-11-23",
@@ -3625,9 +3625,9 @@
       "sourceType": "simulated",
       "weightLb": 198.3,
       "calories": 3315,
-      "proteinG": 132.8,
-      "carbsG": 382.5,
-      "fatG": 139.3
+      "proteinG": 151.1,
+      "carbsG": 337.0,
+      "fatG": 151.4
     },
     {
       "date": "2026-11-24",
@@ -3635,9 +3635,9 @@
       "sourceType": "simulated",
       "weightLb": 198.5,
       "calories": 3343,
-      "proteinG": 167.8,
-      "carbsG": 337.2,
-      "fatG": 147.0
+      "proteinG": 155.0,
+      "carbsG": 318.9,
+      "fatG": 160.8
     },
     {
       "date": "2026-11-25",
@@ -3645,9 +3645,9 @@
       "sourceType": "simulated",
       "weightLb": 199.0,
       "calories": 3270,
-      "proteinG": 159.7,
-      "carbsG": 305.0,
-      "fatG": 156.8
+      "proteinG": 166.6,
+      "carbsG": 333.8,
+      "fatG": 141.0
     },
     {
       "date": "2026-11-26",
@@ -3655,9 +3655,9 @@
       "sourceType": "simulated",
       "weightLb": 199.3,
       "calories": 3145,
-      "proteinG": 154.5,
-      "carbsG": 339.0,
-      "fatG": 130.1
+      "proteinG": 163.5,
+      "carbsG": 315.6,
+      "fatG": 136.5
     },
     {
       "date": "2026-11-27",
@@ -3665,9 +3665,9 @@
       "sourceType": "simulated",
       "weightLb": 199.4,
       "calories": 3227,
-      "proteinG": 160.2,
-      "carbsG": 334.5,
-      "fatG": 138.7
+      "proteinG": 171.8,
+      "carbsG": 288.1,
+      "fatG": 154.2
     },
     {
       "date": "2026-11-28",
@@ -3675,9 +3675,9 @@
       "sourceType": "simulated",
       "weightLb": 200.8,
       "calories": 3734,
-      "proteinG": 152.8,
-      "carbsG": 390.5,
-      "fatG": 173.4
+      "proteinG": 159.1,
+      "carbsG": 377.5,
+      "fatG": 176.4
     },
     {
       "date": "2026-11-29",
@@ -3685,9 +3685,9 @@
       "sourceType": "simulated",
       "weightLb": 201.4,
       "calories": 3345,
-      "proteinG": 148.8,
-      "carbsG": 377.6,
-      "fatG": 137.7
+      "proteinG": 154.3,
+      "carbsG": 325.7,
+      "fatG": 158.3
     },
     {
       "date": "2026-11-30",
@@ -3695,9 +3695,9 @@
       "sourceType": "simulated",
       "weightLb": 202.1,
       "calories": 3465,
-      "proteinG": 143.6,
-      "carbsG": 413.5,
-      "fatG": 137.4
+      "proteinG": 172.8,
+      "carbsG": 330.0,
+      "fatG": 161.5
     },
     {
       "date": "2026-12-01",
@@ -8501,8 +8501,8 @@
       "label": "Dec 1",
       "sourceType": "logged",
       "avgWeightLb": 202.8,
-      "bodyFatPct": null,
-      "bodyFatLb": null,
+      "bodyFatPct": 20.1,
+      "bodyFatLb": 40.9,
       "subcutFatPct": null,
       "visceralFat": null,
       "musclePct": null,

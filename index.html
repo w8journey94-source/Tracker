@@ -1,960 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>225 lb Journey — Body Composition & Weight Tracker</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <style>
-    :root {
-      --bg: #11161f;
-      --panel: #1a212e;
-      --panel-inner: #141a24;
-      --border: #2a3446;
-      --text: #f3f5f8;
-      --muted: #8b96a8;
-      --blue: #5882f5;
-      --blue-soft: rgba(88, 130, 245, 0.16);
-      --green: #53b868;
-      --green-soft: rgba(83, 184, 104, 0.16);
-      --amber: #e2b857;
-      --amber-soft: rgba(226, 184, 87, 0.16);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px 14px 40px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.45;
-    }
-
-    .container { max-width: 960px; margin: 0 auto; }
-
-    .header { text-align: center; margin-bottom: 22px; }
-    .header-top {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: var(--blue-soft);
-      color: #8ba8f9;
-      border: 1px solid rgba(88, 130, 245, 0.35);
-    }
-    .pill.live {
-      background: var(--green-soft);
-      color: #7cd48e;
-      border-color: rgba(83, 184, 104, 0.35);
-    }
-    .pill.warn {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border-color: rgba(226, 184, 87, 0.35);
-    }
-    h1 {
-      margin: 0 0 4px;
-      font-size: clamp(22px, 4vw, 30px);
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: 0.06em;
-    }
-
-    .milestone-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .m-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .m-card.projected {
-      border: 1px dashed rgba(226, 184, 87, 0.55);
-      background: linear-gradient(180deg, rgba(226, 184, 87, 0.05) 0%, var(--panel) 100%);
-    }
-    .m-title { font-size: 18px; font-weight: 800; letter-spacing: 0.03em; }
-    .m-sub {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 2px;
-      margin-bottom: 12px;
-    }
-    .avatar-ring {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      margin: 0 auto 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 35% 30%, #7d9d82, #4d6755);
-      border: 2px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.35);
-    }
-    .m-card.projected .avatar-ring {
-      background: radial-gradient(circle at 35% 30%, #b59a5b, #6f5c31);
-    }
-    .delta-pill {
-      display: inline-block;
-      margin: 0 auto 14px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: rgba(88, 130, 245, 0.18);
-      color: #9cb6fb;
-    }
-    .m-card.projected .delta-pill {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-    .m-rows {
-      text-align: left;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .m-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12.5px;
-    }
-    .m-row .lbl {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .m-row .val { font-weight: 700; font-size: 14px; }
-    .m-row .val small { font-weight: 500; color: var(--muted); font-size: 11px; }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .card-title span {
-      font-weight: 500;
-      color: var(--muted);
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: 12.5px;
-      margin-left: 6px;
-    }
-
-    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn {
-      background: var(--panel-inner);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--blue-soft);
-      color: #9cb6fb;
-      border-color: var(--blue);
-    }
-
-    .chart-wrap { position: relative; height: 245px; width: 100%; }
-
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .big-stat { font-size: 36px; font-weight: 800; line-height: 1.1; margin: 6px 0 4px; }
-    .big-stat small { font-size: 16px; font-weight: 600; color: var(--muted); }
-    .split-bar {
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      background: var(--panel-inner);
-      margin: 12px 0 10px;
-    }
-    .split-lean { background: var(--blue); }
-    .split-fat { background: var(--green); }
-    .legend-inline {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 5px;
-    }
-    .bf-shift {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 10px;
-      font-size: 13px;
-    }
-
-    .pace-list { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; }
-    .pace-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 13px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      padding-bottom: 6px;
-    }
-    .pace-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .pace-item .k { color: var(--muted); }
-    .pace-item .v { font-weight: 700; }
-
-    .comp-bars {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      height: 155px;
-      padding: 18px 8px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      margin-top: 8px;
-    }
-    .comp-group { display: flex; flex-direction: column; align-items: center; width: 30%; }
-    .bar-pair { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-    }
-    .bar-val { font-size: 10.5px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; }
-    .bar-pct { font-size: 10px; color: var(--green); font-weight: 700; margin-bottom: 1px; }
-    .bar-fill { width: 26px; border-radius: 5px 5px 0 0; transition: height 0.35s ease; }
-    .comp-label { font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center; }
-    .comp-legend {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    details.daily-drawer {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    details.daily-drawer > summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      user-select: none;
-    }
-    details.daily-drawer > summary::-webkit-details-marker { display: none; }
-    .drawer-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-    .chevron { display: inline-block; transition: transform 0.2s ease; color: var(--blue); font-size: 14px; }
-    details.daily-drawer[open] .chevron { transform: rotate(90deg); }
-    .drawer-body { padding: 0 20px 20px; border-top: 1px solid var(--border); }
-    .drawer-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin: 14px 0 10px;
-    }
-    .log-list { display: flex; flex-direction: column; gap: 6px; }
-    details.day-item {
-      background: var(--panel-inner);
-      border: 1px solid rgba(42, 52, 70, 0.85);
-      border-radius: 10px;
-    }
-    details.day-item > summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 10px 14px;
-      display: grid;
-      grid-template-columns: 115px 90px 105px 1fr 22px;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-    }
-    details.day-item > summary::-webkit-details-marker { display: none; }
-    @media (max-width: 640px) {
-      details.day-item > summary {
-        grid-template-columns: 95px 80px 95px 1fr 20px;
-        font-size: 12px;
-        padding: 9px 10px;
-      }
-    }
-    .badge-src {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .badge-logged { background: var(--green-soft); color: #7cd48e; }
-    .badge-sim { background: rgba(139, 150, 168, 0.14); color: var(--muted); }
-    .day-detail-grid {
-      padding: 10px 14px 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 8px;
-      font-size: 12.5px;
-      background: rgba(11, 15, 23, 0.45);
-    }
-    .mini-stat span { color: var(--muted); display: block; font-size: 11px; }
-    .mini-stat strong { font-size: 13.5px; }
-    .muted { color: var(--muted); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Body Composition Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0f1420;--panel:#171d2b;--line:#252d40;--text:#eef1f7;--mute:#8791a6;--ind:#8b8cf8;--blue:#5b86f0;--green:#5cb877;
+--disp:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--body);padding:28px 16px 40px}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font:600 clamp(30px,6vw,46px)/1 var(--disp);margin:0}
+.sub{color:var(--mute);margin:6px 0 0}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px;margin:24px 0 14px}
+.big{font:700 clamp(72px,16vw,128px)/.9 var(--disp)}
+.big small{font-size:.32em;color:var(--mute);font-weight:500;margin-left:6px}
+.delta{font:600 22px var(--disp);color:var(--ind);padding-bottom:10px}
+.delta span{display:block;font:400 14px var(--body);color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2,.card h3{font:600 24px var(--disp);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font:500 14px var(--body)}
+.chip[aria-pressed=true]{color:var(--text);background:#1f2738;border-color:#3a4560}
+.chip:focus-visible,#c:focus-visible{outline:2px solid var(--ind);outline-offset:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;opacity:.35}
+.chip[aria-pressed=true] .dot{opacity:1}
+.chart{position:relative;height:clamp(200px,24vw,300px)}
+.tip{display:none;align-items:center;gap:8px;color:var(--mute);font-size:13px;margin-bottom:12px}
+.tip svg{flex:none}
+@media (max-width:640px) and (orientation:portrait){.tip{display:flex}}
+#c{display:block}
+.ov{position:absolute;pointer-events:none}
+.shade{position:absolute;top:0;bottom:0;background:rgba(15,20,32,.62);pointer-events:none}
+#shl{left:0}#shr{right:0}
+.hd{position:absolute;top:0;bottom:0;width:36px;margin-left:-18px;pointer-events:auto;touch-action:none;cursor:ew-resize;outline:none}
+.hd::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--text)}
+.hd::after{content:"";position:absolute;left:10px;top:50%;width:16px;height:34px;margin-top:-17px;border-radius:8px;background:var(--text);box-shadow:0 0 0 2px var(--bg)}
+.hd:focus-visible::after{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ind)}
+.sel{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:10px;font-size:14px}
+.sel b{font-weight:500;color:var(--text)}.sel span{color:var(--mute)}
+.legend{color:var(--mute);font-size:13px;margin-top:4px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:14px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-bottom:12px}
+.d{color:var(--mute);font-size:13px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:8px 0;color:var(--mute);font-size:14px}
+.row b{font:600 22px var(--disp);color:var(--text)}
+.row i{font-style:normal;font-size:13px;margin-left:3px}.row em{font-style:normal;font-size:13px;margin-left:6px}
+.row .dot{opacity:1}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0 8px}.split div{height:100%}
+.keys{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+.bc{position:relative;height:230px;margin-top:6px}
+.key2{display:flex;justify-content:center;gap:18px;color:var(--mute);font-size:13px;margin-top:6px}
+.dates{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px}
+.dates label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.dates input{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;color-scheme:dark;min-height:36px}
+.dates input:focus-visible{outline:2px solid var(--ind);outline-offset:1px}
+.note{color:var(--mute);font-size:12.5px;margin:18px 2px 0}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="header-top">
-        <span class="pill">Paid Member Tracker • 225 lb Journey</span>
-        <span class="pill live" id="syncStatus">Loading data...</span>
-      </div>
-      <h1>Body Composition &amp; Weight Gain Trends</h1>
-      <p class="subtitle" id="headerMeta">NOV 1 – DEC 5, 2026 &nbsp;•&nbsp; 6'2" &nbsp;•&nbsp; GOAL: 225.0 LB</p>
-    </div>
+<div class="wrap">
+  <h1>Body Composition Tracker</h1>
+  <p class="sub" id="sub"></p>
+  <div class="hero"><div class="big"><span id="now"></span><small>lb</small></div><div class="delta" id="gain"></div></div>
 
-    <div class="milestone-grid" id="milestoneGrid"></div>
-
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">Daily Weight &amp; Calorie Trend <span id="chartRangeLabel">Nov 1 – Dec 5</span></h2>
-        <div class="toolbar">
-          <button type="button" class="tab-btn active" data-mode="weight" onclick="setChartMode('weight')">Weight (lb)</button>
-          <button type="button" class="tab-btn" data-mode="both" onclick="setChartMode('both')">Weight + Calories</button>
-          <button type="button" class="tab-btn" data-mode="macros" onclick="setChartMode('macros')">Macros (P / C / F)</button>
-        </div>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="trendChart"></canvas>
-      </div>
-    </div>
-
-    <div class="bottom-grid">
-      <div class="card" style="margin-bottom: 0;" id="gainCard"></div>
-      <div class="card" style="margin-bottom: 0;" id="paceCard"></div>
-      <div class="card" style="margin-bottom: 0;" id="compositionCard"></div>
-    </div>
-
-    <details class="daily-drawer" id="dailyDrawer">
-      <summary>
-        <div class="drawer-title">
-          <span class="chevron">▶</span>
-          <span>Daily Tracking Line Items (Weight, Intake &amp; Composition Summary)</span>
-        </div>
-        <span class="muted" style="font-size: 12.5px;" id="drawerCountLabel">Click to expand 35 days</span>
-      </summary>
-      <div class="drawer-body">
-        <div class="drawer-controls">
-          <span class="muted" style="font-size: 12.5px;">Tap any day row below to expand macros and lean/fat composition breakdown.</span>
-          <div class="toolbar">
-            <button type="button" class="tab-btn active" id="filterAllBtn" onclick="setLogFilter('all')">All Days</button>
-            <button type="button" class="tab-btn" id="filterLoggedBtn" onclick="setLogFilter('logged')">Logged Only (Dec)</button>
-            <button type="button" class="tab-btn" onclick="toggleAllDays(true)">Expand All</button>
-            <button type="button" class="tab-btn" onclick="toggleAllDays(false)">Collapse All</button>
-          </div>
-        </div>
-        <div class="log-list" id="dailyLogList"></div>
-      </div>
-    </details>
+  <div class="card">
+    <div class="tip" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="16" rx="2" transform="rotate(90 12 10)"/><path d="M4 18a8 8 0 0 0 5 3M20 6a8 8 0 0 0-5-3"/></svg>Tip: turn your phone sideways for a wider, clearer chart.</div>
+    <div class="chips" id="chips" role="group" aria-label="Lines shown on chart"></div>
+    <div class="chart"><canvas id="c" role="img" aria-label="Trend chart with a selectable date range"></canvas>
+      <div class="ov" id="ov"><div class="shade" id="shl"></div><div class="shade" id="shr"></div>
+        <div class="hd" id="ha" role="slider" tabindex="0" aria-label="Range start" aria-valuemin="0"></div>
+        <div class="hd" id="hb" role="slider" tabindex="0" aria-label="Range end" aria-valuemin="0"></div></div></div>
+    <div class="sel"><b id="rng"></b><span id="est"></span></div>
+    <div class="dates"><label for="da">From<input type="date" id="da"></label><label for="db">To<input type="date" id="db"></label></div>
+    <div class="legend" id="lg" style="margin-top:12px"></div>
   </div>
 
-  <script>
-    // Full Nov 1 – Dec 5 dataset embedded so file:// or offline viewing always renders populated data
-    const EMBEDDED_DATA = {
-      updatedAt: "2026-12-05",
-      profile: {
-        height: "6'2\"",
-        historicalBaselineLb: 180.0,
-        simulatedStartLb: 190.0,
-        goalWeightLb: 225.0,
-        bmrKcal: 1960,
-        midpointTdeeKcal: 2745,
-        targetDailyKcalRange: "3,150–3,300",
-        targetProteinG: 190
-      },
-      dailyLogs: [
-        { date: "2026-11-01", label: "Nov 1", sourceType: "simulated", weightLb: 190.0, calories: 2850, proteinG: 148.5, carbsG: 259.3, fatG: 135.4 },
-        { date: "2026-11-02", label: "Nov 2", sourceType: "simulated", weightLb: 190.0, calories: 2851, proteinG: 141.7, carbsG: 281.7, fatG: 128.6 },
-        { date: "2026-11-03", label: "Nov 3", sourceType: "simulated", weightLb: 190.8, calories: 3258, proteinG: 168.6, carbsG: 336.5, fatG: 137.5 },
-        { date: "2026-11-04", label: "Nov 4", sourceType: "simulated", weightLb: 191.1, calories: 3125, proteinG: 160.0, carbsG: 343.4, fatG: 123.5 },
-        { date: "2026-11-05", label: "Nov 5", sourceType: "simulated", weightLb: 190.8, calories: 2677, proteinG: 127.1, carbsG: 289.2, fatG: 112.4 },
-        { date: "2026-11-06", label: "Nov 6", sourceType: "simulated", weightLb: 191.2, calories: 2921, proteinG: 150.5, carbsG: 302.8, fatG: 123.1 },
-        { date: "2026-11-07", label: "Nov 7", sourceType: "simulated", weightLb: 191.8, calories: 3437, proteinG: 141.3, carbsG: 360.9, fatG: 158.7 },
-        { date: "2026-11-08", label: "Nov 8", sourceType: "simulated", weightLb: 192.4, calories: 3102, proteinG: 131.7, carbsG: 327.9, fatG: 140.4 },
-        { date: "2026-11-09", label: "Nov 9", sourceType: "simulated", weightLb: 192.1, calories: 2950, proteinG: 119.7, carbsG: 300.8, fatG: 140.9 },
-        { date: "2026-11-10", label: "Nov 10", sourceType: "simulated", weightLb: 192.8, calories: 3309, proteinG: 145.8, carbsG: 356.8, fatG: 144.3 },
-        { date: "2026-11-11", label: "Nov 11", sourceType: "simulated", weightLb: 193.0, calories: 2992, proteinG: 134.2, carbsG: 344.0, fatG: 119.9 },
-        { date: "2026-11-12", label: "Nov 12", sourceType: "simulated", weightLb: 192.8, calories: 2815, proteinG: 122.1, carbsG: 290.1, fatG: 129.6 },
-        { date: "2026-11-13", label: "Nov 13", sourceType: "simulated", weightLb: 193.6, calories: 3132, proteinG: 157.7, carbsG: 297.7, fatG: 145.6 },
-        { date: "2026-11-14", label: "Nov 14", sourceType: "simulated", weightLb: 194.0, calories: 3100, proteinG: 137.8, carbsG: 326.7, fatG: 138.0 },
-        { date: "2026-11-15", label: "Nov 15", sourceType: "simulated", weightLb: 194.1, calories: 2898, proteinG: 126.1, carbsG: 294.6, fatG: 135.0 },
-        { date: "2026-11-16", label: "Nov 16", sourceType: "simulated", weightLb: 194.3, calories: 3082, proteinG: 144.2, carbsG: 322.3, fatG: 135.1 },
-        { date: "2026-11-17", label: "Nov 17", sourceType: "simulated", weightLb: 194.5, calories: 3224, proteinG: 134.6, carbsG: 351.5, fatG: 142.2 },
-        { date: "2026-11-18", label: "Nov 18", sourceType: "simulated", weightLb: 195.2, calories: 3246, proteinG: 162.4, carbsG: 333.9, fatG: 140.1 },
-        { date: "2026-11-19", label: "Nov 19", sourceType: "simulated", weightLb: 195.4, calories: 2901, proteinG: 118.7, carbsG: 351.0, fatG: 113.6 },
-        { date: "2026-11-20", label: "Nov 20", sourceType: "simulated", weightLb: 195.6, calories: 3045, proteinG: 159.4, carbsG: 328.0, fatG: 121.7 },
-        { date: "2026-11-21", label: "Nov 21", sourceType: "simulated", weightLb: 196.8, calories: 3776, proteinG: 187.5, carbsG: 423.5, fatG: 148.0 },
-        { date: "2026-11-22", label: "Nov 22", sourceType: "simulated", weightLb: 197.4, calories: 3253, proteinG: 138.2, carbsG: 343.8, fatG: 147.2 },
-        { date: "2026-11-23", label: "Nov 23", sourceType: "simulated", weightLb: 198.3, calories: 3315, proteinG: 132.8, carbsG: 382.5, fatG: 139.3 },
-        { date: "2026-11-24", label: "Nov 24", sourceType: "simulated", weightLb: 198.5, calories: 3343, proteinG: 167.8, carbsG: 337.2, fatG: 147.0 },
-        { date: "2026-11-25", label: "Nov 25", sourceType: "simulated", weightLb: 199.0, calories: 3270, proteinG: 159.7, carbsG: 305.0, fatG: 156.8 },
-        { date: "2026-11-26", label: "Nov 26", sourceType: "simulated", weightLb: 199.3, calories: 3145, proteinG: 154.5, carbsG: 339.0, fatG: 130.1 },
-        { date: "2026-11-27", label: "Nov 27", sourceType: "simulated", weightLb: 199.4, calories: 3227, proteinG: 160.2, carbsG: 334.5, fatG: 138.7 },
-        { date: "2026-11-28", label: "Nov 28", sourceType: "simulated", weightLb: 200.8, calories: 3734, proteinG: 152.8, carbsG: 390.5, fatG: 173.4 },
-        { date: "2026-11-29", label: "Nov 29", sourceType: "simulated", weightLb: 201.4, calories: 3345, proteinG: 148.8, carbsG: 377.6, fatG: 137.7 },
-        { date: "2026-11-30", label: "Nov 30", sourceType: "simulated", weightLb: 202.1, calories: 3465, proteinG: 143.6, carbsG: 413.5, fatG: 137.4 },
-        { date: "2026-12-01", label: "Dec 1", sourceType: "logged", weightLb: 202.8, calories: 3491, proteinG: 92.0, carbsG: 412.0, fatG: 166.0 },
-        { date: "2026-12-02", label: "Dec 2", sourceType: "logged", weightLb: 204.0, calories: 3753, proteinG: 162.0, carbsG: 334.0, fatG: 207.0 },
-        { date: "2026-12-03", label: "Dec 3", sourceType: "logged", weightLb: 204.0, calories: 3823, proteinG: 184.5, carbsG: 381.5, fatG: 175.5 },
-        { date: "2026-12-04", label: "Dec 4", sourceType: "logged", weightLb: 202.8, calories: 3145, proteinG: 203.5, carbsG: 212.7, fatG: 162.7 },
-        { date: "2026-12-05", label: "Dec 5", sourceType: "logged", weightLb: 203.2, calories: null, proteinG: null, carbsG: null, fatG: null }
-      ],
-      renphoDailyAverages: [
-        { date: "2026-11-01", avgWeightLb: 190.0, bodyFatPct: 18.6, bodyFatLb: 35.3 },
-        { date: "2026-11-02", avgWeightLb: 190.0, bodyFatPct: 18.7, bodyFatLb: 35.5 },
-        { date: "2026-11-03", avgWeightLb: 190.8, bodyFatPct: 18.7, bodyFatLb: 35.7 },
-        { date: "2026-11-04", avgWeightLb: 191.1, bodyFatPct: 18.6, bodyFatLb: 35.5 },
-        { date: "2026-11-05", avgWeightLb: 190.8, bodyFatPct: 18.9, bodyFatLb: 36.1 },
-        { date: "2026-11-06", avgWeightLb: 191.2, bodyFatPct: 18.9, bodyFatLb: 36.1 },
-        { date: "2026-11-07", avgWeightLb: 191.8, bodyFatPct: 19.0, bodyFatLb: 36.4 },
-        { date: "2026-11-08", avgWeightLb: 192.4, bodyFatPct: 18.9, bodyFatLb: 36.4 },
-        { date: "2026-11-09", avgWeightLb: 192.1, bodyFatPct: 19.2, bodyFatLb: 36.9 },
-        { date: "2026-11-10", avgWeightLb: 192.8, bodyFatPct: 18.9, bodyFatLb: 36.4 },
-        { date: "2026-11-11", avgWeightLb: 193.0, bodyFatPct: 19.2, bodyFatLb: 37.1 },
-        { date: "2026-11-12", avgWeightLb: 192.8, bodyFatPct: 19.4, bodyFatLb: 37.4 },
-        { date: "2026-11-13", avgWeightLb: 193.6, bodyFatPct: 19.1, bodyFatLb: 37.0 },
-        { date: "2026-11-14", avgWeightLb: 194.0, bodyFatPct: 19.2, bodyFatLb: 37.2 },
-        { date: "2026-11-15", avgWeightLb: 194.1, bodyFatPct: 19.3, bodyFatLb: 37.5 },
-        { date: "2026-11-16", avgWeightLb: 194.3, bodyFatPct: 19.3, bodyFatLb: 37.5 },
-        { date: "2026-11-17", avgWeightLb: 194.5, bodyFatPct: 19.3, bodyFatLb: 37.5 },
-        { date: "2026-11-18", avgWeightLb: 195.2, bodyFatPct: 19.5, bodyFatLb: 38.1 },
-        { date: "2026-11-19", avgWeightLb: 195.4, bodyFatPct: 19.4, bodyFatLb: 37.9 },
-        { date: "2026-11-20", avgWeightLb: 195.6, bodyFatPct: 19.6, bodyFatLb: 38.3 },
-        { date: "2026-11-21", avgWeightLb: 196.8, bodyFatPct: 19.5, bodyFatLb: 38.4 },
-        { date: "2026-11-22", avgWeightLb: 197.4, bodyFatPct: 19.8, bodyFatLb: 39.1 },
-        { date: "2026-11-23", avgWeightLb: 198.3, bodyFatPct: 19.7, bodyFatLb: 39.1 },
-        { date: "2026-11-24", avgWeightLb: 198.5, bodyFatPct: 19.8, bodyFatLb: 39.3 },
-        { date: "2026-11-25", avgWeightLb: 199.0, bodyFatPct: 19.9, bodyFatLb: 39.6 },
-        { date: "2026-11-26", avgWeightLb: 199.3, bodyFatPct: 19.8, bodyFatLb: 39.5 },
-        { date: "2026-11-27", avgWeightLb: 199.4, bodyFatPct: 20.0, bodyFatLb: 39.9 },
-        { date: "2026-11-28", avgWeightLb: 200.8, bodyFatPct: 20.1, bodyFatLb: 40.4 },
-        { date: "2026-11-29", avgWeightLb: 201.4, bodyFatPct: 19.9, bodyFatLb: 40.1 },
-        { date: "2026-11-30", avgWeightLb: 202.1, bodyFatPct: 20.1, bodyFatLb: 40.6 },
-        { date: "2026-12-01", avgWeightLb: 202.8, bodyFatPct: null, bodyFatLb: null },
-        { date: "2026-12-02", avgWeightLb: 204.0, bodyFatPct: 20.2, bodyFatLb: 41.2 },
-        { date: "2026-12-03", avgWeightLb: 204.0, bodyFatPct: 20.2, bodyFatLb: 41.2 },
-        { date: "2026-12-04", avgWeightLb: 202.8, bodyFatPct: 20.0, bodyFatLb: 40.6 },
-        { date: "2026-12-05", avgWeightLb: 203.2, bodyFatPct: 20.0, bodyFatLb: 40.6 }
-      ]
-    };
+  <div class="grid3" id="steps"></div>
+  <div class="two">
+    <div class="card"><h2>Body composition</h2><div class="d" id="bcd"></div><div class="bc"><canvas id="bc"></canvas></div><div class="key2" id="bk"></div><div id="split"></div></div>
+    <div class="card" id="pace"></div>
+  </div>
+  <div class="card" id="mac"></div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+const EMBED={"updatedAt":"2026-12-05","dailyLogs":[{"date":"2025-12-01","sourceType":"simulated_backstory","weightLb":180.0,"calories":2813,"proteinG":122.7,"carbsG":320.3,"fatG":115.7},{"date":"2025-12-02","sourceType":"simulated_backstory","weightLb":179.9,"calories":2605,"proteinG":129.8,"carbsG":268.7,"fatG":112.3},{"date":"2025-12-03","sourceType":"simulated_backstory","weightLb":181.1,"calories":2775,"proteinG":123.2,"carbsG":323.3,"fatG":109.9},{"date":"2025-12-04","sourceType":"simulated_backstory","weightLb":180.0,"calories":2672,"proteinG":131.6,"carbsG":287.2,"fatG":110.8},{"date":"2025-12-05","sourceType":"simulated_backstory","weightLb":179.8,"calories":3070,"proteinG":134.8,"carbsG":346.6,"fatG":127.2},{"date":"2025-12-06","sourceType":"simulated_backstory","weightLb":179.8,"calories":3029,"proteinG":127.2,"carbsG":320.4,"fatG":137.6},{"date":"2025-12-07","sourceType":"simulated_backstory","weightLb":180.6,"calories":2854,"proteinG":128.1,"carbsG":300.0,"fatG":126.8},{"date":"2025-12-08","sourceType":"simulated_backstory","weightLb":180.6,"calories":3117,"proteinG":125.6,"carbsG":360.3,"fatG":130.4},{"date":"2025-12-09","sourceType":"simulated_backstory","weightLb":180.2,"calories":2926,"proteinG":123.0,"carbsG":325.6,"fatG":125.7},{"date":"2025-12-10","sourceType":"simulated_backstory","weightLb":180.8,"calories":2715,"proteinG":129.7,"carbsG":286.6,"fatG":116.7},{"date":"2025-12-11","sourceType":"simulated_backstory","weightLb":180.1,"calories":3108,"proteinG":133.5,"carbsG":348.2,"fatG":131.3},{"date":"2025-12-12","sourceType":"simulated_backstory","weightLb":180.7,"calories":2805,"proteinG":125.3,"carbsG":324.4,"fatG":111.8},{"date":"2025-12-13","sourceType":"simulated_backstory","weightLb":180.4,"calories":2899,"proteinG":132.2,"carbsG":289.7,"fatG":134.6},{"date":"2025-12-14","sourceType":"simulated_backstory","weightLb":180.7,"calories":3001,"proteinG":129.5,"carbsG":304.6,"fatG":140.5},{"date":"2025-12-15","sourceType":"simulated_backstory","weightLb":180.5,"calories":2767,"proteinG":130.8,"carbsG":318.6,"fatG":107.7},{"date":"2025-12-16","sourceType":"simulated_backstory","weightLb":180.4,"calories":2829,"proteinG":127.6,"carbsG":314.7,"fatG":117.7},{"date":"2025-12-17","sourceType":"simulated_backstory","weightLb":180.6,"calories":2890,"proteinG":126.9,"carbsG":328.5,"fatG":118.7},{"date":"2025-12-18","sourceType":"simulated_backstory","weightLb":180.4,"calories":2701,"proteinG":137.5,"carbsG":279.7,"fatG":114.7},{"date":"2025-12-19","sourceType":"simulated_backstory","weightLb":181.2,"calories":2797,"proteinG":132.7,"carbsG":323.1,"fatG":108.2},{"date":"2025-12-20","sourceType":"simulated_backstory","weightLb":180.8,"calories":2496,"proteinG":128.1,"carbsG":252.3,"fatG":108.2},{"date":"2025-12-21","sourceType":"simulated_backstory","weightLb":180.7,"calories":2970,"proteinG":123.1,"carbsG":328.2,"fatG":129.4},{"date":"2025-12-22","sourceType":"simulated_backstory","weightLb":180.6,"calories":2553,"proteinG":132.5,"carbsG":268.1,"fatG":105.6},{"date":"2025-12-23","sourceType":"simulated_backstory","weightLb":180.6,"calories":2702,"proteinG":124.0,"carbsG":299.7,"fatG":111.9},{"date":"2025-12-24","sourceType":"simulated_backstory","weightLb":180.4,"calories":3018,"proteinG":135.5,"carbsG":334.2,"fatG":126.6},{"date":"2025-12-25","sourceType":"simulated_backstory","weightLb":180.9,"calories":2491,"proteinG":131.2,"carbsG":246.6,"fatG":108.9},{"date":"2025-12-26","sourceType":"simulated_backstory","weightLb":181.0,"calories":2850,"proteinG":127.0,"carbsG":322.8,"fatG":116.8},{"date":"2025-12-27","sourceType":"simulated_backstory","weightLb":180.6,"calories":3069,"proteinG":132.1,"carbsG":330.7,"fatG":135.3},{"date":"2025-12-28","sourceType":"simulated_backstory","weightLb":180.4,"calories":3084,"proteinG":124.9,"carbsG":357.6,"fatG":128.2},{"date":"2025-12-29","sourceType":"simulated_backstory","weightLb":181.5,"calories":2550,"proteinG":126.8,"carbsG":284.6,"fatG":100.4},{"date":"2025-12-30","sourceType":"simulated_backstory","weightLb":181.0,"calories":2835,"proteinG":123.3,"carbsG":313.7,"fatG":120.8},{"date":"2025-12-31","sourceType":"simulated_backstory","weightLb":180.6,"calories":2836,"proteinG":138.5,"carbsG":319.9,"fatG":111.4},{"date":"2026-01-01","sourceType":"simulated_backstory","weightLb":181.0,"calories":2861,"proteinG":134.0,"carbsG":315.3,"fatG":118.2},{"date":"2026-01-02","sourceType":"simulated_backstory","weightLb":181.6,"calories":2748,"proteinG":131.9,"carbsG":307.8,"fatG":109.9},{"date":"2026-01-03","sourceType":"simulated_backstory","weightLb":180.8,"calories":2641,"proteinG":131.8,"carbsG":261.0,"fatG":118.8},{"date":"2026-01-04","sourceType":"simulated_backstory","weightLb":181.7,"calories":2951,"proteinG":125.0,"carbsG":319.7,"fatG":130.2},{"date":"2026-01-05","sourceType":"simulated_backstory","weightLb":181.3,"calories":2541,"proteinG":140.0,"carbsG":242.2,"fatG":112.4},{"date":"2026-01-06","sourceType":"simulated_backstory","weightLb":180.9,"calories":2809,"proteinG":132.7,"carbsG":304.8,"fatG":117.6},{"date":"2026-01-07","sourceType":"simulated_backstory","weightLb":181.6,"calories":2752,"proteinG":135.6,"carbsG":301.7,"fatG":111.4},{"date":"2026-01-08","sourceType":"simulated_backstory","weightLb":181.5,"calories":2499,"proteinG":137.9,"carbsG":253.0,"fatG":103.9},{"date":"2026-01-09","sourceType":"simulated_backstory","weightLb":181.3,"calories":2660,"proteinG":131.9,"carbsG":271.4,"fatG":116.3},{"date":"2026-01-10","sourceType":"simulated_backstory","weightLb":181.7,"calories":2667,"proteinG":124.8,"carbsG":282.5,"fatG":115.3},{"date":"2026-01-11","sourceType":"simulated_backstory","weightLb":181.4,"calories":2839,"proteinG":121.8,"carbsG":321.0,"fatG":118.7},{"date":"2026-01-12","sourceType":"simulated_backstory","weightLb":182.2,"calories":2556,"proteinG":136.0,"carbsG":260.5,"fatG":107.8},{"date":"2026-01-13","sourceType":"simulated_backstory","weightLb":181.2,"calories":2580,"proteinG":131.6,"carbsG":270.9,"fatG":107.7},{"date":"2026-01-14","sourceType":"simulated_backstory","weightLb":181.6,"calories":2823,"proteinG":132.5,"carbsG":293.8,"fatG":124.2},{"date":"2026-01-15","sourceType":"simulated_backstory","weightLb":181.1,"calories":2674,"proteinG":128.0,"carbsG":290.4,"fatG":111.2},{"date":"2026-01-16","sourceType":"simulated_backstory","weightLb":181.2,"calories":2714,"proteinG":132.7,"carbsG":280.2,"fatG":118.0},{"date":"2026-01-17","sourceType":"simulated_backstory","weightLb":181.7,"calories":2854,"proteinG":131.7,"carbsG":294.2,"fatG":127.8},{"date":"2026-01-18","sourceType":"simulated_backstory","weightLb":181.7,"calories":2878,"proteinG":133.5,"carbsG":286.0,"fatG":133.3},{"date":"2026-01-19","sourceType":"simulated_backstory","weightLb":181.8,"calories":2683,"proteinG":129.7,"carbsG":275.3,"fatG":118.1},{"date":"2026-01-20","sourceType":"simulated_backstory","weightLb":182.1,"calories":2813,"proteinG":125.9,"carbsG":306.7,"fatG":120.3},{"date":"2026-01-21","sourceType":"simulated_backstory","weightLb":181.3,"calories":2865,"proteinG":138.1,"carbsG":308.6,"fatG":119.8},{"date":"2026-01-22","sourceType":"simulated_backstory","weightLb":182.0,"calories":2780,"proteinG":132.5,"carbsG":285.2,"fatG":123.2},{"date":"2026-01-23","sourceType":"simulated_backstory","weightLb":182.0,"calories":2764,"proteinG":142.2,"carbsG":277.3,"fatG":120.7},{"date":"2026-01-24","sourceType":"simulated_backstory","weightLb":181.3,"calories":2780,"proteinG":125.9,"carbsG":305.6,"fatG":117.1},{"date":"2026-01-25","sourceType":"simulated_backstory","weightLb":182.2,"calories":2781,"proteinG":122.8,"carbsG":293.7,"fatG":123.9},{"date":"2026-01-26","sourceType":"simulated_backstory","weightLb":182.0,"calories":2730,"proteinG":126.0,"carbsG":291.3,"fatG":117.9},{"date":"2026-01-27","sourceType":"simulated_backstory","weightLb":181.6,"calories":2488,"proteinG":131.7,"carbsG":257.9,"fatG":103.3},{"date":"2026-01-28","sourceType":"simulated_backstory","weightLb":181.8,"calories":2613,"proteinG":124.4,"carbsG":299.3,"fatG":102.0},{"date":"2026-01-29","sourceType":"simulated_backstory","weightLb":182.2,"calories":2573,"proteinG":135.4,"carbsG":251.8,"fatG":113.8},{"date":"2026-01-30","sourceType":"simulated_backstory","weightLb":181.7,"calories":2471,"proteinG":125.7,"carbsG":250.3,"fatG":107.4},{"date":"2026-01-31","sourceType":"simulated_backstory","weightLb":182.3,"calories":3215,"proteinG":122.8,"carbsG":353.2,"fatG":145.7},{"date":"2026-02-01","sourceType":"simulated_backstory","weightLb":182.5,"calories":2896,"proteinG":132.0,"carbsG":284.6,"fatG":136.6},{"date":"2026-02-02","sourceType":"simulated_backstory","weightLb":182.2,"calories":2473,"proteinG":137.2,"carbsG":243.8,"fatG":105.4},{"date":"2026-02-03","sourceType":"simulated_backstory","weightLb":182.6,"calories":2598,"proteinG":127.9,"carbsG":282.8,"fatG":106.1},{"date":"2026-02-04","sourceType":"simulated_backstory","weightLb":182.3,"calories":2510,"proteinG":135.7,"carbsG":246.6,"fatG":108.9},{"date":"2026-02-05","sourceType":"simulated_backstory","weightLb":182.6,"calories":2765,"proteinG":142.9,"carbsG":287.8,"fatG":115.8},{"date":"2026-02-06","sourceType":"simulated_backstory","weightLb":181.9,"calories":2637,"proteinG":138.1,"carbsG":284.4,"fatG":105.2},{"date":"2026-02-07","sourceType":"simulated_backstory","weightLb":182.4,"calories":2983,"proteinG":122.7,"carbsG":319.6,"fatG":134.9},{"date":"2026-02-08","sourceType":"simulated_backstory","weightLb":182.4,"calories":2805,"proteinG":135.9,"carbsG":269.8,"fatG":131.3},{"date":"2026-02-09","sourceType":"simulated_backstory","weightLb":182.1,"calories":2672,"proteinG":134.4,"carbsG":295.2,"fatG":106.0},{"date":"2026-02-10","sourceType":"simulated_backstory","weightLb":182.3,"calories":2974,"proteinG":137.6,"carbsG":308.8,"fatG":132.0},{"date":"2026-02-11","sourceType":"simulated_backstory","weightLb":182.0,"calories":2764,"proteinG":139.6,"carbsG":275.9,"fatG":122.4},{"date":"2026-02-12","sourceType":"simulated_backstory","weightLb":182.5,"calories":2639,"proteinG":131.0,"carbsG":282.2,"fatG":109.6},{"date":"2026-02-13","sourceType":"simulated_backstory","weightLb":182.3,"calories":2853,"proteinG":140.4,"carbsG":302.4,"fatG":120.2},{"date":"2026-02-14","sourceType":"simulated_backstory","weightLb":182.3,"calories":3106,"proteinG":122.5,"carbsG":359.8,"fatG":130.8},{"date":"2026-02-15","sourceType":"simulated_backstory","weightLb":182.2,"calories":2820,"proteinG":120.8,"carbsG":286.1,"fatG":132.5},{"date":"2026-02-16","sourceType":"simulated_backstory","weightLb":182.7,"calories":2816,"proteinG":126.5,"carbsG":316.4,"fatG":116.0},{"date":"2026-02-17","sourceType":"simulated_backstory","weightLb":183.0,"calories":2599,"proteinG":132.5,"carbsG":262.5,"fatG":113.2},{"date":"2026-02-18","sourceType":"simulated_backstory","weightLb":182.9,"calories":2692,"proteinG":126.3,"carbsG":291.5,"fatG":113.4},{"date":"2026-02-19","sourceType":"simulated_backstory","weightLb":182.6,"calories":2770,"proteinG":131.8,"carbsG":305.2,"fatG":113.6},{"date":"2026-02-20","sourceType":"simulated_backstory","weightLb":182.2,"calories":2592,"proteinG":131.5,"carbsG":283.2,"fatG":103.7},{"date":"2026-02-21","sourceType":"simulated_backstory","weightLb":183.0,"calories":2966,"proteinG":136.8,"carbsG":302.5,"fatG":134.3},{"date":"2026-02-22","sourceType":"simulated_backstory","weightLb":182.7,"calories":2789,"proteinG":134.0,"carbsG":293.5,"fatG":119.9},{"date":"2026-02-23","sourceType":"simulated_backstory","weightLb":182.5,"calories":2924,"proteinG":135.6,"carbsG":320.6,"fatG":122.1},{"date":"2026-02-24","sourceType":"simulated_backstory","weightLb":182.5,"calories":2883,"proteinG":132.1,"carbsG":311.7,"fatG":123.1},{"date":"2026-02-25","sourceType":"simulated_backstory","weightLb":182.5,"calories":2953,"proteinG":138.7,"carbsG":335.3,"fatG":117.4},{"date":"2026-02-26","sourceType":"simulated_backstory","weightLb":183.4,"calories":2738,"proteinG":134.1,"carbsG":301.0,"fatG":110.8},{"date":"2026-02-27","sourceType":"simulated_backstory","weightLb":182.6,"calories":2734,"proteinG":143.4,"carbsG":296.1,"fatG":108.4},{"date":"2026-02-28","sourceType":"simulated_backstory","weightLb":182.6,"calories":2708,"proteinG":129.5,"carbsG":262.0,"fatG":126.9},{"date":"2026-03-01","sourceType":"simulated_backstory","weightLb":182.8,"calories":2750,"proteinG":128.0,"carbsG":272.4,"fatG":127.6},{"date":"2026-03-02","sourceType":"simulated_backstory","weightLb":183.4,"calories":2550,"proteinG":130.2,"carbsG":258.3,"fatG":110.7},{"date":"2026-03-03","sourceType":"simulated_backstory","weightLb":182.7,"calories":2859,"proteinG":142.9,"carbsG":313.4,"fatG":114.9},{"date":"2026-03-04","sourceType":"simulated_backstory","weightLb":182.5,"calories":2454,"proteinG":136.2,"carbsG":235.3,"fatG":107.6},{"date":"2026-03-05","sourceType":"simulated_backstory","weightLb":182.0,"calories":2535,"proteinG":135.6,"carbsG":242.7,"fatG":113.6},{"date":"2026-03-06","sourceType":"simulated_backstory","weightLb":183.2,"calories":2831,"proteinG":129.7,"carbsG":296.6,"fatG":125.1},{"date":"2026-03-07","sourceType":"simulated_backstory","weightLb":182.6,"calories":2837,"proteinG":127.0,"carbsG":297.2,"fatG":126.7},{"date":"2026-03-08","sourceType":"simulated_backstory","weightLb":182.9,"calories":2797,"proteinG":127.7,"carbsG":302.6,"fatG":119.5},{"date":"2026-03-09","sourceType":"simulated_backstory","weightLb":183.5,"calories":2481,"proteinG":132.8,"carbsG":256.1,"fatG":102.8},{"date":"2026-03-10","sourceType":"simulated_backstory","weightLb":183.4,"calories":2491,"proteinG":132.0,"carbsG":253.6,"fatG":105.4},{"date":"2026-03-11","sourceType":"simulated_backstory","weightLb":183.2,"calories":2732,"proteinG":141.8,"carbsG":283.9,"fatG":114.4},{"date":"2026-03-12","sourceType":"simulated_backstory","weightLb":183.2,"calories":2510,"proteinG":135.9,"carbsG":258.0,"fatG":103.9},{"date":"2026-03-13","sourceType":"simulated_backstory","weightLb":183.2,"calories":2876,"proteinG":136.2,"carbsG":322.4,"fatG":115.7},{"date":"2026-03-14","sourceType":"simulated_backstory","weightLb":183.6,"calories":2496,"proteinG":135.4,"carbsG":225.8,"fatG":116.8},{"date":"2026-03-15","sourceType":"simulated_backstory","weightLb":183.4,"calories":2910,"proteinG":135.7,"carbsG":283.5,"fatG":137.0},{"date":"2026-03-16","sourceType":"simulated_backstory","weightLb":183.3,"calories":2822,"proteinG":131.6,"carbsG":288.7,"fatG":126.7},{"date":"2026-03-17","sourceType":"simulated_backstory","weightLb":183.6,"calories":2762,"proteinG":144.3,"carbsG":277.7,"fatG":119.4},{"date":"2026-03-18","sourceType":"simulated_backstory","weightLb":183.4,"calories":2770,"proteinG":135.1,"carbsG":283.2,"fatG":121.9},{"date":"2026-03-19","sourceType":"simulated_backstory","weightLb":183.0,"calories":2720,"proteinG":143.3,"carbsG":271.2,"fatG":118.0},{"date":"2026-03-20","sourceType":"simulated_backstory","weightLb":183.3,"calories":2546,"proteinG":145.8,"carbsG":252.3,"fatG":106.0},{"date":"2026-03-21","sourceType":"simulated_backstory","weightLb":183.3,"calories":2991,"proteinG":123.9,"carbsG":317.2,"fatG":136.3},{"date":"2026-03-22","sourceType":"simulated_backstory","weightLb":183.4,"calories":2713,"proteinG":131.5,"carbsG":269.2,"fatG":123.3},{"date":"2026-03-23","sourceType":"simulated_backstory","weightLb":183.0,"calories":2904,"proteinG":129.4,"carbsG":311.3,"fatG":126.8},{"date":"2026-03-24","sourceType":"simulated_backstory","weightLb":183.6,"calories":3004,"proteinG":138.4,"carbsG":322.9,"fatG":128.8},{"date":"2026-03-25","sourceType":"simulated_backstory","weightLb":183.8,"calories":2531,"proteinG":132.0,"carbsG":265.2,"fatG":104.7},{"date":"2026-03-26","sourceType":"simulated_backstory","weightLb":183.6,"calories":2771,"proteinG":133.0,"carbsG":292.8,"fatG":118.7},{"date":"2026-03-27","sourceType":"simulated_backstory","weightLb":183.6,"calories":2676,"proteinG":129.8,"carbsG":291.1,"fatG":110.3},{"date":"2026-03-28","sourceType":"simulated_backstory","weightLb":183.6,"calories":3049,"proteinG":138.9,"carbsG":324.9,"fatG":132.6},{"date":"2026-03-29","sourceType":"simulated_backstory","weightLb":183.5,"calories":2893,"proteinG":134.0,"carbsG":284.8,"fatG":135.3},{"date":"2026-03-30","sourceType":"simulated_backstory","weightLb":183.6,"calories":2713,"proteinG":141.9,"carbsG":287.2,"fatG":110.7},{"date":"2026-03-31","sourceType":"simulated_backstory","weightLb":183.8,"calories":2834,"proteinG":140.3,"carbsG":296.5,"fatG":120.8},{"date":"2026-04-01","sourceType":"simulated_backstory","weightLb":183.9,"calories":2524,"proteinG":133.6,"carbsG":244.9,"fatG":112.2},{"date":"2026-04-02","sourceType":"simulated_backstory","weightLb":183.6,"calories":2735,"proteinG":133.7,"carbsG":294.2,"fatG":113.7},{"date":"2026-04-03","sourceType":"simulated_backstory","weightLb":184.3,"calories":2822,"proteinG":133.7,"carbsG":316.7,"fatG":113.4},{"date":"2026-04-04","sourceType":"simulated_backstory","weightLb":183.6,"calories":2950,"proteinG":129.3,"carbsG":292.1,"fatG":140.5},{"date":"2026-04-05","sourceType":"simulated_backstory","weightLb":183.7,"calories":2688,"proteinG":136.1,"carbsG":264.1,"fatG":120.8},{"date":"2026-04-06","sourceType":"simulated_backstory","weightLb":183.9,"calories":2908,"proteinG":128.8,"carbsG":333.8,"fatG":117.5},{"date":"2026-04-07","sourceType":"simulated_backstory","weightLb":183.4,"calories":2829,"proteinG":128.6,"carbsG":320.4,"fatG":114.8},{"date":"2026-04-08","sourceType":"simulated_backstory","weightLb":184.3,"calories":2751,"proteinG":142.1,"carbsG":278.8,"fatG":118.6},{"date":"2026-04-09","sourceType":"simulated_backstory","weightLb":183.9,"calories":2738,"proteinG":146.7,"carbsG":279.9,"fatG":114.6},{"date":"2026-04-10","sourceType":"simulated_backstory","weightLb":184.3,"calories":2511,"proteinG":144.0,"carbsG":239.1,"fatG":108.7},{"date":"2026-04-11","sourceType":"simulated_backstory","weightLb":184.4,"calories":2868,"proteinG":134.7,"carbsG":284.7,"fatG":132.3},{"date":"2026-04-12","sourceType":"simulated_backstory","weightLb":184.5,"calories":3119,"proteinG":139.8,"carbsG":327.8,"fatG":138.7},{"date":"2026-04-13","sourceType":"simulated_backstory","weightLb":183.9,"calories":2967,"proteinG":132.9,"carbsG":324.9,"fatG":126.2},{"date":"2026-04-14","sourceType":"simulated_backstory","weightLb":184.2,"calories":3042,"proteinG":148.0,"carbsG":305.5,"fatG":136.4},{"date":"2026-04-15","sourceType":"simulated_backstory","weightLb":184.2,"calories":2654,"proteinG":142.4,"carbsG":253.8,"fatG":118.8},{"date":"2026-04-16","sourceType":"simulated_backstory","weightLb":184.1,"calories":2692,"proteinG":142.3,"carbsG":257.4,"fatG":121.5},{"date":"2026-04-17","sourceType":"simulated_backstory","weightLb":183.7,"calories":2852,"proteinG":136.3,"carbsG":286.2,"fatG":129.1},{"date":"2026-04-18","sourceType":"simulated_backstory","weightLb":183.8,"calories":2995,"proteinG":129.0,"carbsG":303.8,"fatG":140.4},{"date":"2026-04-19","sourceType":"simulated_backstory","weightLb":184.1,"calories":2629,"proteinG":130.8,"carbsG":272.5,"fatG":112.9},{"date":"2026-04-20","sourceType":"simulated_backstory","weightLb":184.2,"calories":2693,"proteinG":142.8,"carbsG":278.1,"fatG":112.2},{"date":"2026-04-21","sourceType":"simulated_backstory","weightLb":184.6,"calories":2680,"proteinG":148.3,"carbsG":253.4,"fatG":119.3},{"date":"2026-04-22","sourceType":"simulated_backstory","weightLb":184.2,"calories":2558,"proteinG":131.7,"carbsG":252.6,"fatG":113.4},{"date":"2026-04-23","sourceType":"simulated_backstory","weightLb":184.3,"calories":2790,"proteinG":135.7,"carbsG":278.7,"fatG":125.8},{"date":"2026-04-24","sourceType":"simulated_backstory","weightLb":184.3,"calories":2549,"proteinG":140.1,"carbsG":256.3,"fatG":107.0},{"date":"2026-04-25","sourceType":"simulated_backstory","weightLb":184.6,"calories":2738,"proteinG":133.7,"carbsG":261.9,"fatG":128.4},{"date":"2026-04-26","sourceType":"simulated_backstory","weightLb":184.5,"calories":2678,"proteinG":125.3,"carbsG":265.0,"fatG":124.1},{"date":"2026-04-27","sourceType":"simulated_backstory","weightLb":185.0,"calories":2847,"proteinG":132.4,"carbsG":317.8,"fatG":116.2},{"date":"2026-04-28","sourceType":"simulated_backstory","weightLb":184.6,"calories":2636,"proteinG":136.8,"carbsG":262.8,"fatG":115.3},{"date":"2026-04-29","sourceType":"simulated_backstory","weightLb":184.6,"calories":2826,"proteinG":142.8,"carbsG":307.4,"fatG":113.9},{"date":"2026-04-30","sourceType":"simulated_backstory","weightLb":184.7,"calories":2367,"proteinG":141.4,"carbsG":225.9,"fatG":99.8},{"date":"2026-05-01","sourceType":"simulated_backstory","weightLb":184.9,"calories":2557,"proteinG":137.8,"carbsG":262.7,"fatG":106.1},{"date":"2026-05-02","sourceType":"simulated_backstory","weightLb":184.7,"calories":3116,"proteinG":131.5,"carbsG":337.7,"fatG":137.7},{"date":"2026-05-03","sourceType":"simulated_backstory","weightLb":185.0,"calories":2813,"proteinG":126.2,"carbsG":285.9,"fatG":129.4},{"date":"2026-05-04","sourceType":"simulated_backstory","weightLb":184.7,"calories":2921,"proteinG":143.2,"carbsG":288.6,"fatG":132.6},{"date":"2026-05-05","sourceType":"simulated_backstory","weightLb":185.2,"calories":2562,"proteinG":144.1,"carbsG":251.9,"fatG":108.7},{"date":"2026-05-06","sourceType":"simulated_backstory","weightLb":185.0,"calories":2718,"proteinG":135.5,"carbsG":292.9,"fatG":111.6},{"date":"2026-05-07","sourceType":"simulated_backstory","weightLb":184.3,"calories":2670,"proteinG":130.5,"carbsG":285.9,"fatG":111.6},{"date":"2026-05-08","sourceType":"simulated_backstory","weightLb":184.7,"calories":2699,"proteinG":139.8,"carbsG":281.6,"fatG":112.6},{"date":"2026-05-09","sourceType":"simulated_backstory","weightLb":184.9,"calories":2918,"proteinG":129.9,"carbsG":282.5,"fatG":140.9},{"date":"2026-05-10","sourceType":"simulated_backstory","weightLb":184.5,"calories":2684,"proteinG":134.9,"carbsG":247.9,"fatG":128.1},{"date":"2026-05-11","sourceType":"simulated_backstory","weightLb":184.6,"calories":2877,"proteinG":141.3,"carbsG":293.7,"fatG":126.3},{"date":"2026-05-12","sourceType":"simulated_backstory","weightLb":185.2,"calories":2792,"proteinG":149.9,"carbsG":277.0,"fatG":120.5},{"date":"2026-05-13","sourceType":"simulated_backstory","weightLb":184.7,"calories":2764,"proteinG":135.8,"carbsG":282.5,"fatG":121.2},{"date":"2026-05-14","sourceType":"simulated_backstory","weightLb":185.3,"calories":2985,"proteinG":146.0,"carbsG":317.5,"fatG":125.7},{"date":"2026-05-15","sourceType":"simulated_backstory","weightLb":184.9,"calories":2752,"proteinG":143.8,"carbsG":294.0,"fatG":111.2},{"date":"2026-05-16","sourceType":"simulated_backstory","weightLb":184.8,"calories":2732,"proteinG":142.6,"carbsG":259.2,"fatG":125.0},{"date":"2026-05-17","sourceType":"simulated_backstory","weightLb":184.7,"calories":3039,"proteinG":142.4,"carbsG":296.5,"fatG":142.6},{"date":"2026-05-18","sourceType":"simulated_backstory","weightLb":184.6,"calories":2589,"proteinG":147.7,"carbsG":234.3,"fatG":117.9},{"date":"2026-05-19","sourceType":"simulated_backstory","weightLb":185.2,"calories":2717,"proteinG":149.1,"carbsG":269.6,"fatG":115.8},{"date":"2026-05-20","sourceType":"simulated_backstory","weightLb":185.2,"calories":2856,"proteinG":150.5,"carbsG":269.8,"fatG":130.5},{"date":"2026-05-21","sourceType":"simulated_backstory","weightLb":185.8,"calories":2618,"proteinG":136.3,"carbsG":252.9,"fatG":117.9},{"date":"2026-05-22","sourceType":"simulated_backstory","weightLb":185.1,"calories":2727,"proteinG":138.1,"carbsG":288.8,"fatG":113.3},{"date":"2026-05-23","sourceType":"simulated_backstory","weightLb":185.5,"calories":2981,"proteinG":131.8,"carbsG":299.8,"fatG":139.4},{"date":"2026-05-24","sourceType":"simulated_backstory","weightLb":185.7,"calories":2978,"proteinG":135.5,"carbsG":301.6,"fatG":136.6},{"date":"2026-05-25","sourceType":"simulated_backstory","weightLb":185.2,"calories":2871,"proteinG":147.1,"carbsG":288.4,"fatG":125.4},{"date":"2026-05-26","sourceType":"simulated_backstory","weightLb":185.1,"calories":2746,"proteinG":135.2,"carbsG":279.7,"fatG":120.7},{"date":"2026-05-27","sourceType":"simulated_backstory","weightLb":185.2,"calories":2861,"proteinG":134.6,"carbsG":288.0,"fatG":130.1},{"date":"2026-05-28","sourceType":"simulated_backstory","weightLb":185.4,"calories":2786,"proteinG":150.6,"carbsG":263.7,"fatG":125.4},{"date":"2026-05-29","sourceType":"simulated_backstory","weightLb":185.3,"calories":2650,"proteinG":148.3,"carbsG":249.4,"fatG":117.7},{"date":"2026-05-30","sourceType":"simulated_backstory","weightLb":185.2,"calories":3128,"proteinG":140.1,"carbsG":312.1,"fatG":146.6},{"date":"2026-05-31","sourceType":"simulated_backstory","weightLb":184.8,"calories":2989,"proteinG":126.4,"carbsG":315.5,"fatG":135.7},{"date":"2026-06-01","sourceType":"simulated_backstory","weightLb":185.4,"calories":3034,"proteinG":146.4,"carbsG":330.0,"fatG":125.4},{"date":"2026-06-02","sourceType":"simulated_backstory","weightLb":185.1,"calories":2850,"proteinG":146.4,"carbsG":270.4,"fatG":131.4},{"date":"2026-06-03","sourceType":"simulated_backstory","weightLb":185.5,"calories":2841,"proteinG":132.4,"carbsG":310.7,"fatG":118.7},{"date":"2026-06-04","sourceType":"simulated_backstory","weightLb":185.8,"calories":2713,"proteinG":149.2,"carbsG":261.5,"fatG":118.9},{"date":"2026-06-05","sourceType":"simulated_backstory","weightLb":185.9,"calories":2508,"proteinG":143.8,"carbsG":224.1,"fatG":115.1},{"date":"2026-06-06","sourceType":"simulated_backstory","weightLb":185.6,"calories":2898,"proteinG":132.8,"carbsG":273.8,"fatG":141.3},{"date":"2026-06-07","sourceType":"simulated_backstory","weightLb":185.1,"calories":3017,"proteinG":135.1,"carbsG":300.2,"fatG":141.8},{"date":"2026-06-08","sourceType":"simulated_backstory","weightLb":185.4,"calories":2482,"proteinG":135.3,"carbsG":242.4,"fatG":107.9},{"date":"2026-06-09","sourceType":"simulated_backstory","weightLb":185.8,"calories":2568,"proteinG":134.2,"carbsG":249.4,"fatG":114.8},{"date":"2026-06-10","sourceType":"simulated_backstory","weightLb":186.1,"calories":2875,"proteinG":139.5,"carbsG":306.8,"fatG":121.1},{"date":"2026-06-11","sourceType":"simulated_backstory","weightLb":185.2,"calories":2576,"proteinG":133.0,"carbsG":256.1,"fatG":113.3},{"date":"2026-06-12","sourceType":"simulated_backstory","weightLb":186.2,"calories":3006,"proteinG":148.7,"carbsG":321.5,"fatG":125.0},{"date":"2026-06-13","sourceType":"simulated_backstory","weightLb":185.5,"calories":2727,"proteinG":131.4,"carbsG":265.1,"fatG":126.8},{"date":"2026-06-14","sourceType":"simulated_backstory","weightLb":186.6,"calories":3076,"proteinG":133.5,"carbsG":297.1,"fatG":150.4},{"date":"2026-06-15","sourceType":"simulated_backstory","weightLb":186.5,"calories":2824,"proteinG":137.1,"carbsG":283.8,"fatG":126.7},{"date":"2026-06-16","sourceType":"simulated_backstory","weightLb":185.9,"calories":2918,"proteinG":133.1,"carbsG":306.8,"fatG":128.7},{"date":"2026-06-17","sourceType":"simulated_backstory","weightLb":185.8,"calories":2836,"proteinG":142.5,"carbsG":291.5,"fatG":122.2},{"date":"2026-06-18","sourceType":"simulated_backstory","weightLb":185.9,"calories":2853,"proteinG":149.2,"carbsG":270.2,"fatG":130.6},{"date":"2026-06-19","sourceType":"simulated_backstory","weightLb":186.0,"calories":2603,"proteinG":152.7,"carbsG":226.8,"fatG":120.6},{"date":"2026-06-20","sourceType":"simulated_backstory","weightLb":186.1,"calories":3208,"proteinG":129.8,"carbsG":337.0,"fatG":149.0},{"date":"2026-06-21","sourceType":"simulated_backstory","weightLb":185.6,"calories":3058,"proteinG":129.7,"carbsG":314.4,"fatG":142.4},{"date":"2026-06-22","sourceType":"simulated_backstory","weightLb":186.1,"calories":2768,"proteinG":136.6,"carbsG":270.5,"fatG":126.6},{"date":"2026-06-23","sourceType":"simulated_backstory","weightLb":186.3,"calories":2639,"proteinG":143.8,"carbsG":244.4,"fatG":120.7},{"date":"2026-06-24","sourceType":"simulated_backstory","weightLb":186.0,"calories":2815,"proteinG":146.2,"carbsG":298.8,"fatG":115.0},{"date":"2026-06-25","sourceType":"simulated_backstory","weightLb":186.4,"calories":2882,"proteinG":141.2,"carbsG":301.2,"fatG":123.6},{"date":"2026-06-26","sourceType":"simulated_backstory","weightLb":186.4,"calories":2250,"proteinG":138.0,"carbsG":213.3,"fatG":93.9},{"date":"2026-06-27","sourceType":"simulated_backstory","weightLb":186.6,"calories":3051,"proteinG":138.9,"carbsG":319.4,"fatG":135.3},{"date":"2026-06-28","sourceType":"simulated_backstory","weightLb":186.3,"calories":2851,"proteinG":145.8,"carbsG":269.5,"fatG":132.2},{"date":"2026-06-29","sourceType":"simulated_backstory","weightLb":186.0,"calories":2735,"proteinG":151.1,"carbsG":256.1,"fatG":122.9},{"date":"2026-06-30","sourceType":"simulated_backstory","weightLb":186.1,"calories":2653,"proteinG":141.3,"carbsG":257.3,"fatG":117.6},{"date":"2026-07-01","sourceType":"simulated_backstory","weightLb":186.0,"calories":2690,"proteinG":146.6,"carbsG":266.5,"fatG":115.3},{"date":"2026-07-02","sourceType":"simulated_backstory","weightLb":186.2,"calories":2665,"proteinG":152.1,"carbsG":264.7,"fatG":110.9},{"date":"2026-07-03","sourceType":"simulated_backstory","weightLb":186.6,"calories":2854,"proteinG":144.6,"carbsG":276.4,"fatG":130.0},{"date":"2026-07-04","sourceType":"simulated_backstory","weightLb":186.1,"calories":2775,"proteinG":140.2,"carbsG":264.7,"fatG":128.4},{"date":"2026-07-05","sourceType":"simulated_backstory","weightLb":186.8,"calories":2925,"proteinG":138.9,"carbsG":301.4,"fatG":129.3},{"date":"2026-07-06","sourceType":"simulated_backstory","weightLb":186.8,"calories":2716,"proteinG":150.2,"carbsG":275.4,"fatG":112.6},{"date":"2026-07-07","sourceType":"simulated_backstory","weightLb":186.8,"calories":2833,"proteinG":144.5,"carbsG":291.4,"fatG":121.1},{"date":"2026-07-08","sourceType":"simulated_backstory","weightLb":186.6,"calories":2606,"proteinG":149.6,"carbsG":254.1,"fatG":110.1},{"date":"2026-07-09","sourceType":"simulated_backstory","weightLb":186.9,"calories":2445,"proteinG":141.2,"carbsG":228.9,"fatG":107.2},{"date":"2026-07-10","sourceType":"simulated_backstory","weightLb":186.4,"calories":2871,"proteinG":141.0,"carbsG":279.1,"fatG":132.3},{"date":"2026-07-11","sourceType":"simulated_backstory","weightLb":186.5,"calories":2850,"proteinG":141.6,"carbsG":259.4,"fatG":138.5},{"date":"2026-07-12","sourceType":"simulated_backstory","weightLb":186.3,"calories":2898,"proteinG":135.3,"carbsG":297.0,"fatG":129.9},{"date":"2026-07-13","sourceType":"simulated_backstory","weightLb":186.2,"calories":3007,"proteinG":150.6,"carbsG":315.0,"fatG":127.2},{"date":"2026-07-14","sourceType":"simulated_backstory","weightLb":187.0,"calories":2863,"proteinG":148.9,"carbsG":289.8,"fatG":123.2},{"date":"2026-07-15","sourceType":"simulated_backstory","weightLb":186.7,"calories":2868,"proteinG":150.7,"carbsG":286.5,"fatG":124.4},{"date":"2026-07-16","sourceType":"simulated_backstory","weightLb":187.0,"calories":2637,"proteinG":151.3,"carbsG":251.5,"fatG":114.0},{"date":"2026-07-17","sourceType":"simulated_backstory","weightLb":187.0,"calories":2842,"proteinG":138.2,"carbsG":283.0,"fatG":128.6},{"date":"2026-07-18","sourceType":"simulated_backstory","weightLb":187.8,"calories":2635,"proteinG":141.6,"carbsG":252.6,"fatG":117.6},{"date":"2026-07-19","sourceType":"simulated_backstory","weightLb":186.8,"calories":2933,"proteinG":133.4,"carbsG":279.4,"fatG":142.4},{"date":"2026-07-20","sourceType":"simulated_backstory","weightLb":186.9,"calories":2830,"proteinG":141.6,"carbsG":274.1,"fatG":129.7},{"date":"2026-07-21","sourceType":"simulated_backstory","weightLb":187.0,"calories":2626,"proteinG":144.2,"carbsG":264.3,"fatG":110.2},{"date":"2026-07-22","sourceType":"simulated_backstory","weightLb":187.2,"calories":2857,"proteinG":148.2,"carbsG":293.0,"fatG":121.4},{"date":"2026-07-23","sourceType":"simulated_backstory","weightLb":186.6,"calories":2944,"proteinG":154.7,"carbsG":287.8,"fatG":130.4},{"date":"2026-07-24","sourceType":"simulated_backstory","weightLb":187.2,"calories":2760,"proteinG":138.0,"carbsG":286.0,"fatG":118.2},{"date":"2026-07-25","sourceType":"simulated_backstory","weightLb":186.8,"calories":3132,"proteinG":137.3,"carbsG":320.0,"fatG":144.8},{"date":"2026-07-26","sourceType":"simulated_backstory","weightLb":187.6,"calories":3106,"proteinG":129.5,"carbsG":311.7,"fatG":149.0},{"date":"2026-07-27","sourceType":"simulated_backstory","weightLb":187.2,"calories":2671,"proteinG":149.4,"carbsG":259.3,"fatG":115.1},{"date":"2026-07-28","sourceType":"simulated_backstory","weightLb":187.0,"calories":2951,"proteinG":149.3,"carbsG":280.5,"fatG":136.9},{"date":"2026-07-29","sourceType":"simulated_backstory","weightLb":187.1,"calories":3023,"proteinG":154.2,"carbsG":288.9,"fatG":139.0},{"date":"2026-07-30","sourceType":"simulated_backstory","weightLb":186.9,"calories":2664,"proteinG":154.9,"carbsG":241.4,"fatG":119.8},{"date":"2026-07-31","sourceType":"simulated_backstory","weightLb":187.7,"calories":2857,"proteinG":147.3,"carbsG":294.0,"fatG":121.3},{"date":"2026-08-01","sourceType":"simulated_backstory","weightLb":187.0,"calories":2686,"proteinG":135.7,"carbsG":258.3,"fatG":123.3},{"date":"2026-08-02","sourceType":"simulated_backstory","weightLb":187.7,"calories":3021,"proteinG":147.4,"carbsG":280.8,"fatG":145.4},{"date":"2026-08-03","sourceType":"simulated_backstory","weightLb":187.3,"calories":2978,"proteinG":136.2,"carbsG":310.6,"fatG":132.3},{"date":"2026-08-04","sourceType":"simulated_backstory","weightLb":187.5,"calories":2846,"proteinG":141.3,"carbsG":293.6,"fatG":122.9},{"date":"2026-08-05","sourceType":"simulated_backstory","weightLb":187.5,"calories":2869,"proteinG":149.4,"carbsG":286.1,"fatG":125.2},{"date":"2026-08-06","sourceType":"simulated_backstory","weightLb":187.2,"calories":2983,"proteinG":152.0,"carbsG":298.4,"fatG":131.3},{"date":"2026-08-07","sourceType":"simulated_backstory","weightLb":187.3,"calories":2819,"proteinG":154.4,"carbsG":276.0,"fatG":121.9},{"date":"2026-08-08","sourceType":"simulated_backstory","weightLb":187.8,"calories":2851,"proteinG":130.5,"carbsG":291.2,"fatG":129.4},{"date":"2026-08-09","sourceType":"simulated_backstory","weightLb":187.1,"calories":2782,"proteinG":131.6,"carbsG":257.7,"fatG":136.1},{"date":"2026-08-10","sourceType":"simulated_backstory","weightLb":187.4,"calories":2824,"proteinG":141.9,"carbsG":300.4,"fatG":117.2},{"date":"2026-08-11","sourceType":"simulated_backstory","weightLb":187.8,"calories":2716,"proteinG":141.0,"carbsG":269.4,"fatG":119.4},{"date":"2026-08-12","sourceType":"simulated_backstory","weightLb":187.8,"calories":2911,"proteinG":142.4,"carbsG":291.0,"fatG":130.8},{"date":"2026-08-13","sourceType":"simulated_backstory","weightLb":187.3,"calories":2882,"proteinG":138.0,"carbsG":288.8,"fatG":130.5},{"date":"2026-08-14","sourceType":"simulated_backstory","weightLb":187.8,"calories":2958,"proteinG":147.9,"carbsG":315.2,"fatG":122.8},{"date":"2026-08-15","sourceType":"simulated_backstory","weightLb":187.6,"calories":2948,"proteinG":131.7,"carbsG":299.6,"fatG":135.9},{"date":"2026-08-16","sourceType":"simulated_backstory","weightLb":188.1,"calories":2763,"proteinG":134.6,"carbsG":265.0,"fatG":129.4},{"date":"2026-08-17","sourceType":"simulated_backstory","weightLb":187.5,"calories":2784,"proteinG":149.2,"carbsG":280.9,"fatG":118.2},{"date":"2026-08-18","sourceType":"simulated_backstory","weightLb":187.5,"calories":2508,"proteinG":143.1,"carbsG":231.8,"fatG":112.0},{"date":"2026-08-19","sourceType":"simulated_backstory","weightLb":188.1,"calories":2828,"proteinG":151.9,"carbsG":266.8,"fatG":128.1},{"date":"2026-08-20","sourceType":"simulated_backstory","weightLb":187.7,"calories":2949,"proteinG":148.5,"carbsG":309.2,"fatG":124.2},{"date":"2026-08-21","sourceType":"simulated_backstory","weightLb":188.1,"calories":2798,"proteinG":142.9,"carbsG":280.4,"fatG":122.8},{"date":"2026-08-22","sourceType":"simulated_backstory","weightLb":188.1,"calories":2915,"proteinG":134.1,"carbsG":277.1,"fatG":141.1},{"date":"2026-08-23","sourceType":"simulated_backstory","weightLb":188.4,"calories":2954,"proteinG":150.2,"carbsG":257.0,"fatG":147.2},{"date":"2026-08-24","sourceType":"simulated_backstory","weightLb":188.4,"calories":2710,"proteinG":156.5,"carbsG":245.1,"fatG":122.6},{"date":"2026-08-25","sourceType":"simulated_backstory","weightLb":187.7,"calories":2909,"proteinG":144.3,"carbsG":298.1,"fatG":126.6},{"date":"2026-08-26","sourceType":"simulated_backstory","weightLb":187.8,"calories":2901,"proteinG":149.9,"carbsG":294.6,"fatG":124.8},{"date":"2026-08-27","sourceType":"simulated_backstory","weightLb":188.0,"calories":2905,"proteinG":155.8,"carbsG":268.0,"fatG":134.4},{"date":"2026-08-28","sourceType":"simulated_backstory","weightLb":187.7,"calories":2757,"proteinG":138.1,"carbsG":276.0,"fatG":122.3},{"date":"2026-08-29","sourceType":"simulated_backstory","weightLb":188.3,"calories":2904,"proteinG":131.4,"carbsG":275.0,"fatG":142.0},{"date":"2026-08-30","sourceType":"simulated_backstory","weightLb":188.1,"calories":2994,"proteinG":135.8,"carbsG":285.1,"fatG":145.6},{"date":"2026-08-31","sourceType":"simulated_backstory","weightLb":188.1,"calories":2767,"proteinG":141.9,"carbsG":281.0,"fatG":119.5},{"date":"2026-09-01","sourceType":"simulated_backstory","weightLb":188.3,"calories":2878,"proteinG":155.4,"carbsG":279.8,"fatG":126.3},{"date":"2026-09-02","sourceType":"simulated_backstory","weightLb":188.7,"calories":2806,"proteinG":142.8,"carbsG":293.6,"fatG":117.8},{"date":"2026-09-03","sourceType":"simulated_backstory","weightLb":188.6,"calories":2777,"proteinG":146.8,"carbsG":284.6,"fatG":116.8},{"date":"2026-09-04","sourceType":"simulated_backstory","weightLb":188.3,"calories":3003,"proteinG":153.1,"carbsG":291.0,"fatG":136.3},{"date":"2026-09-05","sourceType":"simulated_backstory","weightLb":187.7,"calories":2635,"proteinG":144.2,"carbsG":225.4,"fatG":128.5},{"date":"2026-09-06","sourceType":"simulated_backstory","weightLb":188.2,"calories":2854,"proteinG":137.1,"carbsG":273.3,"fatG":134.7},{"date":"2026-09-07","sourceType":"simulated_backstory","weightLb":188.0,"calories":3083,"proteinG":139.9,"carbsG":321.6,"fatG":137.5},{"date":"2026-09-08","sourceType":"simulated_backstory","weightLb":187.5,"calories":2993,"proteinG":148.5,"carbsG":306.3,"fatG":130.4},{"date":"2026-09-09","sourceType":"simulated_backstory","weightLb":188.6,"calories":2761,"proteinG":145.1,"carbsG":273.9,"fatG":120.6},{"date":"2026-09-10","sourceType":"simulated_backstory","weightLb":187.7,"calories":2755,"proteinG":141.7,"carbsG":254.0,"fatG":130.3},{"date":"2026-09-11","sourceType":"simulated_backstory","weightLb":188.0,"calories":2951,"proteinG":156.1,"carbsG":297.6,"fatG":126.2},{"date":"2026-09-12","sourceType":"simulated_backstory","weightLb":188.5,"calories":2844,"proteinG":136.7,"carbsG":255.2,"fatG":141.8},{"date":"2026-09-13","sourceType":"simulated_backstory","weightLb":188.5,"calories":3092,"proteinG":149.0,"carbsG":293.6,"fatG":146.9},{"date":"2026-09-14","sourceType":"simulated_backstory","weightLb":188.5,"calories":2920,"proteinG":146.7,"carbsG":304.6,"fatG":123.9},{"date":"2026-09-15","sourceType":"simulated_backstory","weightLb":188.6,"calories":2543,"proteinG":151.5,"carbsG":238.0,"fatG":109.5},{"date":"2026-09-16","sourceType":"simulated_backstory","weightLb":188.1,"calories":2838,"proteinG":148.1,"carbsG":286.6,"fatG":122.1},{"date":"2026-09-17","sourceType":"simulated_backstory","weightLb":188.0,"calories":2645,"proteinG":149.0,"carbsG":245.6,"fatG":118.5},{"date":"2026-09-18","sourceType":"simulated_backstory","weightLb":188.2,"calories":2832,"proteinG":149.3,"carbsG":263.7,"fatG":131.1},{"date":"2026-09-19","sourceType":"simulated_backstory","weightLb":188.9,"calories":2719,"proteinG":137.6,"carbsG":239.1,"fatG":134.7},{"date":"2026-09-20","sourceType":"simulated_backstory","weightLb":188.0,"calories":3105,"proteinG":141.3,"carbsG":301.0,"fatG":148.4},{"date":"2026-09-21","sourceType":"simulated_backstory","weightLb":188.4,"calories":2863,"proteinG":156.5,"carbsG":277.6,"fatG":125.2},{"date":"2026-09-22","sourceType":"simulated_backstory","weightLb":188.6,"calories":2655,"proteinG":160.0,"carbsG":240.3,"fatG":117.1},{"date":"2026-09-23","sourceType":"simulated_backstory","weightLb":189.0,"calories":2872,"proteinG":152.3,"carbsG":275.3,"fatG":129.1},{"date":"2026-09-24","sourceType":"simulated_backstory","weightLb":188.8,"calories":2779,"proteinG":142.5,"carbsG":270.7,"fatG":125.1},{"date":"2026-09-25","sourceType":"simulated_backstory","weightLb":188.5,"calories":2402,"proteinG":159.7,"carbsG":192.1,"fatG":110.5},{"date":"2026-09-26","sourceType":"simulated_backstory","weightLb":188.7,"calories":2858,"proteinG":135.0,"carbsG":262.5,"fatG":140.9},{"date":"2026-09-27","sourceType":"simulated_backstory","weightLb":188.5,"calories":3214,"proteinG":145.3,"carbsG":331.9,"fatG":145.0},{"date":"2026-09-28","sourceType":"simulated_backstory","weightLb":188.6,"calories":2772,"proteinG":153.3,"carbsG":276.5,"fatG":117.0},{"date":"2026-09-29","sourceType":"simulated_backstory","weightLb":188.8,"calories":2963,"proteinG":156.1,"carbsG":269.6,"fatG":140.0},{"date":"2026-09-30","sourceType":"simulated_backstory","weightLb":188.8,"calories":3012,"proteinG":143.3,"carbsG":314.7,"fatG":131.1},{"date":"2026-10-01","sourceType":"simulated_backstory","weightLb":188.7,"calories":2909,"proteinG":150.9,"carbsG":288.2,"fatG":128.1},{"date":"2026-10-02","sourceType":"simulated_backstory","weightLb":188.9,"calories":2711,"proteinG":149.4,"carbsG":265.5,"fatG":116.8},{"date":"2026-10-03","sourceType":"simulated_backstory","weightLb":188.9,"calories":2907,"proteinG":133.9,"carbsG":292.8,"fatG":133.4},{"date":"2026-10-04","sourceType":"simulated_backstory","weightLb":189.1,"calories":2764,"proteinG":136.1,"carbsG":253.8,"fatG":133.8},{"date":"2026-10-05","sourceType":"simulated_backstory","weightLb":189.0,"calories":3046,"proteinG":150.3,"carbsG":302.0,"fatG":137.5},{"date":"2026-10-06","sourceType":"simulated_backstory","weightLb":189.4,"calories":3095,"proteinG":140.9,"carbsG":331.1,"fatG":134.1},{"date":"2026-10-07","sourceType":"simulated_backstory","weightLb":189.0,"calories":3080,"proteinG":147.7,"carbsG":309.5,"fatG":139.0},{"date":"2026-10-08","sourceType":"simulated_backstory","weightLb":188.9,"calories":3003,"proteinG":149.8,"carbsG":288.2,"fatG":139.0},{"date":"2026-10-09","sourceType":"simulated_backstory","weightLb":188.7,"calories":2773,"proteinG":143.2,"carbsG":275.9,"fatG":121.9},{"date":"2026-10-10","sourceType":"simulated_backstory","weightLb":189.4,"calories":3143,"proteinG":147.8,"carbsG":318.6,"fatG":141.9},{"date":"2026-10-11","sourceType":"simulated_backstory","weightLb":189.1,"calories":3018,"proteinG":133.4,"carbsG":312.3,"fatG":137.2},{"date":"2026-10-12","sourceType":"simulated_backstory","weightLb":189.9,"calories":2676,"proteinG":153.3,"carbsG":238.1,"fatG":123.3},{"date":"2026-10-13","sourceType":"simulated_backstory","weightLb":189.2,"calories":2647,"proteinG":157.6,"carbsG":244.3,"fatG":115.5},{"date":"2026-10-14","sourceType":"simulated_backstory","weightLb":189.8,"calories":2845,"proteinG":157.0,"carbsG":278.3,"fatG":122.7},{"date":"2026-10-15","sourceType":"simulated_backstory","weightLb":189.9,"calories":2966,"proteinG":145.1,"carbsG":284.4,"fatG":138.7},{"date":"2026-10-16","sourceType":"simulated_backstory","weightLb":189.4,"calories":2494,"proteinG":149.7,"carbsG":223.4,"fatG":111.3},{"date":"2026-10-17","sourceType":"simulated_backstory","weightLb":189.4,"calories":2745,"proteinG":150.5,"carbsG":251.9,"fatG":126.2},{"date":"2026-10-18","sourceType":"simulated_backstory","weightLb":189.4,"calories":2931,"proteinG":138.3,"carbsG":262.0,"fatG":147.7},{"date":"2026-10-19","sourceType":"simulated_backstory","weightLb":189.4,"calories":2640,"proteinG":145.4,"carbsG":258.4,"fatG":113.9},{"date":"2026-10-20","sourceType":"simulated_backstory","weightLb":189.7,"calories":2883,"proteinG":162.2,"carbsG":269.1,"fatG":128.6},{"date":"2026-10-21","sourceType":"simulated_backstory","weightLb":189.2,"calories":2611,"proteinG":149.8,"carbsG":226.6,"fatG":122.8},{"date":"2026-10-22","sourceType":"simulated_backstory","weightLb":189.8,"calories":2577,"proteinG":156.3,"carbsG":211.5,"fatG":122.9},{"date":"2026-10-23","sourceType":"simulated_backstory","weightLb":189.3,"calories":2684,"proteinG":154.3,"carbsG":246.4,"fatG":120.1},{"date":"2026-10-24","sourceType":"simulated_backstory","weightLb":189.5,"calories":2828,"proteinG":153.2,"carbsG":245.3,"fatG":137.1},{"date":"2026-10-25","sourceType":"simulated_backstory","weightLb":189.0,"calories":3083,"proteinG":135.6,"carbsG":287.6,"fatG":154.5},{"date":"2026-10-26","sourceType":"simulated_backstory","weightLb":189.5,"calories":2934,"proteinG":156.9,"carbsG":292.7,"fatG":126.1},{"date":"2026-10-27","sourceType":"simulated_backstory","weightLb":189.5,"calories":2664,"proteinG":142.9,"carbsG":245.3,"fatG":123.4},{"date":"2026-10-28","sourceType":"simulated_backstory","weightLb":189.2,"calories":2952,"proteinG":154.3,"carbsG":296.4,"fatG":127.7},{"date":"2026-10-29","sourceType":"simulated_backstory","weightLb":189.9,"calories":2525,"proteinG":145.3,"carbsG":224.9,"fatG":116.0},{"date":"2026-10-30","sourceType":"simulated_backstory","weightLb":189.8,"calories":2979,"proteinG":145.7,"carbsG":279.6,"fatG":142.0},{"date":"2026-10-31","sourceType":"simulated_backstory","weightLb":189.3,"calories":3099,"proteinG":154.1,"carbsG":304.4,"fatG":140.6},{"date":"2026-11-01","sourceType":"simulated","weightLb":190.0,"calories":2850,"proteinG":154.5,"carbsG":245.1,"fatG":139.1},{"date":"2026-11-02","sourceType":"simulated","weightLb":190.0,"calories":2851,"proteinG":161.4,"carbsG":251.0,"fatG":133.5},{"date":"2026-11-03","sourceType":"simulated","weightLb":190.8,"calories":3258,"proteinG":148.7,"carbsG":339.8,"fatG":144.9},{"date":"2026-11-04","sourceType":"simulated","weightLb":191.1,"calories":3125,"proteinG":143.0,"carbsG":319.3,"fatG":141.7},{"date":"2026-11-05","sourceType":"simulated","weightLb":190.8,"calories":2677,"proteinG":161.7,"carbsG":223.6,"fatG":126.2},{"date":"2026-11-06","sourceType":"simulated","weightLb":191.2,"calories":2921,"proteinG":153.5,"carbsG":292.5,"fatG":126.3},{"date":"2026-11-07","sourceType":"simulated","weightLb":191.8,"calories":3437,"proteinG":152.6,"carbsG":332.5,"fatG":166.3},{"date":"2026-11-08","sourceType":"simulated","weightLb":192.4,"calories":3102,"proteinG":156.7,"carbsG":285.0,"fatG":148.3},{"date":"2026-11-09","sourceType":"simulated","weightLb":192.1,"calories":2950,"proteinG":157.0,"carbsG":276.4,"fatG":135.2},{"date":"2026-11-10","sourceType":"simulated","weightLb":192.8,"calories":3309,"proteinG":164.6,"carbsG":318.3,"fatG":153.1},{"date":"2026-11-11","sourceType":"simulated","weightLb":193.0,"calories":2992,"proteinG":151.6,"carbsG":300.4,"fatG":131.5},{"date":"2026-11-12","sourceType":"simulated","weightLb":192.8,"calories":2815,"proteinG":159.3,"carbsG":258.7,"fatG":127.0},{"date":"2026-11-13","sourceType":"simulated","weightLb":193.6,"calories":3132,"proteinG":152.6,"carbsG":298.0,"fatG":147.7},{"date":"2026-11-14","sourceType":"simulated","weightLb":194.0,"calories":3100,"proteinG":149.1,"carbsG":289.0,"fatG":149.7},{"date":"2026-11-15","sourceType":"simulated","weightLb":194.1,"calories":2898,"proteinG":140.3,"carbsG":278.3,"fatG":135.9},{"date":"2026-11-16","sourceType":"simulated","weightLb":194.3,"calories":3082,"proteinG":146.6,"carbsG":305.7,"fatG":141.4},{"date":"2026-11-17","sourceType":"simulated","weightLb":194.5,"calories":3224,"proteinG":147.5,"carbsG":312.2,"fatG":153.9},{"date":"2026-11-18","sourceType":"simulated","weightLb":195.2,"calories":3246,"proteinG":159.0,"carbsG":325.5,"fatG":145.3},{"date":"2026-11-19","sourceType":"simulated","weightLb":195.4,"calories":2901,"proteinG":161.0,"carbsG":265.1,"fatG":133.0},{"date":"2026-11-20","sourceType":"simulated","weightLb":195.6,"calories":3045,"proteinG":157.0,"carbsG":293.8,"fatG":138.0},{"date":"2026-11-21","sourceType":"simulated","weightLb":196.8,"calories":3776,"proteinG":140.9,"carbsG":374.6,"fatG":190.4},{"date":"2026-11-22","sourceType":"simulated","weightLb":197.4,"calories":3253,"proteinG":143.8,"carbsG":332.5,"fatG":149.8},{"date":"2026-11-23","sourceType":"simulated","weightLb":198.3,"calories":3315,"proteinG":151.1,"carbsG":337.0,"fatG":151.4},{"date":"2026-11-24","sourceType":"simulated","weightLb":198.5,"calories":3343,"proteinG":155.0,"carbsG":318.9,"fatG":160.8},{"date":"2026-11-25","sourceType":"simulated","weightLb":199.0,"calories":3270,"proteinG":166.6,"carbsG":333.8,"fatG":141.0},{"date":"2026-11-26","sourceType":"simulated","weightLb":199.3,"calories":3145,"proteinG":163.5,"carbsG":315.6,"fatG":136.5},{"date":"2026-11-27","sourceType":"simulated","weightLb":199.4,"calories":3227,"proteinG":171.8,"carbsG":288.1,"fatG":154.2},{"date":"2026-11-28","sourceType":"simulated","weightLb":200.8,"calories":3734,"proteinG":159.1,"carbsG":377.5,"fatG":176.4},{"date":"2026-11-29","sourceType":"simulated","weightLb":201.4,"calories":3345,"proteinG":154.3,"carbsG":325.7,"fatG":158.3},{"date":"2026-11-30","sourceType":"simulated","weightLb":202.1,"calories":3465,"proteinG":172.8,"carbsG":330.0,"fatG":161.5},{"date":"2026-12-01","sourceType":"logged","weightLb":202.8,"calories":3491,"proteinG":92.0,"carbsG":412.0,"fatG":166.0},{"date":"2026-12-02","sourceType":"logged","weightLb":204.0,"calories":3753,"proteinG":162.0,"carbsG":334.0,"fatG":207.0},{"date":"2026-12-03","sourceType":"logged","weightLb":204.0,"calories":3823,"proteinG":184.5,"carbsG":381.5,"fatG":175.5},{"date":"2026-12-04","sourceType":"logged","weightLb":202.8,"calories":3145,"proteinG":203.5,"carbsG":212.7,"fatG":162.7},{"date":"2026-12-05","sourceType":"logged","weightLb":203.2,"calories":3098,"proteinG":69.6,"carbsG":312.2,"fatG":82.9}],"renphoDailyAverages":[{"date":"2025-12-01","bodyFatPct":17.5,"bodyFatLb":31.5},{"date":"2025-12-02","bodyFatPct":17.5,"bodyFatLb":31.5},{"date":"2025-12-03","bodyFatPct":17.6,"bodyFatLb":31.9},{"date":"2025-12-04","bodyFatPct":17.5,"bodyFatLb":31.5},{"date":"2025-12-05","bodyFatPct":17.6,"bodyFatLb":31.6},{"date":"2025-12-06","bodyFatPct":17.6,"bodyFatLb":31.6},{"date":"2025-12-07","bodyFatPct":17.5,"bodyFatLb":31.6},{"date":"2025-12-08","bodyFatPct":17.4,"bodyFatLb":31.4},{"date":"2025-12-09","bodyFatPct":17.4,"bodyFatLb":31.4},{"date":"2025-12-10","bodyFatPct":17.5,"bodyFatLb":31.6},{"date":"2025-12-11","bodyFatPct":17.6,"bodyFatLb":31.7},{"date":"2025-12-12","bodyFatPct":17.5,"bodyFatLb":31.6},{"date":"2025-12-13","bodyFatPct":17.7,"bodyFatLb":31.9},{"date":"2025-12-14","bodyFatPct":17.5,"bodyFatLb":31.6},{"date":"2025-12-15","bodyFatPct":17.6,"bodyFatLb":31.8},{"date":"2025-12-16","bodyFatPct":17.2,"bodyFatLb":31.0},{"date":"2025-12-17","bodyFatPct":17.6,"bodyFatLb":31.8},{"date":"2025-12-18","bodyFatPct":17.5,"bodyFatLb":31.6},{"date":"2025-12-19","bodyFatPct":17.5,"bodyFatLb":31.7},{"date":"2025-12-20","bodyFatPct":17.7,"bodyFatLb":32.0},{"date":"2025-12-21","bodyFatPct":17.6,"bodyFatLb":31.8},{"date":"2025-12-22","bodyFatPct":17.6,"bodyFatLb":31.8},{"date":"2025-12-23","bodyFatPct":17.6,"bodyFatLb":31.8},{"date":"2025-12-24","bodyFatPct":17.8,"bodyFatLb":32.1},{"date":"2025-12-25","bodyFatPct":17.9,"bodyFatLb":32.4},{"date":"2025-12-26","bodyFatPct":17.7,"bodyFatLb":32.0},{"date":"2025-12-27","bodyFatPct":17.6,"bodyFatLb":31.8},{"date":"2025-12-28","bodyFatPct":17.6,"bodyFatLb":31.8},{"date":"2025-12-29","bodyFatPct":17.6,"bodyFatLb":31.9},{"date":"2025-12-30","bodyFatPct":17.9,"bodyFatLb":32.4},{"date":"2025-12-31","bodyFatPct":17.5,"bodyFatLb":31.6},{"date":"2026-01-01","bodyFatPct":17.5,"bodyFatLb":31.7},{"date":"2026-01-02","bodyFatPct":17.4,"bodyFatLb":31.6},{"date":"2026-01-03","bodyFatPct":17.7,"bodyFatLb":32.0},{"date":"2026-01-04","bodyFatPct":17.6,"bodyFatLb":32.0},{"date":"2026-01-05","bodyFatPct":17.6,"bodyFatLb":31.9},{"date":"2026-01-06","bodyFatPct":17.6,"bodyFatLb":31.8},{"date":"2026-01-07","bodyFatPct":17.6,"bodyFatLb":32.0},{"date":"2026-01-08","bodyFatPct":17.7,"bodyFatLb":32.1},{"date":"2026-01-09","bodyFatPct":17.7,"bodyFatLb":32.1},{"date":"2026-01-10","bodyFatPct":17.8,"bodyFatLb":32.3},{"date":"2026-01-11","bodyFatPct":17.7,"bodyFatLb":32.1},{"date":"2026-01-12","bodyFatPct":17.7,"bodyFatLb":32.2},{"date":"2026-01-13","bodyFatPct":17.7,"bodyFatLb":32.1},{"date":"2026-01-14","bodyFatPct":17.9,"bodyFatLb":32.5},{"date":"2026-01-15","bodyFatPct":17.8,"bodyFatLb":32.2},{"date":"2026-01-16","bodyFatPct":17.4,"bodyFatLb":31.5},{"date":"2026-01-17","bodyFatPct":17.6,"bodyFatLb":32.0},{"date":"2026-01-18","bodyFatPct":17.6,"bodyFatLb":32.0},{"date":"2026-01-19","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-01-20","bodyFatPct":17.6,"bodyFatLb":32.0},{"date":"2026-01-21","bodyFatPct":17.7,"bodyFatLb":32.1},{"date":"2026-01-22","bodyFatPct":17.7,"bodyFatLb":32.2},{"date":"2026-01-23","bodyFatPct":17.6,"bodyFatLb":32.0},{"date":"2026-01-24","bodyFatPct":17.5,"bodyFatLb":31.7},{"date":"2026-01-25","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-01-26","bodyFatPct":17.7,"bodyFatLb":32.2},{"date":"2026-01-27","bodyFatPct":17.6,"bodyFatLb":32.0},{"date":"2026-01-28","bodyFatPct":17.7,"bodyFatLb":32.2},{"date":"2026-01-29","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-01-30","bodyFatPct":17.8,"bodyFatLb":32.3},{"date":"2026-01-31","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-02-01","bodyFatPct":17.7,"bodyFatLb":32.3},{"date":"2026-02-02","bodyFatPct":17.5,"bodyFatLb":31.9},{"date":"2026-02-03","bodyFatPct":17.9,"bodyFatLb":32.7},{"date":"2026-02-04","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-02-05","bodyFatPct":17.9,"bodyFatLb":32.7},{"date":"2026-02-06","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-02-07","bodyFatPct":17.9,"bodyFatLb":32.6},{"date":"2026-02-08","bodyFatPct":17.6,"bodyFatLb":32.1},{"date":"2026-02-09","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-02-10","bodyFatPct":17.6,"bodyFatLb":32.1},{"date":"2026-02-11","bodyFatPct":17.9,"bodyFatLb":32.6},{"date":"2026-02-12","bodyFatPct":17.8,"bodyFatLb":32.5},{"date":"2026-02-13","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-02-14","bodyFatPct":17.8,"bodyFatLb":32.4},{"date":"2026-02-15","bodyFatPct":17.6,"bodyFatLb":32.1},{"date":"2026-02-16","bodyFatPct":17.9,"bodyFatLb":32.7},{"date":"2026-02-17","bodyFatPct":17.7,"bodyFatLb":32.4},{"date":"2026-02-18","bodyFatPct":18.0,"bodyFatLb":32.9},{"date":"2026-02-19","bodyFatPct":17.6,"bodyFatLb":32.1},{"date":"2026-02-20","bodyFatPct":17.7,"bodyFatLb":32.2},{"date":"2026-02-21","bodyFatPct":17.6,"bodyFatLb":32.2},{"date":"2026-02-22","bodyFatPct":17.8,"bodyFatLb":32.5},{"date":"2026-02-23","bodyFatPct":17.7,"bodyFatLb":32.3},{"date":"2026-02-24","bodyFatPct":17.6,"bodyFatLb":32.1},{"date":"2026-02-25","bodyFatPct":17.7,"bodyFatLb":32.3},{"date":"2026-02-26","bodyFatPct":17.8,"bodyFatLb":32.6},{"date":"2026-02-27","bodyFatPct":17.8,"bodyFatLb":32.5},{"date":"2026-02-28","bodyFatPct":17.9,"bodyFatLb":32.7},{"date":"2026-03-01","bodyFatPct":17.9,"bodyFatLb":32.7},{"date":"2026-03-02","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-03","bodyFatPct":17.9,"bodyFatLb":32.7},{"date":"2026-03-04","bodyFatPct":17.6,"bodyFatLb":32.1},{"date":"2026-03-05","bodyFatPct":17.9,"bodyFatLb":32.6},{"date":"2026-03-06","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-07","bodyFatPct":17.8,"bodyFatLb":32.5},{"date":"2026-03-08","bodyFatPct":17.6,"bodyFatLb":32.2},{"date":"2026-03-09","bodyFatPct":17.8,"bodyFatLb":32.7},{"date":"2026-03-10","bodyFatPct":18.0,"bodyFatLb":33.0},{"date":"2026-03-11","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-12","bodyFatPct":17.7,"bodyFatLb":32.4},{"date":"2026-03-13","bodyFatPct":18.0,"bodyFatLb":33.0},{"date":"2026-03-14","bodyFatPct":17.6,"bodyFatLb":32.3},{"date":"2026-03-15","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-16","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-17","bodyFatPct":17.8,"bodyFatLb":32.7},{"date":"2026-03-18","bodyFatPct":18.0,"bodyFatLb":33.0},{"date":"2026-03-19","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-20","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-21","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-22","bodyFatPct":18.0,"bodyFatLb":33.0},{"date":"2026-03-23","bodyFatPct":17.9,"bodyFatLb":32.8},{"date":"2026-03-24","bodyFatPct":17.9,"bodyFatLb":32.9},{"date":"2026-03-25","bodyFatPct":17.9,"bodyFatLb":32.9},{"date":"2026-03-26","bodyFatPct":17.9,"bodyFatLb":32.9},{"date":"2026-03-27","bodyFatPct":18.0,"bodyFatLb":33.0},{"date":"2026-03-28","bodyFatPct":17.9,"bodyFatLb":32.9},{"date":"2026-03-29","bodyFatPct":17.7,"bodyFatLb":32.5},{"date":"2026-03-30","bodyFatPct":18.0,"bodyFatLb":33.0},{"date":"2026-03-31","bodyFatPct":17.8,"bodyFatLb":32.7},{"date":"2026-04-01","bodyFatPct":17.8,"bodyFatLb":32.7},{"date":"2026-04-02","bodyFatPct":17.8,"bodyFatLb":32.7},{"date":"2026-04-03","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-04-04","bodyFatPct":18.0,"bodyFatLb":33.0},{"date":"2026-04-05","bodyFatPct":17.9,"bodyFatLb":32.9},{"date":"2026-04-06","bodyFatPct":17.9,"bodyFatLb":32.9},{"date":"2026-04-07","bodyFatPct":17.8,"bodyFatLb":32.6},{"date":"2026-04-08","bodyFatPct":18.1,"bodyFatLb":33.4},{"date":"2026-04-09","bodyFatPct":18.1,"bodyFatLb":33.3},{"date":"2026-04-10","bodyFatPct":17.9,"bodyFatLb":33.0},{"date":"2026-04-11","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-04-12","bodyFatPct":18.2,"bodyFatLb":33.6},{"date":"2026-04-13","bodyFatPct":18.0,"bodyFatLb":33.1},{"date":"2026-04-14","bodyFatPct":17.8,"bodyFatLb":32.8},{"date":"2026-04-15","bodyFatPct":18.2,"bodyFatLb":33.5},{"date":"2026-04-16","bodyFatPct":17.9,"bodyFatLb":33.0},{"date":"2026-04-17","bodyFatPct":17.9,"bodyFatLb":32.9},{"date":"2026-04-18","bodyFatPct":18.0,"bodyFatLb":33.1},{"date":"2026-04-19","bodyFatPct":18.0,"bodyFatLb":33.1},{"date":"2026-04-20","bodyFatPct":17.8,"bodyFatLb":32.8},{"date":"2026-04-21","bodyFatPct":17.7,"bodyFatLb":32.7},{"date":"2026-04-22","bodyFatPct":17.9,"bodyFatLb":33.0},{"date":"2026-04-23","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-04-24","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-04-25","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-04-26","bodyFatPct":17.9,"bodyFatLb":33.0},{"date":"2026-04-27","bodyFatPct":18.0,"bodyFatLb":33.3},{"date":"2026-04-28","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-04-29","bodyFatPct":17.8,"bodyFatLb":32.9},{"date":"2026-04-30","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-05-01","bodyFatPct":18.1,"bodyFatLb":33.5},{"date":"2026-05-02","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-05-03","bodyFatPct":18.0,"bodyFatLb":33.3},{"date":"2026-05-04","bodyFatPct":17.9,"bodyFatLb":33.1},{"date":"2026-05-05","bodyFatPct":17.8,"bodyFatLb":33.0},{"date":"2026-05-06","bodyFatPct":18.2,"bodyFatLb":33.7},{"date":"2026-05-07","bodyFatPct":17.9,"bodyFatLb":33.0},{"date":"2026-05-08","bodyFatPct":17.8,"bodyFatLb":32.9},{"date":"2026-05-09","bodyFatPct":18.1,"bodyFatLb":33.5},{"date":"2026-05-10","bodyFatPct":18.1,"bodyFatLb":33.4},{"date":"2026-05-11","bodyFatPct":17.9,"bodyFatLb":33.0},{"date":"2026-05-12","bodyFatPct":17.9,"bodyFatLb":33.2},{"date":"2026-05-13","bodyFatPct":17.8,"bodyFatLb":32.9},{"date":"2026-05-14","bodyFatPct":18.0,"bodyFatLb":33.4},{"date":"2026-05-15","bodyFatPct":18.0,"bodyFatLb":33.3},{"date":"2026-05-16","bodyFatPct":18.1,"bodyFatLb":33.4},{"date":"2026-05-17","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-05-18","bodyFatPct":18.0,"bodyFatLb":33.2},{"date":"2026-05-19","bodyFatPct":18.0,"bodyFatLb":33.3},{"date":"2026-05-20","bodyFatPct":18.0,"bodyFatLb":33.3},{"date":"2026-05-21","bodyFatPct":18.0,"bodyFatLb":33.4},{"date":"2026-05-22","bodyFatPct":18.1,"bodyFatLb":33.5},{"date":"2026-05-23","bodyFatPct":18.3,"bodyFatLb":33.9},{"date":"2026-05-24","bodyFatPct":18.0,"bodyFatLb":33.4},{"date":"2026-05-25","bodyFatPct":18.1,"bodyFatLb":33.5},{"date":"2026-05-26","bodyFatPct":17.9,"bodyFatLb":33.1},{"date":"2026-05-27","bodyFatPct":17.9,"bodyFatLb":33.2},{"date":"2026-05-28","bodyFatPct":18.1,"bodyFatLb":33.6},{"date":"2026-05-29","bodyFatPct":18.2,"bodyFatLb":33.7},{"date":"2026-05-30","bodyFatPct":18.1,"bodyFatLb":33.5},{"date":"2026-05-31","bodyFatPct":17.9,"bodyFatLb":33.1},{"date":"2026-06-01","bodyFatPct":17.9,"bodyFatLb":33.2},{"date":"2026-06-02","bodyFatPct":17.9,"bodyFatLb":33.1},{"date":"2026-06-03","bodyFatPct":18.3,"bodyFatLb":33.9},{"date":"2026-06-04","bodyFatPct":18.0,"bodyFatLb":33.4},{"date":"2026-06-05","bodyFatPct":18.3,"bodyFatLb":34.0},{"date":"2026-06-06","bodyFatPct":18.0,"bodyFatLb":33.4},{"date":"2026-06-07","bodyFatPct":18.0,"bodyFatLb":33.3},{"date":"2026-06-08","bodyFatPct":18.2,"bodyFatLb":33.7},{"date":"2026-06-09","bodyFatPct":18.0,"bodyFatLb":33.4},{"date":"2026-06-10","bodyFatPct":18.1,"bodyFatLb":33.7},{"date":"2026-06-11","bodyFatPct":18.1,"bodyFatLb":33.5},{"date":"2026-06-12","bodyFatPct":18.2,"bodyFatLb":33.9},{"date":"2026-06-13","bodyFatPct":18.1,"bodyFatLb":33.6},{"date":"2026-06-14","bodyFatPct":18.2,"bodyFatLb":34.0},{"date":"2026-06-15","bodyFatPct":18.4,"bodyFatLb":34.3},{"date":"2026-06-16","bodyFatPct":18.1,"bodyFatLb":33.6},{"date":"2026-06-17","bodyFatPct":18.2,"bodyFatLb":33.8},{"date":"2026-06-18","bodyFatPct":18.0,"bodyFatLb":33.5},{"date":"2026-06-19","bodyFatPct":18.2,"bodyFatLb":33.9},{"date":"2026-06-20","bodyFatPct":18.1,"bodyFatLb":33.7},{"date":"2026-06-21","bodyFatPct":18.3,"bodyFatLb":34.0},{"date":"2026-06-22","bodyFatPct":18.3,"bodyFatLb":34.1},{"date":"2026-06-23","bodyFatPct":18.2,"bodyFatLb":33.9},{"date":"2026-06-24","bodyFatPct":18.4,"bodyFatLb":34.2},{"date":"2026-06-25","bodyFatPct":18.1,"bodyFatLb":33.7},{"date":"2026-06-26","bodyFatPct":18.2,"bodyFatLb":33.9},{"date":"2026-06-27","bodyFatPct":18.3,"bodyFatLb":34.1},{"date":"2026-06-28","bodyFatPct":18.3,"bodyFatLb":34.1},{"date":"2026-06-29","bodyFatPct":18.3,"bodyFatLb":34.0},{"date":"2026-06-30","bodyFatPct":18.5,"bodyFatLb":34.4},{"date":"2026-07-01","bodyFatPct":17.9,"bodyFatLb":33.3},{"date":"2026-07-02","bodyFatPct":18.2,"bodyFatLb":33.9},{"date":"2026-07-03","bodyFatPct":18.4,"bodyFatLb":34.3},{"date":"2026-07-04","bodyFatPct":18.2,"bodyFatLb":33.9},{"date":"2026-07-05","bodyFatPct":18.4,"bodyFatLb":34.4},{"date":"2026-07-06","bodyFatPct":18.1,"bodyFatLb":33.8},{"date":"2026-07-07","bodyFatPct":18.2,"bodyFatLb":34.0},{"date":"2026-07-08","bodyFatPct":18.2,"bodyFatLb":34.0},{"date":"2026-07-09","bodyFatPct":18.3,"bodyFatLb":34.2},{"date":"2026-07-10","bodyFatPct":18.2,"bodyFatLb":33.9},{"date":"2026-07-11","bodyFatPct":18.5,"bodyFatLb":34.5},{"date":"2026-07-12","bodyFatPct":18.3,"bodyFatLb":34.1},{"date":"2026-07-13","bodyFatPct":18.1,"bodyFatLb":33.7},{"date":"2026-07-14","bodyFatPct":18.3,"bodyFatLb":34.2},{"date":"2026-07-15","bodyFatPct":18.3,"bodyFatLb":34.2},{"date":"2026-07-16","bodyFatPct":18.3,"bodyFatLb":34.2},{"date":"2026-07-17","bodyFatPct":18.4,"bodyFatLb":34.4},{"date":"2026-07-18","bodyFatPct":18.2,"bodyFatLb":34.2},{"date":"2026-07-19","bodyFatPct":18.4,"bodyFatLb":34.4},{"date":"2026-07-20","bodyFatPct":18.2,"bodyFatLb":34.0},{"date":"2026-07-21","bodyFatPct":18.3,"bodyFatLb":34.2},{"date":"2026-07-22","bodyFatPct":18.5,"bodyFatLb":34.6},{"date":"2026-07-23","bodyFatPct":18.2,"bodyFatLb":34.0},{"date":"2026-07-24","bodyFatPct":18.3,"bodyFatLb":34.3},{"date":"2026-07-25","bodyFatPct":18.3,"bodyFatLb":34.2},{"date":"2026-07-26","bodyFatPct":18.2,"bodyFatLb":34.1},{"date":"2026-07-27","bodyFatPct":18.2,"bodyFatLb":34.1},{"date":"2026-07-28","bodyFatPct":18.3,"bodyFatLb":34.2},{"date":"2026-07-29","bodyFatPct":18.3,"bodyFatLb":34.2},{"date":"2026-07-30","bodyFatPct":18.2,"bodyFatLb":34.0},{"date":"2026-07-31","bodyFatPct":18.2,"bodyFatLb":34.2},{"date":"2026-08-01","bodyFatPct":18.2,"bodyFatLb":34.0},{"date":"2026-08-02","bodyFatPct":18.2,"bodyFatLb":34.2},{"date":"2026-08-03","bodyFatPct":18.4,"bodyFatLb":34.5},{"date":"2026-08-04","bodyFatPct":18.3,"bodyFatLb":34.3},{"date":"2026-08-05","bodyFatPct":18.3,"bodyFatLb":34.3},{"date":"2026-08-06","bodyFatPct":18.4,"bodyFatLb":34.4},{"date":"2026-08-07","bodyFatPct":18.5,"bodyFatLb":34.7},{"date":"2026-08-08","bodyFatPct":18.2,"bodyFatLb":34.2},{"date":"2026-08-09","bodyFatPct":18.4,"bodyFatLb":34.4},{"date":"2026-08-10","bodyFatPct":18.2,"bodyFatLb":34.1},{"date":"2026-08-11","bodyFatPct":18.2,"bodyFatLb":34.2},{"date":"2026-08-12","bodyFatPct":18.5,"bodyFatLb":34.7},{"date":"2026-08-13","bodyFatPct":18.2,"bodyFatLb":34.1},{"date":"2026-08-14","bodyFatPct":18.3,"bodyFatLb":34.4},{"date":"2026-08-15","bodyFatPct":18.5,"bodyFatLb":34.7},{"date":"2026-08-16","bodyFatPct":18.3,"bodyFatLb":34.4},{"date":"2026-08-17","bodyFatPct":18.4,"bodyFatLb":34.5},{"date":"2026-08-18","bodyFatPct":18.4,"bodyFatLb":34.5},{"date":"2026-08-19","bodyFatPct":18.3,"bodyFatLb":34.4},{"date":"2026-08-20","bodyFatPct":18.3,"bodyFatLb":34.3},{"date":"2026-08-21","bodyFatPct":18.3,"bodyFatLb":34.4},{"date":"2026-08-22","bodyFatPct":18.5,"bodyFatLb":34.8},{"date":"2026-08-23","bodyFatPct":18.2,"bodyFatLb":34.3},{"date":"2026-08-24","bodyFatPct":18.1,"bodyFatLb":34.1},{"date":"2026-08-25","bodyFatPct":18.4,"bodyFatLb":34.5},{"date":"2026-08-26","bodyFatPct":18.2,"bodyFatLb":34.2},{"date":"2026-08-27","bodyFatPct":18.3,"bodyFatLb":34.4},{"date":"2026-08-28","bodyFatPct":18.4,"bodyFatLb":34.5},{"date":"2026-08-29","bodyFatPct":18.4,"bodyFatLb":34.6},{"date":"2026-08-30","bodyFatPct":18.4,"bodyFatLb":34.6},{"date":"2026-08-31","bodyFatPct":18.6,"bodyFatLb":35.0},{"date":"2026-09-01","bodyFatPct":18.5,"bodyFatLb":34.8},{"date":"2026-09-02","bodyFatPct":18.6,"bodyFatLb":35.1},{"date":"2026-09-03","bodyFatPct":18.4,"bodyFatLb":34.7},{"date":"2026-09-04","bodyFatPct":18.3,"bodyFatLb":34.5},{"date":"2026-09-05","bodyFatPct":18.4,"bodyFatLb":34.5},{"date":"2026-09-06","bodyFatPct":18.2,"bodyFatLb":34.3},{"date":"2026-09-07","bodyFatPct":18.3,"bodyFatLb":34.4},{"date":"2026-09-08","bodyFatPct":18.5,"bodyFatLb":34.7},{"date":"2026-09-09","bodyFatPct":18.3,"bodyFatLb":34.5},{"date":"2026-09-10","bodyFatPct":18.3,"bodyFatLb":34.3},{"date":"2026-09-11","bodyFatPct":18.5,"bodyFatLb":34.8},{"date":"2026-09-12","bodyFatPct":18.4,"bodyFatLb":34.7},{"date":"2026-09-13","bodyFatPct":18.2,"bodyFatLb":34.3},{"date":"2026-09-14","bodyFatPct":18.8,"bodyFatLb":35.4},{"date":"2026-09-15","bodyFatPct":18.4,"bodyFatLb":34.7},{"date":"2026-09-16","bodyFatPct":18.4,"bodyFatLb":34.6},{"date":"2026-09-17","bodyFatPct":18.4,"bodyFatLb":34.6},{"date":"2026-09-18","bodyFatPct":18.5,"bodyFatLb":34.8},{"date":"2026-09-19","bodyFatPct":18.3,"bodyFatLb":34.6},{"date":"2026-09-20","bodyFatPct":18.6,"bodyFatLb":35.0},{"date":"2026-09-21","bodyFatPct":18.5,"bodyFatLb":34.9},{"date":"2026-09-22","bodyFatPct":18.5,"bodyFatLb":34.9},{"date":"2026-09-23","bodyFatPct":18.4,"bodyFatLb":34.8},{"date":"2026-09-24","bodyFatPct":18.3,"bodyFatLb":34.6},{"date":"2026-09-25","bodyFatPct":18.5,"bodyFatLb":34.9},{"date":"2026-09-26","bodyFatPct":18.6,"bodyFatLb":35.1},{"date":"2026-09-27","bodyFatPct":18.6,"bodyFatLb":35.1},{"date":"2026-09-28","bodyFatPct":18.6,"bodyFatLb":35.1},{"date":"2026-09-29","bodyFatPct":18.4,"bodyFatLb":34.7},{"date":"2026-09-30","bodyFatPct":18.6,"bodyFatLb":35.1},{"date":"2026-10-01","bodyFatPct":18.4,"bodyFatLb":34.7},{"date":"2026-10-02","bodyFatPct":18.4,"bodyFatLb":34.8},{"date":"2026-10-03","bodyFatPct":18.7,"bodyFatLb":35.3},{"date":"2026-10-04","bodyFatPct":18.5,"bodyFatLb":35.0},{"date":"2026-10-05","bodyFatPct":18.5,"bodyFatLb":35.0},{"date":"2026-10-06","bodyFatPct":18.5,"bodyFatLb":35.0},{"date":"2026-10-07","bodyFatPct":18.5,"bodyFatLb":35.0},{"date":"2026-10-08","bodyFatPct":18.3,"bodyFatLb":34.6},{"date":"2026-10-09","bodyFatPct":18.6,"bodyFatLb":35.1},{"date":"2026-10-10","bodyFatPct":18.4,"bodyFatLb":34.8},{"date":"2026-10-11","bodyFatPct":18.5,"bodyFatLb":35.0},{"date":"2026-10-12","bodyFatPct":18.5,"bodyFatLb":35.1},{"date":"2026-10-13","bodyFatPct":18.5,"bodyFatLb":35.0},{"date":"2026-10-14","bodyFatPct":18.5,"bodyFatLb":35.1},{"date":"2026-10-15","bodyFatPct":18.8,"bodyFatLb":35.7},{"date":"2026-10-16","bodyFatPct":18.5,"bodyFatLb":35.0},{"date":"2026-10-17","bodyFatPct":18.6,"bodyFatLb":35.2},{"date":"2026-10-18","bodyFatPct":18.6,"bodyFatLb":35.2},{"date":"2026-10-19","bodyFatPct":18.4,"bodyFatLb":34.8},{"date":"2026-10-20","bodyFatPct":18.7,"bodyFatLb":35.5},{"date":"2026-10-21","bodyFatPct":18.7,"bodyFatLb":35.4},{"date":"2026-10-22","bodyFatPct":18.6,"bodyFatLb":35.3},{"date":"2026-10-23","bodyFatPct":18.6,"bodyFatLb":35.2},{"date":"2026-10-24","bodyFatPct":18.7,"bodyFatLb":35.4},{"date":"2026-10-25","bodyFatPct":18.5,"bodyFatLb":35.0},{"date":"2026-10-26","bodyFatPct":18.5,"bodyFatLb":35.1},{"date":"2026-10-27","bodyFatPct":18.5,"bodyFatLb":35.1},{"date":"2026-10-28","bodyFatPct":18.7,"bodyFatLb":35.4},{"date":"2026-10-29","bodyFatPct":18.8,"bodyFatLb":35.7},{"date":"2026-10-30","bodyFatPct":18.6,"bodyFatLb":35.3},{"date":"2026-10-31","bodyFatPct":18.7,"bodyFatLb":35.4},{"date":"2026-11-01","bodyFatPct":18.6,"bodyFatLb":35.3},{"date":"2026-11-02","bodyFatPct":18.7,"bodyFatLb":35.5},{"date":"2026-11-03","bodyFatPct":18.7,"bodyFatLb":35.7},{"date":"2026-11-04","bodyFatPct":18.6,"bodyFatLb":35.5},{"date":"2026-11-05","bodyFatPct":18.9,"bodyFatLb":36.1},{"date":"2026-11-06","bodyFatPct":18.9,"bodyFatLb":36.1},{"date":"2026-11-07","bodyFatPct":19.0,"bodyFatLb":36.4},{"date":"2026-11-08","bodyFatPct":18.9,"bodyFatLb":36.4},{"date":"2026-11-09","bodyFatPct":19.2,"bodyFatLb":36.9},{"date":"2026-11-10","bodyFatPct":18.9,"bodyFatLb":36.4},{"date":"2026-11-11","bodyFatPct":19.2,"bodyFatLb":37.1},{"date":"2026-11-12","bodyFatPct":19.4,"bodyFatLb":37.4},{"date":"2026-11-13","bodyFatPct":19.1,"bodyFatLb":37.0},{"date":"2026-11-14","bodyFatPct":19.2,"bodyFatLb":37.2},{"date":"2026-11-15","bodyFatPct":19.3,"bodyFatLb":37.5},{"date":"2026-11-16","bodyFatPct":19.3,"bodyFatLb":37.5},{"date":"2026-11-17","bodyFatPct":19.3,"bodyFatLb":37.5},{"date":"2026-11-18","bodyFatPct":19.5,"bodyFatLb":38.1},{"date":"2026-11-19","bodyFatPct":19.4,"bodyFatLb":37.9},{"date":"2026-11-20","bodyFatPct":19.6,"bodyFatLb":38.3},{"date":"2026-11-21","bodyFatPct":19.5,"bodyFatLb":38.4},{"date":"2026-11-22","bodyFatPct":19.8,"bodyFatLb":39.1},{"date":"2026-11-23","bodyFatPct":19.7,"bodyFatLb":39.1},{"date":"2026-11-24","bodyFatPct":19.8,"bodyFatLb":39.3},{"date":"2026-11-25","bodyFatPct":19.9,"bodyFatLb":39.6},{"date":"2026-11-26","bodyFatPct":19.8,"bodyFatLb":39.5},{"date":"2026-11-27","bodyFatPct":20.0,"bodyFatLb":39.9},{"date":"2026-11-28","bodyFatPct":20.1,"bodyFatLb":40.4},{"date":"2026-11-29","bodyFatPct":19.9,"bodyFatLb":40.1},{"date":"2026-11-30","bodyFatPct":20.1,"bodyFatLb":40.6},{"date":"2026-12-01","bodyFatPct":20.1,"bodyFatLb":40.9},{"date":"2026-12-02","bodyFatPct":20.2,"bodyFatLb":41.2},{"date":"2026-12-03","bodyFatPct":20.2,"bodyFatLb":41.2},{"date":"2026-12-04","bodyFatPct":20.0,"bodyFatLb":40.6},{"date":"2026-12-05","bodyFatPct":20.0,"bodyFatLb":40.6}]};
+const $=s=>document.querySelector(s);
+const f1=n=>n==null||isNaN(n)?'–':n.toFixed(1),fi=n=>Math.round(n).toLocaleString('en-US');
+const sg=(n,p=1)=>n==null||isNaN(n)?'–':(n<0?'\u2212':'+')+Math.abs(n).toFixed(p);
+const fmt=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',o);
+const short=d=>fmt(d,{month:'short',day:'numeric'}),long=d=>fmt(d,{month:'short',day:'numeric',year:'numeric'});
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+async function load(){try{const r=await fetch('./data.json',{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}return EMBED}
 
-    let appData = EMBEDDED_DATA;
-    let chartMode = "weight";
-    let logFilter = "all";
-    let trendChart = null;
+function build(j){
+  if(typeof Chart==='undefined'){$('#lg').textContent='The chart could not load. Check your connection and refresh the page.';return}
+  const bf=new Map(j.renphoDailyAverages.map(r=>[r.date,r]));
+  const D=j.dailyLogs.map(x=>{const b=bf.get(x.date)||{};
+    return{d:x.date,w:x.weightLb,c:x.calories,s:x.sourceType,pr:x.proteinG,cb:x.carbsG,ft:x.fatG,p:b.bodyFatPct,fat:b.bodyFatLb,
+      lean:b.bodyFatLb==null?null:+(x.weightLb-b.bodyFatLb).toFixed(1)}});
+  D.forEach((x,i)=>{if(i&&(x.p==null||x.fat==null)){const q=D[i-1];x.p=q.p;x.fat=q.fat;x.lean=+(x.w-q.fat).toFixed(1)}});
+  const last=D.length-1,fIdx=last-1,logged=D.findIndex(x=>x.s==='logged'),MAINT=2745;
+  const roll=k=>D.map((x,i)=>i>fIdx?null:avg(D.slice(Math.max(0,i-6),i+1).map(y=>y[k])));
+  const R={c:roll('c'),pr:roll('pr'),cb:roll('cb'),ft:roll('ft')};
+  const S={a:0,b:last};
+  const SER=[
+    {k:'w',n:'Weight',u:'lb',ax:'y',c:'#8b8cf8',get:x=>x.w,fill:1},
+    {k:'l',n:'Lean mass',u:'lb',ax:'y',c:'#5b86f0',get:x=>x.lean},
+    {k:'f',n:'Body fat',u:'lb',ax:'y',c:'#5cb877',get:x=>x.fat},
+    {k:'c',n:'Calories',u:'kcal',ax:'y1',c:'#b8c0d4',r:'c'},
+    {k:'p',n:'Protein',u:'g',ax:'y2',c:'#c58af9',r:'pr'},
+    {k:'b',n:'Carbs',u:'g',ax:'y2',c:'#e2b857',r:'cb'},
+    {k:'m',n:'Dietary fat',u:'g',ax:'y2',c:'#e0707a',r:'ft'}];
+  const on=new Set(['w','c']);
+  $('#chips').innerHTML=SER.map(s=>`<button class="chip" data-k="${s.k}" aria-pressed="${on.has(s.k)}"><i class="dot" style="background:${s.c}"></i>${s.n}</button>`).join('');
 
-    function getAvatarSVG(torsoScale = 1.0) {
-      const w = Math.round(24 * torsoScale);
-      const x = Math.round(32 - w / 2);
-      return `
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="14" r="6" fill="#d9b398"/>
-          <path d="M26 11 C26 7, 38 7, 38 11" fill="#8b6b52"/>
-          <rect x="${x}" y="22" width="${w}" height="18" rx="4" fill="#ffffff"/>
-          <rect x="${x - 5}" y="23" width="5" height="14" rx="2.5" fill="#d9b398"/>
-          <rect x="${x + w}" y="23" width="5" height="14" rx="2.5" fill="#d9b398"/>
-          <rect x="${x + 1}" y="40" width="${w - 2}" height="10" rx="2" fill="#264b96"/>
-          <rect x="${x + 3}" y="50" width="7" height="10" rx="2" fill="#d9b398"/>
-          <rect x="${x + w - 10}" y="50" width="7" height="10" rx="2" fill="#d9b398"/>
-        </svg>
-      `;
-    }
+  // ---- range handles: plain page elements laid over the plot area (the chart itself is never touched while dragging)
+  const ov=$('#ov'),hA=$('#ha'),hB=$('#hb'),shL=$('#shl'),shR=$('#shr');let ch,CA=null;
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const gap=()=>CA&&CA.width>0?clamp(Math.ceil(40/(CA.width/last)),7,Math.floor(last/2)):7;
+  const dA=$('#da'),dB=$('#db');
+  function place(){dA.value=D[S.a].d;dB.value=D[S.b].d;if(!CA)return;
+    ov.style.left=CA.left+'px';ov.style.top=CA.top+'px';ov.style.width=CA.width+'px';ov.style.height=CA.height+'px';
+    const fa=S.a/last*100,fb=S.b/last*100;
+    hA.style.left=fa+'%';hB.style.left=fb+'%';shL.style.width=fa+'%';shR.style.width=(100-fb)+'%';
+    [[hA,S.a,'Range start'],[hB,S.b,'Range end']].forEach(([h,i,n])=>{h.setAttribute('aria-valuemax',last);h.setAttribute('aria-valuenow',i);h.setAttribute('aria-valuetext',n+': '+long(D[i].d))})}
+  const posPlugin={id:'pos',afterLayout(c){const a=c.chartArea;CA={left:a.left,top:a.top,width:a.right-a.left,height:a.bottom-a.top};place()}};
+  function setHandle(w,i){if(!Number.isFinite(i))return;
+    if(w==='a')S.a=clamp(i,0,S.b-gap());else S.b=clamp(i,S.a+gap(),last);place();sync()}
+  dA.min=dB.min=D[0].d;dA.max=dB.max=D[last].d;
+  [[dA,'a'],[dB,'b']].forEach(([el,w])=>el.addEventListener('change',()=>{const i=D.findIndex(x=>x.d===el.value);i<0?place():setHandle(w,i)}));
+  [[hA,'a'],[hB,'b']].forEach(([h,w])=>{
+    const at=e=>{const r=ov.getBoundingClientRect();return Math.round((e.clientX-r.left)/r.width*last)};
+    h.addEventListener('pointerdown',e=>{h.setPointerCapture(e.pointerId);h.dataset.on='1';e.preventDefault()});
+    h.addEventListener('pointermove',e=>{if(h.dataset.on)setHandle(w,at(e))});
+    const up=()=>{delete h.dataset.on};['pointerup','pointercancel','lostpointercapture'].forEach(n=>h.addEventListener(n,up));
+    h.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();setHandle(w,(w==='a'?S.a:S.b)+d*(e.shiftKey?7:1))})});
 
-    function mergeLogs(data) {
-      const renphoMap = new Map((data.renphoDailyAverages || []).map(r => [r.date, r]));
-      return (data.dailyLogs || []).map(d => {
-        const r = renphoMap.get(d.date) || {};
-        const weight = d.weightLb ?? r.avgWeightLb ?? null;
-        const bfPct = r.bodyFatPct ?? null;
-        const bfLb = r.bodyFatLb ?? (weight && bfPct ? +(weight * bfPct / 100).toFixed(1) : null);
-        const leanLb = (weight != null && bfLb != null) ? +(weight - bfLb).toFixed(1) : null;
-        return {
-          ...d,
-          weightLb: weight,
-          bodyFatPct: bfPct,
-          bodyFatLb: bfLb,
-          leanMassLb: leanLb
-        };
-      });
-    }
+  // ---- main chart
+  const cv=$('#c');
+  const tick=function(v){return fmt(this.getLabelForValue(v),{month:'short'})};
+  const axis=(pos,show,t)=>({position:pos,display:show,grid:{drawOnChartArea:false},border:{display:false},grace:'8%',ticks:{color:'#8791a6',maxTicksLimit:5,font:{size:11},callback:v=>fi(v)},title:{display:false}});
+  function draw(){
+    const act=SER.filter(s=>on.has(s.k)),use=a=>act.some(s=>s.ax===a);
+    const ds=act.map(s=>({label:s.n+(s.r?' (7-day avg)':''),unit:s.u,yAxisID:s.ax,data:s.r?R[s.r]:D.map(s.get),borderColor:s.c,borderWidth:s.fill?2.5:1.8,
+      pointRadius:0,pointHoverRadius:4,tension:.25,fill:!!s.fill,backgroundColor:s.c+'22',segment:{borderDash:q=>q.p1DataIndex<logged?[5,4]:undefined}}));
+    if(ch)ch.destroy();
+    ch=new Chart(cv.getContext('2d'),{type:'line',data:{labels:D.map(x=>x.d),datasets:ds},plugins:[posPlugin],
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},animation:{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:250},layout:{padding:{left:8,right:8}},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#0f1420',borderColor:'#252d40',borderWidth:1,padding:10,
+        callbacks:{title:t=>long(t[0].label),label:t=>`${t.dataset.label}: ${t.parsed.y.toFixed(t.dataset.unit==='lb'?1:0)} ${t.dataset.unit}`}}},
+      scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#8791a6',maxRotation:0,autoSkip:true,maxTicksLimit:7,callback:tick}},
+        y:{...axis('left',use('y')),grid:{color:'#252d40'},title:{display:use('y'),text:'lb',color:'#8791a6'}},
+        y1:{...axis('right',use('y1')),title:{display:use('y1'),text:'kcal',color:'#8791a6'}},
+        y2:{...axis('right',use('y2')),title:{display:use('y2'),text:'g',color:'#8791a6'}}}}});
+    $('#lg').textContent='Dashed lines are reconstructed estimates; solid lines are logged days. Calories and macros are 7-day averages.';
+  }
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(on.has(k)){if(on.size===1)return;on.delete(k)}else on.add(k);b.setAttribute('aria-pressed',on.has(k));draw()});
 
-    function renderMilestones(merged) {
-      const startDay = merged[0] || { label: "Nov 1", weightLb: 190.0, calories: 2850, bodyFatPct: 18.6 };
-      const midIndex = Math.min(14, merged.length - 1);
-      const midDay = merged[midIndex];
-      const fullDays = merged.filter(d => d.calories != null && d.weightLb != null);
-      const latestFull = fullDays[fullDays.length - 1] || merged[merged.length - 1];
+  // ---- body composition bars
+  const meta={a:0,b:0};
+  const barPlugin={id:'lab',afterDatasetsDraw(c){const x=c.ctx;x.save();x.textAlign='center';
+    c.data.datasets.forEach((ds,di)=>c.getDatasetMeta(di).data.forEach((bar,i)=>{
+      x.fillStyle=di?'#eef1f7':'#8791a6';x.font='600 13px Barlow,sans-serif';x.fillText(f1(ds.data[i]),bar.x,bar.y-6);
+      if(i===2){x.fillStyle='#5cb877';x.font='600 11px Barlow,sans-serif';x.fillText(f1(di?meta.b:meta.a)+'%',bar.x,bar.y-22)}}));x.restore()}};
+  const bc=new Chart($('#bc').getContext('2d'),{type:'bar',plugins:[barPlugin],
+    data:{labels:['Total weight','Lean mass','Body fat'],datasets:[
+      {label:'Start',data:[0,0,0],backgroundColor:['#5c6475','#3b5288','#3f7a52'],borderRadius:4},
+      {label:'End',data:[0,0,0],backgroundColor:['#9aa3b8','#5b86f0','#5cb877'],borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:{duration:200},categoryPercentage:.75,barPercentage:.95,layout:{padding:{top:26}},
+      plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{x:{grid:{display:false},border:{color:'#252d40'},ticks:{color:'#8791a6'}},y:{display:false,min:0}}}});
 
-      const midDelta = (midDay.weightLb - startDay.weightLb).toFixed(1);
-      const latestDelta = (latestFull.weightLb - startDay.weightLb).toFixed(1);
-      const avgKcal = Math.round(fullDays.reduce((s, d) => s + d.calories, 0) / Math.max(1, fullDays.length));
+  // ---- summaries for the selected range
+  function render(){
+    const{a,b}=S,A=D[a],B=D[b],hi=Math.min(b,fIdx),full=D.slice(a,hi+1);
+    const dw=B.w-A.w,dl=B.lean-A.lean,df=B.fat-A.fat,days=b-a;
+    $('#sub').textContent=`${long(D[0].d)} to ${long(D[last].d)}  \u00b7  6\u20322\u2033`;
+    $('#now').textContent=f1(B.w);
+    $('#gain').innerHTML=`${sg(dw)} lb<span>${long(A.d)} to ${long(B.d)}</span>`;
+    $('#rng').textContent=`${long(A.d)} \u2013 ${long(B.d)}  \u00b7  ${days} days`;
+    const est=D.slice(a,b+1).filter(x=>x.s!=='logged').length;
+    $('#est').textContent=est===days+1?'All days estimated':est?`${est} estimated, ${days+1-est} logged`:'All days logged';
+    const card=(x,i,t)=>`<div class="card"><h3>${long(x.d)}</h3><div class="d">${t}</div>
+      <div class="row">Weight<span><b>${f1(x.w)}</b><i>lb</i></span></div>
+      <div class="row">Calories (7-day avg)<span><b>${fi(R.c[Math.min(i,fIdx)])}</b><i>kcal</i></span></div>
+      <div class="row">Body fat<span><b>${f1(x.p)}</b><i>%</i></span></div></div>`;
+    $('#steps').innerHTML=card(A,a,'Start of range')+card(B,b,'End of range')+`<div class="card"><h3>Change</h3><div class="d">Over ${days} days</div>
+      <div class="row">Weight<span><b>${sg(dw)}</b><i>lb</i></span></div>
+      <div class="row">Lean mass<span><b>${sg(dl)}</b><i>lb</i></span></div>
+      <div class="row">Body fat<span><b>${sg(df)}</b><i>lb</i><em>${sg(B.p-A.p)} pts</em></span></div></div>`;
+    bc.data.datasets[0].data=[A.w,A.lean,A.fat];bc.data.datasets[1].data=[B.w,B.lean,B.fat];
+    bc.options.scales.y.max=Math.max(A.w,B.w)*1.2;meta.a=A.p;meta.b=B.p;bc.update('none');
+    $('#bcd').textContent=`${long(A.d)} vs ${long(B.d)}, lb`;
+    $('#bk').innerHTML=`<span><i class="dot" style="background:#5c6475;opacity:1"></i>${long(A.d)}</span><span><i class="dot" style="background:#9aa3b8;opacity:1"></i>${long(B.d)}</span>`;
+    $('#split').innerHTML=dw>=1&&dl>=0&&df>=0
+      ?`<div class="split"><div style="width:${dl/dw*100}%;background:var(--blue)"></div><div style="width:${df/dw*100}%;background:var(--green)"></div></div>
+        <div class="keys"><span>Lean ${sg(dl)} lb (${Math.round(dl/dw*100)}%)</span><span>Fat ${sg(df)} lb (${Math.round(df/dw*100)}%)</span></div>`
+      :`<div class="keys" style="margin-top:12px"><span>Lean ${sg(dl)} lb</span><span>Fat ${sg(df)} lb</span></div>`;
 
-      const cards = [
-        {
-          title: startDay.label.toUpperCase(),
-          sub: "START",
-          scale: 0.96,
-          pill: "Baseline",
-          projected: false,
-          rows: [
-            { lbl: "Weight", val: `${startDay.weightLb.toFixed(1)} <small>lb</small>` },
-            { lbl: "Calories", val: `${startDay.calories?.toLocaleString() ?? "—"} <small>kcal</small>` },
-            { lbl: "Body Fat", val: `${startDay.bodyFatPct != null ? startDay.bodyFatPct.toFixed(1) + "%" : "—"}` }
-          ]
-        },
-        {
-          title: midDay.label.toUpperCase(),
-          sub: `DAY ${midIndex + 1}`,
-          scale: 1.02,
-          pill: `+${midDelta} lb`,
-          projected: false,
-          rows: [
-            { lbl: "Weight", val: `${midDay.weightLb.toFixed(1)} <small>lb</small>` },
-            { lbl: "Calories", val: `${midDay.calories?.toLocaleString() ?? "—"} <small>kcal</small>` },
-            { lbl: "Body Fat", val: `${midDay.bodyFatPct != null ? midDay.bodyFatPct.toFixed(1) + "%" : "—"}` }
-          ]
-        },
-        {
-          title: latestFull.label.toUpperCase(),
-          sub: "MOST RECENT FULL DAY",
-          scale: 1.08,
-          pill: `+${latestDelta} lb`,
-          projected: false,
-          rows: [
-            { lbl: "Weight", val: `${latestFull.weightLb.toFixed(1)} <small>lb</small>` },
-            { lbl: "Calories", val: `${latestFull.calories?.toLocaleString() ?? "—"} <small>kcal</small>` },
-            { lbl: "Body Fat", val: `${latestFull.bodyFatPct != null ? latestFull.bodyFatPct.toFixed(1) + "%" : "—"}` }
-          ]
-        },
-        {
-          title: "END OF 2027*",
-          sub: "PROJECTED",
-          scale: 1.18,
-          pill: "+46 lb since Nov 1",
-          projected: true,
-          rows: [
-            { lbl: "Weight", val: `~236 <small>lb</small>` },
-            { lbl: "Calories", val: `~${avgKcal.toLocaleString()} <small>kcal</small>` },
-            { lbl: `Gain vs ${latestFull.label}`, val: `+${Math.round(236 - latestFull.weightLb)} <small>lb</small>` }
-          ]
-        }
-      ];
-
-      document.getElementById("milestoneGrid").innerHTML = cards.map(c => `
-        <div class="m-card ${c.projected ? "projected" : ""}">
-          <div>
-            <div class="m-title">${c.title}</div>
-            <div class="m-sub">${c.sub}</div>
-            <div class="avatar-ring">${getAvatarSVG(c.scale)}</div>
-            <div class="delta-pill">${c.pill}</div>
-          </div>
-          <div class="m-rows">
-            ${c.rows.map(r => `
-              <div class="m-row">
-                <span class="lbl">${r.lbl}</span>
-                <span class="val">${r.val}</span>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderBottomCards(merged) {
-      const startDay = merged[0];
-      const fullDays = merged.filter(d => d.calories != null && d.weightLb != null && d.bodyFatLb != null);
-      const compDay = fullDays[fullDays.length - 1] || merged[merged.length - 1];
-
-      const totalGain = +(compDay.weightLb - startDay.weightLb).toFixed(1);
-      const fatGain = +(compDay.bodyFatLb - startDay.bodyFatLb).toFixed(1);
-      const leanGain = +(compDay.leanMassLb - startDay.leanMassLb).toFixed(1);
-      const leanShare = totalGain > 0 ? Math.round((leanGain / totalGain) * 100) : 59;
-      const fatShare = 100 - leanShare;
-
-      document.getElementById("gainCard").innerHTML = `
-        <h2 class="card-title">Total Weight Gain</h2>
-        <div class="big-stat">+${totalGain.toFixed(1)} <small>lb</small></div>
-        <div class="muted" style="font-size: 12px;">${startDay.label} → ${compDay.label} (${startDay.weightLb.toFixed(1)} → ${compDay.weightLb.toFixed(1)} lb)</div>
-        <div class="split-bar">
-          <div class="split-lean" style="width: ${leanShare}%;"></div>
-          <div class="split-fat" style="width: ${fatShare}%;"></div>
-        </div>
-        <div class="legend-inline">
-          <span><span class="dot" style="background: var(--blue);"></span>Lean +${leanGain.toFixed(1)} lb (${leanShare}%)</span>
-          <span><span class="dot" style="background: var(--green);"></span>Fat +${fatGain.toFixed(1)} lb (${fatShare}%)</span>
-        </div>
-        <div class="bf-shift">
-          <span class="muted">Body fat %</span>
-          <strong>${startDay.bodyFatPct.toFixed(1)}% &nbsp;→&nbsp; ${compDay.bodyFatPct.toFixed(1)}%</strong>
-        </div>
-      `;
-
-      const weeks = Math.max(1, (merged.length - 1) / 7);
-      const weeklyPace = (totalGain / weeks).toFixed(1);
-      const last7Full = fullDays.slice(-7);
-      const avg7Kcal = Math.round(last7Full.reduce((s, d) => s + d.calories, 0) / Math.max(1, last7Full.length));
-      const allAvgKcal = Math.round(fullDays.reduce((s, d) => s + d.calories, 0) / Math.max(1, fullDays.length));
-      const weekAgoIdx = Math.max(0, merged.indexOf(compDay) - 7);
-      const last7Gain = (compDay.weightLb - merged[weekAgoIdx].weightLb).toFixed(1);
-
-      document.getElementById("paceCard").innerHTML = `
-        <h2 class="card-title">Pace &amp; Projection</h2>
-        <div class="pace-list">
-          <div class="pace-item">
-            <span class="k">Avg since ${startDay.label}</span>
-            <span class="v">+${weeklyPace} <small class="muted">lb/wk</small></span>
-          </div>
-          <div class="pace-item">
-            <span class="k">Last 7 days (${merged[weekAgoIdx].label} → ${compDay.label})</span>
-            <span class="v">+${last7Gain} <small class="muted">lb</small></span>
-          </div>
-          <div class="pace-item">
-            <span class="k">7-day avg intake</span>
-            <span class="v">${avg7Kcal.toLocaleString()} <small class="muted">kcal</small></span>
-          </div>
-          <div class="pace-item">
-            <span class="k">Avg intake, all logged days</span>
-            <span class="v">${allAvgKcal.toLocaleString()} <small class="muted">kcal</small></span>
-          </div>
-          <div class="pace-item">
-            <span class="k">Projected, end of 2027*</span>
-            <span class="v">~236 <small class="muted">lb</small></span>
-          </div>
-        </div>
-        <p class="muted" style="font-size: 11px; margin-top: 8px; line-height: 1.35;">
-          Range 218–255 lb depending on how maintenance calories adjust
-        </p>
-      `;
-
-      const maxVal = Math.max(startDay.weightLb, compDay.weightLb, 210);
-      const h = (val) => Math.max(14, Math.round((val / maxVal) * 96));
-
-      document.getElementById("compositionCard").innerHTML = `
-        <h2 class="card-title">Body Composition <span>${startDay.label} vs ${compDay.label} • lb</span></h2>
-        <div class="comp-bars">
-          <div class="comp-group">
-            <div class="bar-pair">
-              <div class="bar-col">
-                <div class="bar-val" style="color: var(--muted);">${startDay.weightLb.toFixed(1)}</div>
-                <div class="bar-fill" style="height: ${h(startDay.weightLb)}px; background: #647084;"></div>
-              </div>
-              <div class="bar-col">
-                <div class="bar-val">${compDay.weightLb.toFixed(1)}</div>
-                <div class="bar-fill" style="height: ${h(compDay.weightLb)}px; background: #a8b3c4;"></div>
-              </div>
-            </div>
-            <div class="comp-label">Total weight</div>
-          </div>
-
-          <div class="comp-group">
-            <div class="bar-pair">
-              <div class="bar-col">
-                <div class="bar-val" style="color: var(--muted);">${startDay.leanMassLb.toFixed(1)}</div>
-                <div class="bar-fill" style="height: ${h(startDay.leanMassLb)}px; background: #3b5998;"></div>
-              </div>
-              <div class="bar-col">
-                <div class="bar-val">${compDay.leanMassLb.toFixed(1)}</div>
-                <div class="bar-fill" style="height: ${h(compDay.leanMassLb)}px; background: var(--blue);"></div>
-              </div>
-            </div>
-            <div class="comp-label">Lean mass</div>
-          </div>
-
-          <div class="comp-group">
-            <div class="bar-pair">
-              <div class="bar-col">
-                <div class="bar-val" style="color: var(--muted);">${startDay.bodyFatLb.toFixed(1)}</div>
-                <div class="bar-fill" style="height: ${h(startDay.bodyFatLb)}px; background: #3b7a4a;"></div>
-              </div>
-              <div class="bar-col">
-                <div class="bar-pct">${compDay.bodyFatPct.toFixed(1)}%</div>
-                <div class="bar-val">${compDay.bodyFatLb.toFixed(1)}</div>
-                <div class="bar-fill" style="height: ${h(compDay.bodyFatLb)}px; background: var(--green);"></div>
-              </div>
-            </div>
-            <div class="comp-label">Body fat</div>
-          </div>
-        </div>
-        <div class="comp-legend">
-          <span><span class="dot" style="background: #647084;"></span>${startDay.label}</span>
-          <span><span class="dot" style="background: #a8b3c4;"></span>${compDay.label}</span>
-        </div>
-      `;
-    }
-
-    function setChartMode(mode) {
-      chartMode = mode;
-      document.querySelectorAll(".toolbar .tab-btn[data-mode]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.mode === mode);
-      });
-      renderChart(mergeLogs(appData));
-    }
-
-    function renderChart(merged) {
-      const labels = merged.map(d => d.label);
-      const weights = merged.map(d => d.weightLb);
-      const calories = merged.map(d => d.calories);
-      const protein = merged.map(d => d.proteinG);
-      const carbs = merged.map(d => d.carbsG);
-      const fat = merged.map(d => d.fatG);
-
-      let datasets = [];
-      let scales = {
-        x: { ticks: { color: "#8b96a8", maxTicksLimit: 7 }, grid: { display: false } },
-        yWeight: {
-          type: "linear",
-          position: "left",
-          suggestedMin: 188,
-          suggestedMax: 206,
-          ticks: { color: "#8b96a8" },
-          grid: { color: "rgba(139, 150, 168, 0.1)" }
-        }
-      };
-
-      if (chartMode === "weight") {
-        datasets = [{
-          label: "Weight (lb)",
-          data: weights,
-          borderColor: "#7594f8",
-          backgroundColor: "rgba(117, 148, 248, 0.16)",
-          fill: true,
-          tension: 0.25,
-          borderWidth: 2.8,
-          pointRadius: (ctx) => {
-            const idx = ctx.dataIndex;
-            return (idx === 0 || idx === 14 || idx >= merged.length - 2) ? 4.5 : 0;
-          },
-          pointBackgroundColor: "#1a212e",
-          pointBorderColor: "#9cb6fb",
-          pointBorderWidth: 2.5
-        }];
-      } else if (chartMode === "both") {
-        datasets = [
-          { label: "Weight (lb)", data: weights, borderColor: "#7594f8", yAxisID: "yWeight", tension: 0.25, borderWidth: 2.5, pointRadius: 2 },
-          { label: "Calories (kcal)", data: calories, borderColor: "#53b868", backgroundColor: "rgba(83, 184, 104, 0.14)", yAxisID: "yCal", tension: 0.25, borderWidth: 2, pointRadius: 2 }
-        ];
-        scales.yCal = {
-          type: "linear",
-          position: "right",
-          ticks: { color: "#53b868" },
-          grid: { drawOnChartArea: false }
-        };
-      } else {
-        delete scales.yWeight;
-        scales.yMacros = {
-          type: "linear",
-          position: "left",
-          ticks: { color: "#8b96a8" },
-          grid: { color: "rgba(139, 150, 168, 0.1)" }
-        };
-        datasets = [
-          { label: "Protein (g)", data: protein, borderColor: "#53b868", tension: 0.25, borderWidth: 2, pointRadius: 2 },
-          { label: "Carbs (g)", data: carbs, borderColor: "#5882f5", tension: 0.25, borderWidth: 2, pointRadius: 2 },
-          { label: "Fat (g)", data: fat, borderColor: "#e2b857", tension: 0.25, borderWidth: 2, pointRadius: 2 }
-        ];
-      }
-
-      const ctx = document.getElementById("trendChart").getContext("2d");
-      if (trendChart) trendChart.destroy();
-      trendChart = new Chart(ctx, {
-        type: "line",
-        data: { labels, datasets },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { display: chartMode !== "weight", labels: { color: "#f3f5f8" } } },
-          scales
-        }
-      });
-    }
-
-    function setLogFilter(filter) {
-      logFilter = filter;
-      document.getElementById("filterAllBtn").classList.toggle("active", filter === "all");
-      document.getElementById("filterLoggedBtn").classList.toggle("active", filter === "logged");
-      renderDailyDrawer(mergeLogs(appData));
-    }
-
-    function toggleAllDays(openState) {
-      document.querySelectorAll("#dailyLogList details.day-item").forEach(el => { el.open = openState; });
-    }
-
-    function renderDailyDrawer(merged) {
-      const filtered = logFilter === "logged"
-        ? merged.filter(d => d.sourceType === "logged")
-        : merged;
-
-      const ordered = [...filtered].reverse();
-      document.getElementById("drawerCountLabel").textContent = `Click to expand (${ordered.length} days shown)`;
-
-      document.getElementById("dailyLogList").innerHTML = ordered.map(d => `
-        <details class="day-item">
-          <summary>
-            <strong>${d.label} <span style="color: var(--muted); font-weight: 400; font-size: 11px;">(${d.date.slice(5)})</span></strong>
-            <span style="font-weight: 700;">${d.weightLb != null ? d.weightLb.toFixed(1) + " lb" : "—"}</span>
-            <span style="color: #8ba8f9;">${d.calories != null ? d.calories.toLocaleString() + " kcal" : "Pending intake"}</span>
-            <span style="text-align: right;">
-              <span class="badge-src ${d.sourceType === "logged" ? "badge-logged" : "badge-sim"}">
-                ${d.sourceType === "logged" ? "Logged" : "Sim"}
-              </span>
-            </span>
-            <span style="color: var(--muted); text-align: right;">▾</span>
-          </summary>
-          <div class="day-detail-grid">
-            <div class="mini-stat">
-              <span>Protein / Carbs / Fat</span>
-              <strong>${d.proteinG != null ? `${d.proteinG}g • ${d.carbsG}g • ${d.fatG}g` : "Pending"}</strong>
-            </div>
-            <div class="mini-stat">
-              <span>Lean Mass</span>
-              <strong>${d.leanMassLb != null ? d.leanMassLb.toFixed(1) + " lb" : "—"}</strong>
-            </div>
-            <div class="mini-stat">
-              <span>Body Fat</span>
-              <strong>${d.bodyFatPct != null ? `${d.bodyFatPct.toFixed(1)}% (${d.bodyFatLb.toFixed(1)} lb)` : "—"}</strong>
-            </div>
-          </div>
-        </details>
-      `).join("");
-    }
-
-    function renderAll() {
-      const merged = mergeLogs(appData);
-      if (!merged.length) return;
-      const firstLabel = merged[0].label;
-      const lastLabel = merged[merged.length - 1].label;
-      document.getElementById("headerMeta").innerHTML =
-        `${firstLabel.toUpperCase()} – ${lastLabel.toUpperCase()}, 2026 &nbsp;•&nbsp; ${appData.profile?.height || "6'2\""} &nbsp;•&nbsp; GOAL: ${(appData.profile?.goalWeightLb || 225).toFixed(1)} LB`;
-      document.getElementById("chartRangeLabel").textContent = `${firstLabel} – ${lastLabel}`;
-
-      renderMilestones(merged);
-      renderBottomCards(merged);
-      renderChart(merged);
-      renderDailyDrawer(merged);
-    }
-
-    async function loadData() {
-      const statusEl = document.getElementById("syncStatus");
-      // Render embedded dataset immediately first so it never appears blank
-      renderAll();
-
-      if (location.protocol === "file:") {
-        statusEl.classList.remove("live");
-        statusEl.classList.add("warn");
-        statusEl.textContent = `Local File Snapshot (${EMBEDDED_DATA.updatedAt})`;
-        return;
-      }
-
-      try {
-        const res = await fetch("./data.json", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        if (Array.isArray(json.dailyLogs) && json.dailyLogs.length > 0) {
-          appData = json;
-          statusEl.classList.remove("warn");
-          statusEl.classList.add("live");
-          statusEl.textContent = `Synced data.json (${json.updatedAt || "Live"})`;
-          renderAll();
-        }
-      } catch (_) {
-        statusEl.classList.remove("live");
-        statusEl.classList.add("warn");
-        statusEl.textContent = `Embedded Snapshot (${EMBEDDED_DATA.updatedAt})`;
-      }
-    }
-
-    loadData();
-  </script>
+    const kc=avg(full.map(x=>x.c)),wk=dw/(days/7),w7=(B.w-D[b-7].w);
+    let proj='';
+    if(b===last){const n=Math.round((new Date('2027-12-31')-new Date(B.d))/864e5);let w=B.w;
+      for(let k=0;k<n;k++)w+=(kc-(MAINT+30*(w-B.w)))/3500;const hiW=B.w+(kc-MAINT)*n/3500;
+      proj=`<div class="row">Projected, end of 2027*<span><b>~${Math.round((w+hiW)/2)}</b><i>lb</i></span></div><div class="d" style="margin:2px 0 0">Range ${Math.round(Math.min(w,hiW))}\u2013${Math.round(Math.max(w,hiW))} lb at this range\u2019s average intake</div>`}
+    $('#pace').innerHTML=`<h2>Pace &amp; intake</h2><div class="d">${long(A.d)} to ${long(B.d)}</div>
+      <div class="row">Avg weekly change<span><b>${sg(wk)}</b><i>lb/wk</i></span></div>
+      <div class="row">Last 7 days of range<span><b>${sg(w7)}</b><i>lb</i></span></div>
+      <div class="row">Avg intake<span><b>${fi(kc)}</b><i>kcal</i></span></div>
+      <div class="row">Vs. ${MAINT.toLocaleString()} kcal maintenance<span><b>${sg(kc-MAINT,0)}</b><i>kcal/day</i></span></div>${proj}`;
+    const P=avg(full.map(x=>x.pr)),C=avg(full.map(x=>x.cb)),F=avg(full.map(x=>x.ft)),mk=P*4+C*4+F*9,bw=avg(full.map(x=>x.w));
+    const line=(n,g,s,c,x)=>`<div class="row"><span><i class="dot" style="background:${c}"></i>${n}</span><span><b>${Math.round(g)}</b><i>g</i><em>${Math.round(s)}%${x||''}</em></span></div>`;
+    $('#mac').innerHTML=`<h2>Macros</h2><div class="d">Daily average, ${full.length} full days (${long(A.d)} to ${long(D[hi].d)})</div>
+      ${line('Protein',P,P*4/mk*100,'#c58af9',' \u00b7 '+(P/bw).toFixed(2)+' g/lb')}${line('Carbs',C,C*4/mk*100,'#e2b857')}${line('Dietary fat',F,F*9/mk*100,'#e0707a')}
+      <div class="split" style="margin-bottom:0"><div style="width:${P*4/mk*100}%;background:#c58af9"></div><div style="width:${C*4/mk*100}%;background:#e2b857"></div><div style="width:${F*9/mk*100}%;background:#e0707a"></div></div>`;
+    $('#note').innerHTML=`Dec 2025 to Oct 2026 values are reconstructed estimates; Nov 2026 is modeled; logged data begins ${long(D[logged].d)}. Lean mass = weight minus body-fat lb. Calorie and macro figures use full days only (through ${short(D[fIdx].d)}). Updated ${long(j.updatedAt)}.<br>*Projection runs from ${short(D[last].d)} to Dec 31, 2027 against ${MAINT.toLocaleString()} kcal est. maintenance (3,500 kcal \u2248 1 lb); midpoint of fixed vs. rising maintenance. Shown only when the range ends on the latest day.`;
+  }
+  let raf=0;function sync(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{render()}catch(e){console.error(e)}})}
+  draw();render();
+}
+load().then(build);
+</script>
 </body>
 </html>
