@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>225 lb Journey — Weight & Body Composition Tracker</title>
+  <title>225 lb Journey — Body Composition & Weight Tracker</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -19,7 +19,6 @@
       --green-soft: rgba(83, 184, 104, 0.16);
       --amber: #e2b857;
       --amber-soft: rgba(226, 184, 87, 0.16);
-      --slate-bar: #94a0b2;
     }
 
     * { box-sizing: border-box; }
@@ -32,15 +31,9 @@
       line-height: 1.45;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .container { max-width: 960px; margin: 0 auto; }
 
-    .header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
+    .header { text-align: center; margin-bottom: 22px; }
     .header-top {
       display: flex;
       justify-content: center;
@@ -68,6 +61,11 @@
       color: #7cd48e;
       border-color: rgba(83, 184, 104, 0.35);
     }
+    .pill.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(226, 184, 87, 0.35);
+    }
     h1 {
       margin: 0 0 4px;
       font-size: clamp(22px, 4vw, 30px);
@@ -82,7 +80,6 @@
       letter-spacing: 0.06em;
     }
 
-    /* Checkpoint Cards (Matching Reference) */
     .milestone-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
@@ -103,11 +100,7 @@
       border: 1px dashed rgba(226, 184, 87, 0.55);
       background: linear-gradient(180deg, rgba(226, 184, 87, 0.05) 0%, var(--panel) 100%);
     }
-    .m-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-    }
+    .m-title { font-size: 18px; font-weight: 800; letter-spacing: 0.03em; }
     .m-sub {
       font-size: 11px;
       color: var(--muted);
@@ -165,17 +158,9 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
-    .m-row .val {
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .m-row .val small {
-      font-weight: 500;
-      color: var(--muted);
-      font-size: 11px;
-    }
+    .m-row .val { font-weight: 700; font-size: 14px; }
+    .m-row .val small { font-weight: 500; color: var(--muted); font-size: 11px; }
 
-    /* Main Card Containers */
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -207,11 +192,7 @@
       margin-left: 6px;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
     .tab-btn {
       background: var(--panel-inner);
       color: var(--muted);
@@ -228,30 +209,16 @@
       border-color: var(--blue);
     }
 
-    .chart-wrap {
-      position: relative;
-      height: 245px;
-      width: 100%;
-    }
+    .chart-wrap { position: relative; height: 245px; width: 100%; }
 
-    /* Bottom 3-Column Summary (Matching Reference) */
     .bottom-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 14px;
       margin-bottom: 16px;
     }
-    .big-stat {
-      font-size: 36px;
-      font-weight: 800;
-      line-height: 1.1;
-      margin: 6px 0 4px;
-    }
-    .big-stat small {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .big-stat { font-size: 36px; font-weight: 800; line-height: 1.1; margin: 6px 0 4px; }
+    .big-stat small { font-size: 16px; font-weight: 600; color: var(--muted); }
     .split-bar {
       height: 10px;
       border-radius: 999px;
@@ -285,12 +252,7 @@
       font-size: 13px;
     }
 
-    .pace-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 6px;
-    }
+    .pace-list { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; }
     .pace-item {
       display: flex;
       justify-content: space-between;
@@ -303,7 +265,6 @@
     .pace-item .k { color: var(--muted); }
     .pace-item .v { font-weight: 700; }
 
-    /* Compositional Makeup Grouped Bars (Matching Reference) */
     .comp-bars {
       display: flex;
       align-items: flex-end;
@@ -313,18 +274,8 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
       margin-top: 8px;
     }
-    .comp-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 30%;
-    }
-    .bar-pair {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      height: 120px;
-    }
+    .comp-group { display: flex; flex-direction: column; align-items: center; width: 30%; }
+    .bar-pair { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
     .bar-col {
       display: flex;
       flex-direction: column;
@@ -332,29 +283,10 @@
       justify-content: flex-end;
       height: 100%;
     }
-    .bar-val {
-      font-size: 10.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      white-space: nowrap;
-    }
-    .bar-pct {
-      font-size: 10px;
-      color: var(--green);
-      font-weight: 700;
-      margin-bottom: 1px;
-    }
-    .bar-fill {
-      width: 26px;
-      border-radius: 5px 5px 0 0;
-      transition: height 0.35s ease;
-    }
-    .comp-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-      text-align: center;
-    }
+    .bar-val { font-size: 10.5px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; }
+    .bar-pct { font-size: 10px; color: var(--green); font-weight: 700; margin-bottom: 1px; }
+    .bar-fill { width: 26px; border-radius: 5px 5px 0 0; transition: height 0.35s ease; }
+    .comp-label { font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center; }
     .comp-legend {
       display: flex;
       justify-content: center;
@@ -364,7 +296,6 @@
       margin-top: 10px;
     }
 
-    /* Collapsible Daily Measurements Accordion */
     details.daily-drawer {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -392,19 +323,9 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
-    .chevron {
-      display: inline-block;
-      transition: transform 0.2s ease;
-      color: var(--blue);
-      font-size: 14px;
-    }
-    details.daily-drawer[open] .chevron {
-      transform: rotate(90deg);
-    }
-    .drawer-body {
-      padding: 0 20px 20px;
-      border-top: 1px solid var(--border);
-    }
+    .chevron { display: inline-block; transition: transform 0.2s ease; color: var(--blue); font-size: 14px; }
+    details.daily-drawer[open] .chevron { transform: rotate(90deg); }
+    .drawer-body { padding: 0 20px 20px; border-top: 1px solid var(--border); }
     .drawer-controls {
       display: flex;
       flex-wrap: wrap;
@@ -413,11 +334,7 @@
       gap: 10px;
       margin: 14px 0 10px;
     }
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .log-list { display: flex; flex-direction: column; gap: 6px; }
     details.day-item {
       background: var(--panel-inner);
       border: 1px solid rgba(42, 52, 70, 0.85);
@@ -462,24 +379,22 @@
     }
     .mini-stat span { color: var(--muted); display: block; font-size: 11px; }
     .mini-stat strong { font-size: 13.5px; }
+    .muted { color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
     <div class="header">
       <div class="header-top">
         <span class="pill">Paid Member Tracker • 225 lb Journey</span>
-        <span class="pill live" id="syncStatus">Loading data.json...</span>
+        <span class="pill live" id="syncStatus">Loading data...</span>
       </div>
       <h1>Body Composition &amp; Weight Gain Trends</h1>
       <p class="subtitle" id="headerMeta">NOV 1 – DEC 5, 2026 &nbsp;•&nbsp; 6'2" &nbsp;•&nbsp; GOAL: 225.0 LB</p>
     </div>
 
-    <!-- 4 Milestone Cards -->
     <div class="milestone-grid" id="milestoneGrid"></div>
 
-    <!-- Daily Weight & Intake Trend Chart -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">Daily Weight &amp; Calorie Trend <span id="chartRangeLabel">Nov 1 – Dec 5</span></h2>
@@ -494,19 +409,12 @@
       </div>
     </div>
 
-    <!-- Bottom 3 Cards: Total Weight Gain | Pace & Projection | Body Composition -->
     <div class="bottom-grid">
-      <!-- Total Weight Gain -->
       <div class="card" style="margin-bottom: 0;" id="gainCard"></div>
-
-      <!-- Pace & Projection -->
       <div class="card" style="margin-bottom: 0;" id="paceCard"></div>
-
-      <!-- Body Composition Make-Up (Mimicking Reference Image) -->
       <div class="card" style="margin-bottom: 0;" id="compositionCard"></div>
     </div>
 
-    <!-- Collapsible Daily Measurements & Intake Drawer (No Full Renpho Dump) -->
     <details class="daily-drawer" id="dailyDrawer">
       <summary>
         <div class="drawer-title">
@@ -531,11 +439,11 @@
   </div>
 
   <script>
-    // Embedded snapshot matching data.json (Nov 1 – Dec 5, 2026) so the tracker renders immediately offline or online
+    // Full Nov 1 – Dec 5 dataset embedded so file:// or offline viewing always renders populated data
     const EMBEDDED_DATA = {
       updatedAt: "2026-12-05",
       profile: {
-        height: "6'2"",
+        height: "6'2\"",
         historicalBaselineLb: 180.0,
         simulatedStartLb: 190.0,
         goalWeightLb: 225.0,
@@ -664,15 +572,11 @@
       const startDay = merged[0] || { label: "Nov 1", weightLb: 190.0, calories: 2850, bodyFatPct: 18.6 };
       const midIndex = Math.min(14, merged.length - 1);
       const midDay = merged[midIndex];
-
-      // Most recent full logged day (with calories)
       const fullDays = merged.filter(d => d.calories != null && d.weightLb != null);
       const latestFull = fullDays[fullDays.length - 1] || merged[merged.length - 1];
 
       const midDelta = (midDay.weightLb - startDay.weightLb).toFixed(1);
       const latestDelta = (latestFull.weightLb - startDay.weightLb).toFixed(1);
-
-      // Average intake across logged days
       const avgKcal = Math.round(fullDays.reduce((s, d) => s + d.calories, 0) / Math.max(1, fullDays.length));
 
       const cards = [
@@ -757,7 +661,6 @@
       const leanShare = totalGain > 0 ? Math.round((leanGain / totalGain) * 100) : 59;
       const fatShare = 100 - leanShare;
 
-      // 1. Total Weight Gain Card
       document.getElementById("gainCard").innerHTML = `
         <h2 class="card-title">Total Weight Gain</h2>
         <div class="big-stat">+${totalGain.toFixed(1)} <small>lb</small></div>
@@ -776,7 +679,6 @@
         </div>
       `;
 
-      // 2. Pace & Projection Card
       const weeks = Math.max(1, (merged.length - 1) / 7);
       const weeklyPace = (totalGain / weeks).toFixed(1);
       const last7Full = fullDays.slice(-7);
@@ -814,14 +716,12 @@
         </p>
       `;
 
-      // 3. Body Composition Card (Compositional Makeup Grouped Bars matching reference)
       const maxVal = Math.max(startDay.weightLb, compDay.weightLb, 210);
       const h = (val) => Math.max(14, Math.round((val / maxVal) * 96));
 
       document.getElementById("compositionCard").innerHTML = `
         <h2 class="card-title">Body Composition <span>${startDay.label} vs ${compDay.label} • lb</span></h2>
         <div class="comp-bars">
-          <!-- Total Weight -->
           <div class="comp-group">
             <div class="bar-pair">
               <div class="bar-col">
@@ -836,7 +736,6 @@
             <div class="comp-label">Total weight</div>
           </div>
 
-          <!-- Lean Mass -->
           <div class="comp-group">
             <div class="bar-pair">
               <div class="bar-col">
@@ -851,7 +750,6 @@
             <div class="comp-label">Lean mass</div>
           </div>
 
-          <!-- Body Fat -->
           <div class="comp-group">
             <div class="bar-pair">
               <div class="bar-col">
@@ -892,10 +790,7 @@
 
       let datasets = [];
       let scales = {
-        x: {
-          ticks: { color: "#8b96a8", maxTicksLimit: 7 },
-          grid: { display: false }
-        },
+        x: { ticks: { color: "#8b96a8", maxTicksLimit: 7 }, grid: { display: false } },
         yWeight: {
           type: "linear",
           position: "left",
@@ -925,25 +820,8 @@
         }];
       } else if (chartMode === "both") {
         datasets = [
-          {
-            label: "Weight (lb)",
-            data: weights,
-            borderColor: "#7594f8",
-            yAxisID: "yWeight",
-            tension: 0.25,
-            borderWidth: 2.5,
-            pointRadius: 2
-          },
-          {
-            label: "Calories (kcal)",
-            data: calories,
-            borderColor: "#53b868",
-            backgroundColor: "rgba(83, 184, 104, 0.14)",
-            yAxisID: "yCal",
-            tension: 0.25,
-            borderWidth: 2,
-            pointRadius: 2
-          }
+          { label: "Weight (lb)", data: weights, borderColor: "#7594f8", yAxisID: "yWeight", tension: 0.25, borderWidth: 2.5, pointRadius: 2 },
+          { label: "Calories (kcal)", data: calories, borderColor: "#53b868", backgroundColor: "rgba(83, 184, 104, 0.14)", yAxisID: "yCal", tension: 0.25, borderWidth: 2, pointRadius: 2 }
         ];
         scales.yCal = {
           type: "linear",
@@ -975,12 +853,7 @@
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: "index", intersect: false },
-          plugins: {
-            legend: {
-              display: chartMode !== "weight",
-              labels: { color: "#f3f5f8" }
-            }
-          },
+          plugins: { legend: { display: chartMode !== "weight", labels: { color: "#f3f5f8" } } },
           scales
         }
       });
@@ -994,9 +867,7 @@
     }
 
     function toggleAllDays(openState) {
-      document.querySelectorAll("#dailyLogList details.day-item").forEach(el => {
-        el.open = openState;
-      });
+      document.querySelectorAll("#dailyLogList details.day-item").forEach(el => { el.open = openState; });
     }
 
     function renderDailyDrawer(merged) {
@@ -1005,8 +876,7 @@
         : merged;
 
       const ordered = [...filtered].reverse();
-      document.getElementById("drawerCountLabel").textContent =
-        `Click to expand (${ordered.length} days shown)`;
+      document.getElementById("drawerCountLabel").textContent = `Click to expand (${ordered.length} days shown)`;
 
       document.getElementById("dailyLogList").innerHTML = ordered.map(d => `
         <details class="day-item">
@@ -1045,7 +915,7 @@
       const firstLabel = merged[0].label;
       const lastLabel = merged[merged.length - 1].label;
       document.getElementById("headerMeta").innerHTML =
-        `${firstLabel.toUpperCase()} – ${lastLabel.toUpperCase()}, 2026 &nbsp;•&nbsp; ${appData.profile?.height || "6'2""} &nbsp;•&nbsp; GOAL: ${(appData.profile?.goalWeightLb || 225).toFixed(1)} LB`;
+        `${firstLabel.toUpperCase()} – ${lastLabel.toUpperCase()}, 2026 &nbsp;•&nbsp; ${appData.profile?.height || "6'2\""} &nbsp;•&nbsp; GOAL: ${(appData.profile?.goalWeightLb || 225).toFixed(1)} LB`;
       document.getElementById("chartRangeLabel").textContent = `${firstLabel} – ${lastLabel}`;
 
       renderMilestones(merged);
@@ -1056,18 +926,32 @@
 
     async function loadData() {
       const statusEl = document.getElementById("syncStatus");
+      // Render embedded dataset immediately first so it never appears blank
+      renderAll();
+
+      if (location.protocol === "file:") {
+        statusEl.classList.remove("live");
+        statusEl.classList.add("warn");
+        statusEl.textContent = `Local File Snapshot (${EMBEDDED_DATA.updatedAt})`;
+        return;
+      }
+
       try {
         const res = await fetch("./data.json", { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (Array.isArray(json.dailyLogs) && json.dailyLogs.length > 0) {
           appData = json;
+          statusEl.classList.remove("warn");
+          statusEl.classList.add("live");
           statusEl.textContent = `Synced data.json (${json.updatedAt || "Live"})`;
+          renderAll();
         }
       } catch (_) {
+        statusEl.classList.remove("live");
+        statusEl.classList.add("warn");
         statusEl.textContent = `Embedded Snapshot (${EMBEDDED_DATA.updatedAt})`;
       }
-      renderAll();
     }
 
     loadData();
